@@ -1,6 +1,6 @@
 // GetSponga — service worker: always fetch the latest site; cached copy only when offline.
-const CACHE = 'sponga-v10';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'sponga-v11';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/gs-icon-192.png', './icons/gs-icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -32,7 +32,7 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = {title: 'GetSponga', body: e.data && e.data.text()}; }
   e.waitUntil(self.registration.showNotification(d.title || 'GetSponga', {
     body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, dir: 'rtl', lang: 'he',
-    icon: './icons/icon-192.png', badge: './icons/icon-48.png', data: {url: d.url || './'}
+    icon: './icons/gs-icon-192.png', badge: './icons/gs-badge-96.png', data: {url: d.url || './'}
   }));
 });
 self.addEventListener('notificationclick', e => {
