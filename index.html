@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GetSponga · ניקיון לדירות נופש, וילות ובניינים באילת</title>
 <meta name="description" content="GetSponga: מזמינים ניקיון לדירת נופש, וילה או לובי בניין באילת, והמנקים העצמאיים הקרובים מקבלים את העבודה לטלפון. מתוכנן או דחוף.">
-<meta name="theme-color" content="#0C3A40">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -302,7 +302,7 @@ body.order-mode .ntc-wrap{position:relative;z-index:3;margin-top:-8px}
 .impbar .btn{background:#fff;color:#B42318;flex:none}
 .omap-wrap{position:relative;overflow:hidden;background:var(--teal-deep);height:min(52vh,460px);margin:0}
 .omap{position:absolute;inset:0;background:var(--teal-deep)}
-.omap-chip{position:absolute;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:500;background:rgba(10,42,48,.88);color:#fff;border:1px solid rgba(98,239,184,.35);padding:7px 14px;border-radius:999px;font-size:13.5px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.omap-chip{position:absolute;top:calc(78px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:500;background:rgba(10,42,48,.88);color:#fff;border:1px solid rgba(98,239,184,.35);padding:7px 14px;border-radius:999px;font-size:13.5px;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .omap-chip i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(98,239,184,.25)}
 .osheet{position:relative;z-index:2;background:var(--teal-deep);color:#EAF7F3;border-radius:28px 28px 0 0;padding:18px 16px 28px;margin-top:-30px;min-height:60vh;box-shadow:0 -10px 30px -12px rgba(0,0,0,.4)}
 .osheet .grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 12px}
@@ -353,9 +353,52 @@ body.order-mode .ntc-wrap{position:relative;z-index:3;margin-top:-8px}
 .zdot{width:12px;height:12px;border-radius:50%;background:rgba(98,239,184,.75);box-shadow:0 0 12px rgba(98,239,184,.5)}
 .hpin{width:22px;height:22px;border-radius:7px;background:#fff;border:3px solid var(--mint);transform:rotate(45deg)}
 .leaflet-container{font:inherit;background:#0E2C31}
-.omap .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) saturate(.55) brightness(.78) contrast(1.05)}
+
 .leaflet-control-attribution{font-size:10px;background:rgba(10,42,48,.7)!important;color:#9BC!important}.leaflet-control-attribution a{color:#BDE!important}
 .jobc{border:1.5px solid var(--lime2)}
+/* light map + white sheet */
+.omap-wrap{background:#EEF1F1}
+.leaflet-container{background:#EEF1F1}
+.omap .leaflet-tile-pane{filter:none}
+.omap.mt .leaflet-tile-pane{filter:none}
+.leaflet-control-attribution{background:rgba(255,255,255,.75)!important;color:#667!important}.leaflet-control-attribution a{color:#556!important}
+.omap-chip{background:#fff;color:var(--ink);border:0;box-shadow:0 6px 18px -8px rgba(12,58,64,.35)}
+.omap-chip i{background:#18B884;box-shadow:0 0 0 4px rgba(24,184,132,.2)}
+.omap-fab{position:absolute;z-index:500;bottom:46px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(12,58,64,.4)}
+.omap-fab svg{width:22px;height:22px}.omap-fab.loc{left:16px}
+.osheet{background:#fff;color:var(--ink);box-shadow:0 -12px 30px -16px rgba(12,58,64,.35);border-radius:26px 26px 0 0}
+.osheet .grab{background:#D5DCDD}
+.osheet h1,.osheet h2{color:var(--ink)}
+.oh{font-size:15px;color:var(--ink2)!important;font-weight:700}
+.otag{background:var(--soft);color:var(--ink)}
+.inp.odark{background:#F3F6F6;color:var(--ink);border:1.5px solid #E3E9EA}
+.inp.odark:focus{border-color:var(--forest2);background:#fff}
+.oday{background:#F3F6F6;color:var(--ink)}
+.oday.on{background:var(--forest);color:#fff}.oday.on .dot.g{background:var(--mint)}
+.dot.n{background:#CBD3D4}
+.ostep{background:#F3F6F6}.ostep button{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(12,58,64,.12)}
+.ourg button{background:#F3F6F6;color:var(--ink);border:1.5px solid transparent}
+.ourg button.on{background:#fff;border-color:var(--forest);box-shadow:0 0 0 3px rgba(12,58,64,.08)}
+.onotes{background:#F3F6F6}.onotes .f span{color:var(--ink2)}
+.btn.odghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px #D5DCDD;background:#fff}
+.osum b{color:var(--ink)}.osum span,.osum small{color:var(--ink2);opacity:1}
+.slide-wrap{background:var(--forest)}
+.slide-lbl{color:#fff}
+.slide::-webkit-slider-thumb{background-color:var(--mint);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C3A40' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.slide::-moz-range-thumb{background:var(--mint)}
+.olive{background:#F3F6F6}.olive.ok{background:var(--lime-soft);box-shadow:none}
+.seg2.dark{background:#F3F6F6}.seg2.dark span{color:var(--ink)}.seg2.dark input:checked + span{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(12,58,64,.35)}
+.lp-guest .gtop{background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,0))}
+body.order-mode .top{background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,0))}
+body.order-mode .top .who b{color:var(--ink)}body.order-mode .top .who small{color:var(--ink2)}
+.upin{display:flex;flex-direction:column;align-items:center;transform:translateY(-18px)}
+.upin b{width:34px;height:34px;border-radius:50%;background:var(--forest);display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(12,58,64,.5)}
+.upin b::after{content:'';width:12px;height:12px;border-radius:50%;background:#fff}
+.upin i{width:3px;height:16px;background:var(--forest);border-radius:2px}
+.zpin i{background:#18B884;box-shadow:0 0 0 5px rgba(24,184,132,.18)}
+.zpin span{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(12,58,64,.4)}
+.zdot{background:#18B884;box-shadow:0 0 0 5px rgba(24,184,132,.18)}
+.osheet .ntc{margin:0 0 10px}
 .chatbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px -8px rgba(20,23,28,.3)}
 .chatbtn svg{width:22px;height:22px}
 .chatbtn .badge{position:absolute;top:-2px;inset-inline-end:-2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--forest);color:#fff;font-size:11px;line-height:19px;font-weight:600}
@@ -1249,7 +1292,7 @@ function paint(){
   const y = scrollY;
   if (S.chat) S.modal = S.chat.other ? chatView() : chatList();
   let html = S.view.html();
-  if (S.notices?.length && S.profile && S.view !== V.building && S.view !== V.supplier) html = html.replace('</header>', '</header>' + noticesBar());
+  if (S.notices?.length && S.profile && S.view !== V.building && S.view !== V.supplier && !(S.view === V.committee && S.tab.k === 'order')) html = html.replace('</header>', '</header>' + noticesBar());
   app.innerHTML = (IMP ? impBar() : '') + html
     + (S.modal ? `<div class="ov" data-act="closeModal"><div class="sheet" role="dialog" aria-modal="true">${S.modal}</div></div>` : '')
     + (S.lb ? `<div class="lb" data-act="closeLb"><img src="${esc(S.lb)}" alt="תמונה מוגדלת"></div>` : '');
@@ -1273,16 +1316,23 @@ async function drawMap(){
   if (LMAP) { try { LMAP.remove(); } catch {} LMAP = null; }
   const m = LMAP = L.map(el, {zoomControl:false, attributionControl:true, scrollWheelZoom:false}).setView([29.5560, 34.9450], 13);
   m.attributionControl.setPrefix(false);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(m);
+  const key = (S.cfg?.map_key || '').trim();
+  if (key) { el.classList.add('mt'); L.tileLayer(`https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=${encodeURIComponent(key)}`, {maxZoom:19, attribution:'© MapTiler © OpenStreetMap'}).addTo(m); }
+  else {
+    const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
+    L.tileLayer(esri('World_Light_Gray_Base'), {maxZoom:16, attribution:'Esri, HERE, Garmin, © OpenStreetMap'}).addTo(m);
+    L.tileLayer(esri('World_Light_Gray_Reference'), {maxZoom:16, pane:'overlayPane'}).addTo(m);
+  }
   const a = S.data.aps?.find(x => x.id === S.ord?.apt) || (S.ord?.guest ? {zone:S.ord.zone} : null), home = a?.zone && ZONES.find(z => z[0] === a.zone);
   const km = (z1, z2) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(z2[2] - z1[2]), dLo = r(z2[3] - z1[3]); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(z1[2])) * Math.cos(r(z2[2])) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-  if (home) L.marker([home[2], home[3]], {icon:L.divIcon({className:'', html:'<div class="hpin" title="הנכס"></div>', iconSize:[22, 22]})}).addTo(m);
+  if (home) { L.marker([home[2], home[3]], {icon:L.divIcon({className:'', html:'<div class="upin" title="הנכס"><b></b><i></i></div>', iconSize:[34, 50], iconAnchor:[17, 50]}), zIndexOffset:1000}).addTo(m); m.setView([home[2], home[3]], 14); }
+  setTimeout(() => { if (LMAP !== m) return; m.invalidateSize(); if (home) m.setView([home[2], home[3]], 14); }, 60);
   for (const z of S.data.map || []) {
     if (!z.available) continue;
     const zz = ZONES.find(x => x[0] === z.zone); if (!zz) continue;
     const eta = home ? Math.max(3, Math.round(3 + km(home, zz) * 2.5)) : null;
-    const html = z.on_call ? `<div class="zpin"><i></i><span>${esc((z.first_names || [])[0] || 'מנקה')}${eta ? ` · ${eta} דק׳` : ''}</span></div>` : '<div class="zdot"></div>';
-    L.marker([z.lat, z.lng], {icon:L.divIcon({className:'', html, iconSize:z.on_call ? [90, 40] : [12, 12]}), keyboard:false, title:`${z.name}: ${z.available} מנקים`}).addTo(m);
+    const nm = (z.first_names || [])[0], html = z.on_call && nm ? `<div class="zpin"><i></i><span>${esc(nm)}${eta ? ` · ${eta} דק׳` : ''}</span></div>` : '<div class="zdot"></div>';
+    L.marker([z.lat, z.lng], {icon:L.divIcon({className:'', html, iconSize:z.on_call && (z.first_names || [])[0] ? [90, 40] : [12, 12]}), keyboard:false, title:`${z.name}: ${z.available} מנקים`}).addTo(m);
   }
 }
 async function show(view){ S.view = view; app.innerHTML = '<div class="loading"><div class="spin"></div></div>'; await refresh(); }
@@ -1374,9 +1424,10 @@ V.landing = {
     const onCall = (d.map || []).reduce((n, z) => n + (z.on_call || 0), 0), anyAv = (d.map || []).reduce((n, z) => n + (z.available || 0), 0);
     const hours = Array.from({length:15}, (_, i) => `${String(7 + i).padStart(2, '0')}:00`);
     return `<div class="lp-guest">
-      <header class="gtop"><img src="icons/logo-wordmark-dark.png" alt="GetSponga" width="150" height="42"><button class="btn xs odghost" data-act="lpAud" data-v="cleaner">אני מנקה</button></header>
+      <header class="gtop"><img src="icons/logo-wordmark.png" alt="GetSponga" width="150" height="42"><button class="btn xs odghost" data-act="lpAud" data-v="cleaner">אני מנקה</button></header>
       <div class="omap-wrap"><div id="omap" class="omap" dir="ltr" role="img" aria-label="מפת אילת עם אזורים שבהם יש מנקים זמינים"></div>
-        <div class="omap-chip"><i></i>${onCall ? `${onCall} מנקים בכוננות כרגע באילת` : anyAv ? `${anyAv} מנקים פעילים באילת` : 'מנקים עצמאיים באילת'}</div></div>
+        <div class="omap-chip"><i></i>${onCall ? `${onCall} מנקים בכוננות כרגע באילת` : anyAv ? `${anyAv} מנקים פעילים באילת` : 'מנקים עצמאיים באילת'}</div>
+        <button class="omap-fab loc" data-act="ordLocate" aria-label="המיקום שלי: בחירת השכונה אוטומטית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button></div>
       <section class="osheet">
         <span class="grab" aria-hidden="true"></span>
         <h1 style="font-size:24px;margin:0 0 4px">מנקה בדרך אליך, תוך דקות</h1>
@@ -2052,6 +2103,7 @@ V.committee = {
         <span class="grab" aria-hidden="true"></span>
         <div class="row between" style="align-items:center;margin-bottom:12px"><h1 style="font-size:22px;margin:0">הזמנת ניקיון מהירה</h1>
           ${props.length > 1 ? `<label class="sr" for="oApt">נכס</label><select id="oApt" class="inp odark" style="width:auto;max-width:55%" data-change="ordApt">${props.map(x => `<option value="${x.id}" ${x.id === a.id ? 'selected' : ''}>${esc(x.name || x.address)}</option>`).join('')}</select>` : `<span class="otag">${esc(a.name || a.address)}</span>`}</div>
+        ${(S.notices || []).slice(0, 2).map(n => noticeCard(n, true)).join('')}
         ${live.map(t => this.liveCard(t)).join('')}
         ${a.zone ? '' : `<div class="olive"><div style="flex:1"><b>לא נבחרה שכונה לנכס</b><small>בלי שכונה ההזמנה נשלחת לכל המנקים בבת אחת, בלי עדיפות לקרובים.</small></div><button class="btn xs" data-act="propEdit" data-id="${a.id}">בחירת שכונה</button></div>`}
         <h2 class="oh">1. מתי צריך?</h2>
@@ -2539,7 +2591,8 @@ V.admin = {
       <form class="card" style="margin:12px 0 18px" data-submit="rates"><div class="card-h"><h3>${ICON.coins} מחירים ועמלה</h3></div>
         <div class="grid2"><label class="f"><span>סבב מתוכנן (₪ לשעה)</span><input class="inp" name="rs" type="number" min="1" value="${st.rate_scheduled ?? 80}"></label><label class="f"><span>גיבוי דחוף (₪ לשעה)</span><input class="inp" name="ru" type="number" min="1" value="${st.rate_urgent ?? 100}"></label></div>
         <div class="grid2"><label class="f"><span>עמלת פלטפורמה (%)</span><input class="inp" name="fee" type="number" min="0" max="50" value="${st.platform_fee_pct ?? 20}"></label><label class="f"><span>רדיוס שלב 1 (ק״מ)</span><input class="inp" name="km" type="number" min="1" max="20" step="0.5" value="${st.tier1_km ?? 3}"></label></div>
-        <button class="btn sm lagoon" type="submit">שמירה</button><p class="muted small" style="margin-top:8px">חל על הזמנות חדשות. הזמנות קיימות שומרות את המחיר שהוצג.</p></form>
+        <label class="f"><span>מפתח מפה של MapTiler (לא חובה)</span><input class="inp" name="mk" dir="ltr" autocomplete="off" value="${esc(st.map_key || '')}" placeholder="ריק = מפת ברירת המחדל"></label>
+        <button class="btn sm lagoon" type="submit">שמירה</button><p class="muted small" style="margin-top:8px">המחירים חלים על הזמנות חדשות. הזמנות קיימות שומרות את המחיר שהוצג.</p></form>
       <h2 style="font-size:18px;font-weight:700;margin-bottom:10px">בניינים</h2>
       <div class="stats">
         <div class="kpi"><b style="color:var(--green)">${act}</b><span>בניינים פעילים</span></div>
@@ -3206,6 +3259,15 @@ Object.assign(ACT, {
   async ntcDel(el){ if (!DEMO && !confirm('למחוק את ההודעה? היא תיעלם אצל כולם.')) return; try { await api.noticeDel(el.dataset.id); toast('ההודעה נמחקה'); await refresh(true); } catch (e) { toast(e.message, 'err'); } }
 });
 const CHG = {
+  ordLocate(){
+    if (!navigator.geolocation) return toast('הדפדפן לא תומך במיקום', 'err');
+    navigator.geolocation.getCurrentPosition(pos => {
+      const {latitude:la, longitude:lo} = pos.coords, d2 = z => (z[2] - la) ** 2 + ((z[3] - lo) * Math.cos(la * Math.PI / 180)) ** 2;
+      const best = [...ZONES].sort((x, y) => d2(x) - d2(y))[0];
+      if (d2(best) > 0.0009) return toast('נראה שאת/ה לא באילת. בחרו שכונה מהרשימה.', 'err');
+      S.ord.zone = best[0]; paint(); toast('השכונה: ' + best[1]);
+    }, () => toast('אין הרשאה למיקום. בחרו שכונה מהרשימה.', 'err'), {enableHighAccuracy:false, timeout:8000, maximumAge:600000});
+  },
   ordPtype(el){ S.ord.ptype = el.value; S.ord.hours = null; paint(); },
   ordZone(el){ S.ord.zone = el.value; paint(); },
   ordApt(el){ S.ord = {...S.ord, apt:el.value, hours:null, code:undefined}; paint(); },
@@ -3259,7 +3321,7 @@ const CHG = {
 };
 const SUB = {
   async rates(f){
-    await run(async () => { await api.upd('settings', 1, {rate_scheduled:+f.rs.value, rate_urgent:+f.ru.value, platform_fee_pct:+f.fee.value, tier1_km:+f.km.value, updated_at:nowIso()}); await refresh(true); }, 'המחירים נשמרו');
+    await run(async () => { await api.upd('settings', 1, {rate_scheduled:+f.rs.value, rate_urgent:+f.ru.value, platform_fee_pct:+f.fee.value, tier1_km:+f.km.value, map_key:f.mk.value.trim() || null, updated_at:nowIso()}); await refresh(true); }, 'המחירים נשמרו');
   },
   async propSave(f){
     const v = Object.fromEntries(new FormData(f)), id = f.dataset.id, pt = v.ptype || 'vacation_apt';
