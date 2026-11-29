@@ -445,7 +445,7 @@ body.gs-lock .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px))}
 .gsheet .slide-wrap{margin:0}
 .gs-terms{margin:0;text-align:center;font-size:11.5px;color:var(--ink2)}.gs-terms a{color:inherit}
 .gs-perk{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}.gs-perk svg{width:22px;height:22px;flex:none;margin-top:2px;color:#18B884}.gs-perk p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
-.zsp{display:block;width:30px;height:24px;filter:drop-shadow(0 3px 5px rgba(12,58,64,.35))}.zsp svg{width:30px;height:24px;display:block}
+.zsp{display:block;width:30px;height:29px;filter:drop-shadow(0 3px 5px rgba(12,58,64,.3))}.zsp img{width:30px;height:29px;display:block}
 .zsp.live{animation:zsp 2.4s ease-in-out infinite}
 @keyframes zsp{50%{transform:translateY(-3px)}}
 .cpin.gone{display:none}
@@ -1577,7 +1577,7 @@ function fixSync(){
   } else if (FIXMK) { FIXMK.remove(); FIXMK = null; }
 }
 let NEARLAYER = null, NEAR_T = 0;
-const SPONGE = '<svg viewBox="0 0 30 24" aria-hidden="true"><rect x="1.5" y="3" width="27" height="18" rx="6" fill="#2BC48A" stroke="#fff" stroke-width="2"/><rect x="1.5" y="3" width="27" height="6" rx="3" fill="#178F63"/><circle cx="9" cy="14" r="1.6" fill="#178F63"/><circle cx="15.5" cy="16.5" r="1.3" fill="#178F63"/><circle cx="21" cy="13" r="1.8" fill="#178F63"/></svg>';
+const SPONGE = '<img src="icons/sponge-72.png" alt="" width="30" height="29" draggable="false">';
 // opening state: scattered available cleaners per zone (hidden once the property location is locked)
 function drawZones(){
   const o = S.ord || {}, mk = (o.locked ? 'L' : 'Z') + JSON.stringify((S.data.map || []).map(z => [z.zone, z.available, z.on_call, (z.first_names || [])[0]]));
@@ -1588,7 +1588,7 @@ function drawZones(){
     const zz = ZONES.find(x => x[0] === z.zone) || [0, 0, z.lat, z.lng], n = Math.min(3, z.available);
     for (let i = 0; i < n; i++) {
       const ang = (i * 137 + zz[2] * 1e4) * Math.PI / 180, r = i ? .0022 : 0;
-      L.marker([zz[2] + Math.sin(ang) * r, zz[3] + Math.cos(ang) * r * 1.15], {icon:L.divIcon({className:'', html:`<span class="zsp${z.on_call && !i ? ' live' : ''}">${SPONGE}</span>`, iconSize:[30, 24]}), keyboard:false, interactive:false, title:`${z.name}: ${z.available} מנקים זמינים`}).addTo(MAPLAYER);
+      L.marker([zz[2] + Math.sin(ang) * r, zz[3] + Math.cos(ang) * r * 1.15], {icon:L.divIcon({className:'', html:`<span class="zsp${z.on_call && !i ? ' live' : ''}">${SPONGE}</span>`, iconSize:[30, 29]}), keyboard:false, interactive:false, title:`${z.name}: ${z.available} מנקים זמינים`}).addTo(MAPLAYER);
     }
   }
 }
