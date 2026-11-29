@@ -95,6 +95,15 @@ textarea.inp{min-height:90px;resize:vertical;padding-top:14px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.2px}
 .brand i{display:block;width:32px;height:32px;background:url("icons/icon-192.png") center/100% no-repeat}
 .wmimg{display:block;height:auto;max-width:100%}
+.joinf .choices{margin-bottom:14px}
+.btn.big{width:100%;min-height:58px;font-size:17px;margin-top:6px}
+.tgl-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tgl-row:last-of-type{margin-bottom:12px}.tgl-row span{display:flex;flex-direction:column}.tgl-row small{color:var(--muted);font-size:12.5px}
+.tgl{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;background:#CFD8D9;position:relative;flex:none;cursor:pointer;transition:background .2s}
+.tgl::after{content:'';position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:right .2s}
+.tgl:checked{background:var(--forest)}.tgl:checked::after{right:25px}
+.tgl:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tgl,.tgl::after{transition:none}}
 .lp-guest{min-height:100vh;background:var(--bg)}
 .lp-guest .gtop{position:absolute;top:0;left:0;right:0;z-index:600;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 24px;background:linear-gradient(rgba(10,42,48,.92),rgba(10,42,48,0))}
 .lp-guest .gtop img{height:34px;width:auto}
@@ -366,6 +375,34 @@ body.order-mode .ntc-wrap{position:relative;z-index:3;margin-top:-8px}
 .omap-chip i{background:#18B884;box-shadow:0 0 0 4px rgba(24,184,132,.2)}
 .omap-fab{position:absolute;z-index:500;bottom:46px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(12,58,64,.4)}
 .omap-fab svg{width:22px;height:22px}.omap-fab.loc{left:16px}
+.omap-live{position:absolute;inset:0}
+.cpin{position:absolute;left:50%;top:50%;z-index:450;width:34px;height:50px;margin:-50px 0 0 -17px;pointer-events:none;transition:transform .18s ease-out}
+.cpin b{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ink,#0C3A40);box-shadow:0 6px 14px -4px rgba(12,58,64,.55)}
+.cpin b::after{content:'';position:absolute;inset:11px;border-radius:50%;background:#62EFB8}
+.cpin i{position:absolute;left:12px;bottom:-4px;width:10px;height:4px;border-radius:50%;background:rgba(12,58,64,.35);transition:transform .18s ease-out,opacity .18s}
+.cpin.lift{transform:translateY(-10px)}.cpin.lift i{transform:translateY(10px) scale(1.6);opacity:.5}
+.cpin-tip{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px -6px rgba(12,58,64,.45)}
+.cpin-tip:empty{display:none}
+.pin-ok{position:absolute;z-index:500;bottom:46px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;font-size:15px;background:var(--ink,#0C3A40);color:#fff;box-shadow:0 8px 20px -8px rgba(12,58,64,.6)}
+.pin-ok:disabled{opacity:.45}.pin-ok.done{background:#18B884}
+.osug{list-style:none;margin:-4px 0 8px;padding:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06)}
+.osug:empty{display:none}
+.osug button{display:block;width:100%;text-align:right;border:0;background:none;color:inherit;font:inherit;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.osug li:last-child button{border-bottom:0}.osug b{display:block;font-size:14.5px}.osug small{opacity:.65;font-size:12.5px}
+.cpin.locked b::after{background:#fff}
+.zcnt{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 4px 12px -4px rgba(12,58,64,.45);position:relative}
+.zcnt i{position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-radius:50%;background:#9AA9AB;border:2px solid #fff}
+.zcnt.live i{background:#18B884;box-shadow:0 0 0 3px rgba(24,184,132,.25)}
+.cpk{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.cpk span{background:#fff;color:var(--ink);font-size:12.5px;line-height:1.25;padding:6px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(12,58,64,.5);direction:rtl;text-align:center}
+.cpk span b{font-weight:800}.cpk em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#B4570F}
+.cpk i{order:2;width:12px;height:12px;border-radius:50%;background:#18B884;border:3px solid #fff;margin-top:4px;box-shadow:0 2px 6px rgba(12,58,64,.4)}
+.cpk.later i{background:#E8913A}
+.cpk.on span{background:var(--ink,#0C3A40);color:#fff}.cpk.on em{color:#FFC98F}
+.onear{font-size:13.5px;line-height:1.45;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:rgba(98,239,184,.1);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.onear:empty{display:none}.onear .linkbtn{color:inherit;flex:none}.onear .nl-load{opacity:.7}
+.qpick .btn.big{width:100%}
+@media (prefers-reduced-motion:reduce){.cpin,.cpin i{transition:none}}
 .osheet{background:#fff;color:var(--ink);box-shadow:0 -12px 30px -16px rgba(12,58,64,.35);border-radius:26px 26px 0 0}
 .osheet .grab{background:#D5DCDD}
 .osheet h1,.osheet h2{color:var(--ink)}
@@ -663,6 +700,7 @@ const D = {
     this.notices = [{id:'nt1', audience:'committee', building_id:null, user_id:null, kind:'tip', title:'חדש: הורדת כל הקבלות של החודש', body:'בלשונית ״קבלות״ אפשר להוריד את כל הקבלות של החודש בקובץ אחד.', active:true, expires_at:null, created_by:'a1', created_at:addDays(td,-1) + 'T08:00:00Z'},
       {id:'nt2', audience:'residents', building_id:'bd1', user_id:null, kind:'notice', title:'ביום ראשון יש ניקיון יסודי', body:'נא לא להשאיר נעליים ועגלות בחדר המדרגות.', active:true, expires_at:null, created_by:'a1', created_at:addDays(td,-2) + 'T08:00:00Z'}];
     this.noticeReads = [];
+    this.cleaners = Object.fromEntries(this.profiles.filter(x => x.role === 'cleaner').map((x, i) => [x.id, {id:x.id, full_name:x.full_name, phone:x.phone || '0501234567', email:x.email, zones:[['shahamon','center','tzofit','north_beach','ganim'][i % 5]], work_types:['vacation_apt','villa','building_lobby'], available_days:[], hourly_rate:[70, 85, 60, 95, 75][i % 5], vacation_rate:250, invoice_ok:true, notify_email:true, notify_whatsapp:false, pricing_rules:{}, status:x.status === 'approved' ? 'approved' : 'pending', created_at:nowIso()}]));
     this.profiles.filter(x => x.role === 'cleaner').forEach((x, i) => Object.assign(x, {zone:['shahamon','center','tzofit','north_beach','ganim'][i % 5], on_call:i < 3, work_types:['vacation_apt','villa','building_lobby']}));
     this.messages = [{id:'m1', host_id:'k1', cleaner_id:'c2', sender_id:'c2', body:'היי, הגעתי לבניין. הדלת של חדר האשפה נעולה, יש למישהו מפתח?', created_at:addDays(td,-1) + 'T06:10:00Z', read_at:null}];
     this.audit = [];
@@ -822,6 +860,16 @@ const D = {
       case 'admin_needs_fix': Object.assign(t, {status:'needs_fix', admin_note:a.p_note}); return;
       case 'cleaner_map_public': return this.rpc('cleaner_map').map(({first_names, ...z}) => z);
       case 'day_availability_public': return this.rpc('day_availability', a);
+      case 'cleaner_apply': { if (['host','admin'].includes(me.role)) err('החשבון הזה רשום כבעל נכס');
+        if (!phoneOk(a.p_phone)) err('נא למלא מספר נייד תקין'); if (!a.p_invoice) err('צריך אפשרות להוציא קבלה או חשבונית');
+        (this.cleaners ||= {})[me.id] = {id:me.id, full_name:a.p_full_name, phone:a.p_phone, email:a.p_email || me.email, zones:a.p_zones, work_types:a.p_types, available_days:a.p_days, hourly_rate:a.p_hourly, vacation_rate:a.p_vacation, invoice_ok:true, notify_email:true, notify_whatsapp:false, pricing_rules:{}, status:'pending', created_at:nowIso()};
+        Object.assign(me, {full_name:a.p_full_name, phone:a.p_phone, desired_role:'cleaner', status:'submitted', zone:a.p_zones[0], work_types:a.p_types}); return 'pending'; }
+      case 'cleaner_update': { const c = this.cleaners?.[me.id]; if (!c) err('אין פרופיל מנקה');
+        Object.assign(c, {zones:a.p_zones, work_types:a.p_types, available_days:a.p_days, hourly_rate:a.p_hourly, vacation_rate:a.p_vacation, notify_email:a.p_notify_email, notify_whatsapp:a.p_notify_whatsapp});
+        Object.assign(me, {zone:a.p_zones[0], work_types:a.p_types}); return; }
+      case 'admin_rank_cleaners': return Object.values(this.cleaners || {}).filter(c => c.status === 'approved' && (!a.p_type || c.work_types.includes(a.p_type))).map(c => {
+          const zm = !a.p_zone || c.zones.includes(a.p_zone); return {...c, on_call:this.prof(c.id)?.on_call, zone_match:zm, day_ok:true, wave:zm ? 1 : 3}; })
+        .sort((x, y) => x.wave - y.wave || (x.hourly_rate ?? 1e9) - (y.hourly_rate ?? 1e9));
       case 'owner_quick_start': {
         if (!['pending','host'].includes(me.role)) err('החשבון הזה רשום כמנקה');
         Object.assign(me, {role:'host', status:'approved', desired_role:'host', phone:a.p_phone || me.phone, onboarding:{kind:'owner', via:'order_first'}});
@@ -834,6 +882,22 @@ const D = {
         return {day:d, free:this.profiles.filter(x => x.role === 'cleaner' && x.status === 'approved' && this.tasks.filter(t => t.primary_cleaner === x.id && t.task_date === d && t.status !== 'cancelled').length < 2).length - (i === 2 ? 3 : 0)}; });
       case 'set_on_call': Object.assign(me, {on_call:a.p_on, zone:a.p_zone || me.zone}); return a.p_on;
       case 'set_work_prefs': Object.assign(me, {zone:a.p_zone, work_types:a.p_types}); return;
+      case 'cleaners_top4_public': { const km = (la, lo, z) => kmBetween(la, lo, z[2], z[3]), pt = a.p_ptype || 'vacation_apt', hrs = a.p_hours || 3;
+        const cs = Object.values(this.cleaners || {}).filter(c => c.status === 'approved' && (c.work_types || []).includes(pt) && (c.zones || []).length);
+        for (let i = 0; i <= 14; i++) {
+          const d = addDays(a.p_date, i), dow = new Date(d + 'T12:00:00Z').getUTCDay();
+          const rows = cs.filter(c => !(c.available_days || []).length || c.available_days.includes(dow)).map(c => {
+            const p = this.profiles.find(x => x.id === c.id) || {}, z = c.zones.map(k => ZONES.find(x => x[0] === k)).filter(Boolean).sort((x, y) => km(a.p_lat, a.p_lng, x) - km(a.p_lat, a.p_lng, y))[0];
+            const dist = km(a.p_lat, a.p_lng, z), price = Math.round((pt === 'vacation_apt' && c.vacation_rate ? c.vacation_rate : c.hourly_rate * hrs) * (a.p_urgency === 'urgent' ? (this.settings?.rate_urgent || 100) / (this.settings?.rate_scheduled || 80) : 1));
+            const h = [...c.id].reduce((n, ch) => n * 31 + ch.charCodeAt(0) & 0xffff, 7);
+            return {cid:c.id, first_name:(c.full_name || p.full_name || '').split(' ')[0], rating:p.rating || 0, rating_count:p.rating_count || 0, km:Math.round(dist * 10) / 10, price,
+              lat:z[2] + ((h % 100) - 50) / 40000, lng:z[3] + (((h >> 7) % 100) - 50) / 35000, on_call:!!p.on_call, tier:i > 0 ? 3 : dist <= 3 ? 1 : 2, free_day:d};
+          }).sort((x, y) => x.km - y.km || y.on_call - x.on_call || x.price - y.price).slice(0, 4);
+          if (rows.length) return rows;
+        }
+        return []; }
+      case 'book_with_cleaner': { const id = this.rpc('book_cleaning', a); const t = this.tasks.find(x => x.id === id) || this.tasks[this.tasks.length - 1]; if (t && a.p_cleaner) t.preferred_cleaner = a.p_cleaner; return id; }
+      case 'set_apt_location': { const ap = this.apartments.find(x => x.id === a.p_apt && x.host_id === me.id); if (!ap) err('הנכס לא שייך לך'); if (a.p_lat < 29.45 || a.p_lat > 29.65 || a.p_lng < 34.85 || a.p_lng > 35.05) err('המיקום חייב להיות באילת'); ap.lat = a.p_lat; ap.lng = a.p_lng; return null; }
       case 'book_cleaning': { const ap = this.apartments.find(x => x.id === a.p_apt && x.host_id === me.id); if (!ap) err('הנכס לא שייך לך');
         if (!(a.p_hours >= 1 && a.p_hours <= 12)) err('משך הניקיון: בין שעה ל-12 שעות');
         const st = this.settings, rate = a.p_urgency === 'urgent' ? st.rate_urgent : st.rate_scheduled, total = Math.round(rate * a.p_hours), fee = Math.round(total * st.platform_fee_pct / 100);
@@ -933,7 +997,7 @@ const D = {
       case 'mark_payout_paid': { const po = this.payouts.find(x => x.id === a.p_payout); if (!po || po.status === 'paid') err('התשלום כבר סומן או לא קיים'); Object.assign(po, {status:'paid', reference:a.p_reference, paid_at:nowIso()}); return; }
       case 'submit_onboarding':
         Object.assign(me, {desired_role:a.p_desired_role, full_name:a.p_full_name, phone:a.p_phone, onboarding:a.p_answers, business_type:a.p_business_type, business_number:a.p_business_number, id_doc_path:a.p_id_doc_path, business_doc_path:a.p_business_doc_path, status:'submitted'}); return;
-      case 'admin_review_user': { const p = this.prof(a.p_user); p.status = a.p_approve ? 'approved' : 'rejected'; if (a.p_approve) p.role = a.p_role || p.desired_role; p.rejection_reason = a.p_reason; return; }
+      case 'admin_review_user': { const p = this.prof(a.p_user); p.status = a.p_approve ? 'approved' : 'rejected'; if (a.p_approve) p.role = a.p_role || p.desired_role; p.rejection_reason = a.p_reason; const c = this.cleaners?.[p.id]; if (c) Object.assign(c, {status:a.p_approve ? 'approved' : 'rejected', reject_reason:a.p_reason}); return; }
       case 'admin_set_verified': { const p = this.prof(a.p_user); p.is_verified = a.p_verified; p.deposit_status = a.p_deposit_status; return; }
     }
   }
@@ -1191,6 +1255,14 @@ const api = {
     ]);
     return {aps, secrets:Object.fromEntries(sec.map(x => [x.apartment_id, x])), tasks, tokens:tk[0] || {}, issues, receipts};
   },
+  async myCleaner(){
+    if (DEMO) return D.cleaners?.[D.me()?.id] || null;
+    return (await q(sb.from('cleaners').select('*').eq('id', S.profile.id).limit(1)))[0] || null;
+  },
+  async cleanersAll(){
+    if (DEMO) return Object.values(D.cleaners || {});
+    return q(sb.from('cleaners').select('*'));
+  },
   async marketMonth(){
     const from = today().slice(0, 8) + '01';
     if (DEMO) return D.tasks.filter(t => t.broadcast_status && t.task_date >= from);
@@ -1299,9 +1371,10 @@ function paint(){
   scrollTo(0, y);
   hydrate();
   document.body.classList.toggle('order-mode', !!document.getElementById('omap'));
-  if (document.getElementById('omap')) drawMap(); else if (LMAP) { try { LMAP.remove(); } catch {} LMAP = null; }
+  if (document.getElementById('omap')) { drawMap(); nearUi(); sumUi(); } else MAPKEY = null;
 }
-let LMAP = null;
+let LMAP = null, MAPEL = null, MAPKEY = null, MAPMK = null, MAPLAYER = null, GEO = {t:0, q:'', res:[], cache:{}, warned:''};
+const EILAT = [29.5560, 34.9450], EILAT_BOX = [[29.43, 34.83], [29.68, 35.08]];
 function loadLeaflet(){
   if (window.L) return Promise.resolve();
   return window.__lf ??= new Promise((ok, no) => {
@@ -1309,31 +1382,177 @@ function loadLeaflet(){
     const js = document.createElement('script'); js.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'; js.onload = ok; js.onerror = no; document.head.appendChild(js);
   });
 }
+const kmBetween = (la1, lo1, la2, lo2) => { const r = x => x * Math.PI / 180, dLa = r(la2 - la1), dLo = r(lo2 - lo1); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(la1)) * Math.cos(r(la2)) * Math.sin(dLo / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+function nearZone(la, lo, max = 2){ let best = null, bd = max; for (const z of ZONES) { const d = kmBetween(la, lo, z[2], z[3]); if (d < bd) { bd = d; best = z; } } return best; }
+const zoneByName = t => t && ZONES.find(z => z[1].split(/[ ו]+/).some(w => w.length > 2 && t.includes(w)) || t.includes(z[1]));
+const mapApt = () => S.ord && !S.ord.guest ? S.data.aps?.find(x => x.id === S.ord.apt) : null;
+const starTxt = r => r > 0 ? `★${(+r).toFixed(1)}` : 'חדש/ה';
+const kmTxt = k => +k < .3 ? 'באזור שלך' : `${(+k).toFixed(1)} ק״מ`;
+const dayTag = d => d === today() ? 'היום' : d === addDays(today(), 1) ? 'מחר' : `ביום ${DOW[new Date(d + 'T12:00:00Z').getUTCDay()]} ${fmtShort(d).split(', ').pop()}`;
+let MAPMOVE = null;   // why the map is moving: null = the user, 'lock' = typed address, 'view' = area only, 'quiet' = auto framing
+function mapGo(la, lo, zoom, why, fly = true){ if (!LMAP) return; MAPMOVE = why; fly ? LMAP.flyTo([la, lo], zoom, {duration:.7}) : LMAP.setView([la, lo], zoom, {animate:false}); }
+const mapFly = (la, lo, zoom) => mapGo(la, lo, zoom, 'view');
+// The Leaflet map is created once and kept alive; each paint only moves its element into the fresh #omap slot.
 async function drawMap(){
-  const el = document.getElementById('omap'); if (!el) return;
+  const slot = document.getElementById('omap'); if (!slot) return;
   try { await loadLeaflet(); } catch { return; }
-  if (!document.body.contains(el)) return;
-  if (LMAP) { try { LMAP.remove(); } catch {} LMAP = null; }
-  const m = LMAP = L.map(el, {zoomControl:false, attributionControl:true, scrollWheelZoom:false}).setView([29.5560, 34.9450], 13);
-  m.attributionControl.setPrefix(false);
-  const key = (S.cfg?.map_key || '').trim();
-  if (key) { el.classList.add('mt'); L.tileLayer(`https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=${encodeURIComponent(key)}`, {maxZoom:19, attribution:'© MapTiler © OpenStreetMap'}).addTo(m); }
-  else {
-    const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
-    L.tileLayer(esri('World_Light_Gray_Base'), {maxZoom:16, attribution:'Esri, HERE, Garmin, © OpenStreetMap'}).addTo(m);
-    L.tileLayer(esri('World_Light_Gray_Reference'), {maxZoom:16, pane:'overlayPane'}).addTo(m);
+  if (!document.body.contains(slot)) return;
+  if (!LMAP) {
+    MAPEL = document.createElement('div'); MAPEL.className = 'omap-live'; slot.appendChild(MAPEL);
+    const m = LMAP = L.map(MAPEL, {zoomControl:false, attributionControl:true, scrollWheelZoom:false, minZoom:12, maxBounds:EILAT_BOX, maxBoundsViscosity:.8}).setView(EILAT, 13);
+    m.attributionControl.setPrefix(false);
+    const key = (S.cfg?.map_key || '').trim(), opt = {updateWhenIdle:true, keepBuffer:1};
+    if (key) { MAPEL.classList.add('mt'); L.tileLayer(`https://api.maptiler.com/maps/positron/256/{z}/{x}/{y}${L.Browser.retina ? '@2x' : ''}.png?key=${encodeURIComponent(key)}`, {...opt, maxZoom:19, attribution:'© MapTiler © OpenStreetMap'}).addTo(m); }
+    else {
+      const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
+      L.tileLayer(esri('World_Light_Gray_Base'), {...opt, maxNativeZoom:16, maxZoom:18, attribution:'Esri, HERE, Garmin, © OpenStreetMap'}).addTo(m);
+      L.tileLayer(esri('World_Light_Gray_Reference'), {...opt, maxNativeZoom:16, maxZoom:18, pane:'overlayPane'}).addTo(m);
+    }
+    MAPLAYER = L.layerGroup().addTo(m); NEARLAYER = L.layerGroup().addTo(m);
+    m.on('movestart', () => document.querySelector('.cpin')?.classList.add('lift'));
+    m.on('moveend', pinMoved);
+    m.on('zoomend resize', () => { if (S.ord?.locked && S.ord.near?.length && MAPMOVE !== 'quiet') drawNear(false); });
+  } else if (MAPEL.parentNode !== slot) slot.appendChild(MAPEL);
+  const m = LMAP;
+  if (m.getSize().x !== MAPEL.clientWidth || m.getSize().y !== MAPEL.clientHeight) m.invalidateSize({pan:false});
+  const a = mapApt(), o = S.ord || {}, key = a ? 'apt:' + a.id : 'guest';
+  if (key !== MAPKEY) {   // focus only when the screen / property changes, never on ordinary form edits
+    MAPKEY = key;
+    if (a) { const z = ZONES.find(x => x[0] === a.zone), ll = a.lat ? [a.lat, a.lng] : z ? [z[2], z[3]] : null;
+      Object.assign(o, ll ? {lat:ll[0], lng:ll[1], locked:true, exact:!!a.lat, moved:false} : {lat:null, lng:null, locked:false});
+      ll ? mapGo(ll[0], ll[1], a.lat ? 16 : 15, 'quiet', false) : mapGo(...EILAT, 13, 'quiet', false); }
+    else if (o.locked && o.lat) mapGo(o.lat, o.lng, 16, 'quiet', false);
+    else mapGo(...EILAT, 13, 'quiet', false);
   }
-  const a = S.data.aps?.find(x => x.id === S.ord?.apt) || (S.ord?.guest ? {zone:S.ord.zone} : null), home = a?.zone && ZONES.find(z => z[0] === a.zone);
-  const km = (z1, z2) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(z2[2] - z1[2]), dLo = r(z2[3] - z1[3]); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(z1[2])) * Math.cos(r(z2[2])) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-  if (home) { L.marker([home[2], home[3]], {icon:L.divIcon({className:'', html:'<div class="upin" title="הנכס"><b></b><i></i></div>', iconSize:[34, 50], iconAnchor:[17, 50]}), zIndexOffset:1000}).addTo(m); m.setView([home[2], home[3]], 14); }
-  setTimeout(() => { if (LMAP !== m) return; m.invalidateSize(); if (home) m.setView([home[2], home[3]], 14); }, 60);
+  drawZones(); nearSync(); pinUi();
+}
+let NEARLAYER = null, NEAR_T = 0;
+// opening state: scattered available cleaners per zone (hidden once the property location is locked)
+function drawZones(){
+  const o = S.ord || {}, mk = (o.locked ? 'L' : 'Z') + JSON.stringify((S.data.map || []).map(z => [z.zone, z.available, z.on_call, (z.first_names || [])[0]]));
+  if (mk === MAPMK) return; MAPMK = mk; MAPLAYER.clearLayers();
+  if (o.locked) return;
   for (const z of S.data.map || []) {
     if (!z.available) continue;
-    const zz = ZONES.find(x => x[0] === z.zone); if (!zz) continue;
-    const eta = home ? Math.max(3, Math.round(3 + km(home, zz) * 2.5)) : null;
-    const nm = (z.first_names || [])[0], html = z.on_call && nm ? `<div class="zpin"><i></i><span>${esc(nm)}${eta ? ` · ${eta} דק׳` : ''}</span></div>` : '<div class="zdot"></div>';
-    L.marker([z.lat, z.lng], {icon:L.divIcon({className:'', html, iconSize:z.on_call && (z.first_names || [])[0] ? [90, 40] : [12, 12]}), keyboard:false, title:`${z.name}: ${z.available} מנקים`}).addTo(m);
+    const zz = ZONES.find(x => x[0] === z.zone) || [0, 0, z.lat, z.lng];
+    const html = `<div class="zcnt${z.on_call ? ' live' : ''}"><i></i>${z.available}</div>`;
+    L.marker([zz[2], zz[3]], {icon:L.divIcon({className:'', html, iconSize:[34, 34]}), keyboard:false, interactive:false, title:`${z.name}: ${z.available} מנקים זמינים`}).addTo(MAPLAYER);
   }
+}
+const nearKeyOf = o => o.locked && o.lat ? [o.lat.toFixed(4), o.lng.toFixed(4), o.day, o.time || '', o.hours, o.ptype || ptypeOf(mapApt()), o.urgency].join('|') : '';
+function nearSync(){
+  const o = S.ord; if (!o) return;
+  const k = nearKeyOf(o);
+  if (!k) { if (o.nearKey) { o.nearKey = ''; o.near = null; NEARLAYER?.clearLayers(); nearUi(); } return; }
+  if (k === o.nearKey) return;
+  o.nearKey = k; clearTimeout(NEAR_T); NEAR_T = setTimeout(() => nearLoad(k), 250);
+}
+async function nearLoad(k){
+  const o = S.ord; if (!o || o.nearKey !== k) return;
+  let rows = [];
+  try { rows = await api.rpc('cleaners_top4_public', {p_lat:o.lat, p_lng:o.lng, p_date:o.day, p_time:o.day === today() && !o.time ? null : (o.time || '09:00'), p_hours:o.hours || 3, p_ptype:o.ptype || ptypeOf(mapApt()), p_urgency:o.urgency || 'urgent'}) || []; } catch (e) { console.warn(e); }
+  if (o.nearKey !== k) return;
+  o.near = rows.slice(0, 4);
+  if (o.cleaner && !o.near.some(x => x.cid === o.cleaner)) { o.cleaner = null; toast('המנקה שבחרת לא פנוי/ה בזמן הזה. בחרו מנקה אחר/ת מהמפה.', 'err'); }
+  drawNear(true); nearUi(); sumUi();
+}
+function drawNear(frame){
+  if (!NEARLAYER || !LMAP) return; NEARLAYER.clearLayers(); MAPMK = null; drawZones();
+  const o = S.ord || {}, rows = o.near || [], pos = ringLayout(rows);
+  for (const [i, c] of rows.entries()) {
+    const sel = o.cleaner === c.cid;
+    const tag = c.tier === 3 ? `<em>פנוי/ה ${dayTag(c.free_day)}</em>` : '';
+    const html = `<button type="button" class="cpk${sel ? ' on' : ''}${c.tier === 3 ? ' later' : ''}" aria-label="${esc(c.first_name)}, ${starTxt(c.rating)}, ${c.km} ק״מ, ${c.price} ₪"><i></i><span><b>${esc(c.first_name)}</b> ${starTxt(c.rating)} · ${kmTxt(c.km)} · ₪${c.price}${tag}</span></button>`;
+    L.marker(pos[i], {icon:L.divIcon({className:'', html, iconSize:[1, 1], iconAnchor:[0, 0]}), zIndexOffset:sel ? 900 : 500, riseOnHover:true})
+      .on('click', () => ACT.nearPick({dataset:{cid:c.cid}})).addTo(NEARLAYER);
+  }
+  if (frame && rows.length) {   // zoom so the nearby cleaners fit, while the centre (the property pin) stays put
+    const c = LMAP.getCenter(), pts = rows.flatMap(x => [[x.lat, x.lng], [2 * c.lat - x.lat, 2 * c.lng - x.lng]]);
+    const z = Math.max(14, Math.min(16, LMAP.getBoundsZoom(L.latLngBounds(pts), false, L.point(70, 90))));
+    if (z !== LMAP.getZoom()) mapGo(c.lat, c.lng, z, 'quiet');
+  }
+}
+// Bubbles sit on a ring around the pin, each in roughly its real direction, never on top of the pin or of each other.
+// (Cleaner positions are approximate by design, so screen layout beats fake precision.)
+const RING = [0, 180, 40, 140, -30, -150, 90];
+function ringLayout(rows){
+  const m = LMAP, c = m.latLngToContainerPoint(m.getCenter()), used = new Set();
+  return rows.map((r, i) => {
+    const p = m.latLngToContainerPoint([r.lat, r.lng]), dx = p.x - c.x, dy = p.y - c.y, far = Math.hypot(dx, dy);
+    const want = far < 12 ? RING[i] : Math.atan2(dy, dx) * 180 / Math.PI;
+    let best = null, bd = 1e9;
+    for (const a of RING) { if (used.has(a)) continue; const d = Math.abs(((want - a + 540) % 360) - 180); if (d < bd) { bd = d; best = a; } }
+    used.add(best);
+    const rad = best * Math.PI / 180, R = (best === 0 || best === 180 ? 100 : 112) + Math.min(36, far / 6);
+    const W = m.getSize().x, x = Math.min(W - 92, Math.max(92, c.x + Math.cos(rad) * R));
+    return m.containerPointToLatLng([x, c.y + Math.sin(rad) * R]);
+  });
+}
+function nearUi(){
+  const el = document.getElementById('oNear'); if (!el) return;
+  const o = S.ord || {}, rows = o.near, pick = rows?.find(x => x.cid === o.cleaner);
+  el.innerHTML = !o.locked ? '' : !rows ? '<span class="nl-load">מחפשים מנקים פנויים ליד הנכס…</span>'
+    : !rows.length ? '<span>אין מנקים פנויים בשבועיים הקרובים לסוג הנכס הזה. אפשר להחליק ונשלח לכל המנקים באילת.</span>'
+    : rows[0].tier === 3 && !pick ? `<span><b>אין מנקים פנויים ביום שבחרת.</b> הכי קרוב: ${dayTag(rows[0].free_day)}. הקישו על מנקה במפה כדי לעבור לתאריך שלו/ה.</span>`
+    : pick ? `<span>נבחר/ה: <b>${esc(pick.first_name)}</b> ${starTxt(pick.rating)} · ₪${pick.price}. ההזמנה תישלח קודם אליו/ה.</span><button type="button" class="linkbtn" data-act="nearClear">ביטול</button>`
+    : `<span><b>${rows.length} ההתאמות הטובות ביותר</b>${rows.some(x => x.tier === 2) ? ' (כולל מאזורים סמוכים)' : ''}. הקישו על מנקה במפה כדי לבחור, או החליקו ונשלח לכולם.</span>`;
+}
+function sumUi(){
+  const el = document.getElementById('oSum'); if (!el) return;
+  const o = S.ord || {}, pick = o.near?.find(x => x.cid === o.cleaner), cfg = S.cfg || {};
+  const rate = o.urgency === 'urgent' ? (cfg.rate_urgent ?? 100) : (cfg.rate_scheduled ?? 80);
+  el.innerHTML = pick ? `<span>${esc(pick.first_name)} · ${PTYPE[o.ptype || ptypeOf(mapApt())] || ''}</span><b class="num">₪${pick.price}</b>` : `<span>${o.hours} שעות × ${rate} ₪</span><b class="num">₪${Math.round(rate * o.hours)}</b>`;
+}
+function pinMoved(){
+  document.querySelector('.cpin')?.classList.remove('lift');
+  const why = MAPMOVE; MAPMOVE = null;
+  const o = S.ord; if (!o || !LMAP) return;
+  if (why === 'quiet') { if (o.locked && o.near?.length) drawNear(false); return; }
+  const c = LMAP.getCenter(), la = +c.lat.toFixed(6), lo = +c.lng.toFixed(6), zoom = LMAP.getZoom();
+  if (o.lat && kmBetween(o.lat, o.lng, la, lo) < .003 && why !== 'lock') return;   // resize / zoom only
+  if (why === 'view') { o.locked = false; o.lat = la; o.lng = lo; drawZones(); nearSync(); pinUi(); return; }
+  if (!why && zoom < 14) { o.locked = false; o.lat = la; o.lng = lo; drawZones(); nearSync(); pinUi(); return; }
+  Object.assign(o, {lat:la, lng:lo, locked:true, exact:true, moved:!o.guest});
+  if (o.guest && why !== 'lock') reverseGeo(la, lo);
+  drawZones(); nearSync(); pinUi();
+}
+async function reverseGeo(la, lo){
+  const o = S.ord, setZone = z => { if (z && z[0] !== o.zone) { o.zone = z[0]; const sel = document.querySelector('[data-change=ordZone]'); if (sel) sel.value = z[0]; } };
+  let f = null;
+  try { const r = await fetch(`https://photon.komoot.io/reverse?lat=${la}&lon=${lo}&limit=1`); f = ((await r.json()).features || [])[0]?.properties; } catch {}
+  if (S.ord !== o || o.lat !== la) return;   // the pin moved again meanwhile
+  setZone(zoneByName(f?.district || f?.locality || '') || nearZone(la, lo));
+  const addr = f && (f.street ? f.street + (f.housenumber ? ' ' + f.housenumber : '') : f.name);
+  if (addr && (!o.address || o.addrAuto)) { o.address = addr; o.addrAuto = true; const inp = document.getElementById('oAddr'); if (inp) inp.value = addr; }
+}
+function pinUi(){
+  const o = S.ord || {}, btn = document.getElementById('pinOk'), tip = document.getElementById('pinTip');
+  if (tip) tip.textContent = !o.locked ? (LMAP && LMAP.getZoom() >= 14 ? 'עזבו את המפה כשהסיכה באזור הנכס' : 'הזיזו את המפה לאזור הנכס') : o.guest ? (zoneName(o.zone) || 'אזור הנכס') : (mapApt()?.name || 'הנכס');
+  if (btn) { btn.hidden = !o.moved; btn.disabled = !!o.saving; btn.textContent = o.saving ? 'שומר…' : 'שמירת מיקום הנכס'; }
+  document.querySelector('.cpin')?.classList.toggle('locked', !!o.locked);
+}
+async function geoSearch(q){
+  q = q.trim(); const box = document.getElementById('oSug');
+  if (q.length < 3) { GEO.res = []; if (box) box.innerHTML = ''; return; }
+  let res = GEO.cache[q];
+  if (!res) {
+    try {
+      const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q + ' אילת')}&limit=5&lat=${EILAT[0]}&lon=${EILAT[1]}&bbox=34.86,29.47,35.02,29.62`);
+      res = ((await r.json()).features || []).filter(f => (f.properties.city || '').includes('אילת') || kmBetween(EILAT[0], EILAT[1], f.geometry.coordinates[1], f.geometry.coordinates[0]) < 12)
+        .map(f => { const p = f.properties; return {lat:f.geometry.coordinates[1], lng:f.geometry.coordinates[0], label:[p.name, p.street && (p.street + (p.housenumber ? ' ' + p.housenumber : ''))].filter((x, i, arr) => x && arr.indexOf(x) === i).join(', '), sub:p.district || p.locality || '', exact:!!p.housenumber || ['house','building'].includes(p.type) || ['house','apartments','hotel','building'].includes(p.osm_value)}; })
+        .filter(x => x.label).slice(0, 4);
+      GEO.cache[q] = res;
+    } catch { res = []; }
+  }
+  if (GEO.q !== q) return;
+  GEO.res = res;
+  if (box) box.innerHTML = res.map((x, i) => `<li><button type="button" data-act="geoPick" data-i="${i}"><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></button></li>`).join('');
+  if (res[0]) geoGo(res[0], false);
+}
+function geoGo(r, picked){
+  const o = S.ord, z = zoneByName(r.sub) || nearZone(r.lat, r.lng);
+  if (z && z[0] !== o.zone) { o.zone = z[0]; const sel = document.querySelector('[data-change=ordZone]'); if (sel) sel.value = z[0]; }
+  mapGo(r.lat, r.lng, 15, 'lock');
 }
 async function show(view){ S.view = view; app.innerHTML = '<div class="loading"><div class="spin"></div></div>'; await refresh(); }
 async function refresh(silent){
@@ -1398,14 +1617,84 @@ const FREEZE_RES = !(DEMO && qs.has('res'));   // resident transparency (residen
 V.blocked = {html(){ return topbar() + `<main class="shell"><section class="card" style="margin-top:20px"><h2 style="font-size:20px">החשבון חסום</h2>
   <p class="muted" style="margin:6px 0 16px">החשבון הזה הושעה. לפרטים פנו לצוות GetSponga.</p><button class="btn ghost" data-act="signout">יציאה מהחשבון</button></section></main>`; }};
 const lpSeg = () => `<div class="seg" role="group" aria-label="למי האתר" style="max-width:420px">${[['committee','צריך ניקיון'], ['cleaner','אני מנקה']].map(([v, l]) => `<button aria-pressed="${S.lpAud === v}" data-act="lpAud" data-v="${v}">${l}</button>`).join('')}</div>`;
-const ZONES = [['north_beach','חוף צפוני והמלונות',29.5540,34.9640], ['center','מרכז העיר',29.5577,34.9519], ['old_city','העיר העתיקה',29.5545,34.9480], ['dekalim','הדקלים',29.5600,34.9440],
-  ['ganim','גנים',29.5630,34.9480], ['shahamon','שחמון',29.5700,34.9370], ['tzeelim','צאלים',29.5655,34.9425], ['yaelim','יעלים',29.5520,34.9390], ['tzofit','צופית',29.5480,34.9430],
-  ['mitzpe_yam','מצפה ים',29.5450,34.9370], ['ofir','אופיר',29.5610,34.9340], ['south_coast','חוף דרומי ואלמוג',29.5100,34.9250]];
+const ZONES = [['north_beach','חוף צפוני והמלונות',29.5540,34.9640], ['center','מרכז העיר',29.5577,34.9519], ['old_city','העיר העתיקה',29.5545,34.9480], ['dekalim','הדקלים',29.5596,34.9495],
+  ['ganim','גנים',29.5630,34.9480], ['shahamon','שחמון',29.5476,34.9358], ['tzeelim','צאלים',29.5655,34.9425], ['yaelim','יעלים',29.5640,34.9530], ['tzofit','צופית',29.5480,34.9430],
+  ['mitzpe_yam','מצפה ים',29.5560,34.9341], ['ofir','אופיר',29.5570,34.9440], ['south_coast','חוף דרומי ואלמוג',29.5100,34.9250]];
 const zoneName = k => ZONES.find(z => z[0] === k)?.[1] || '';
 const PTYPE = {vacation_apt:'דירת נופש', villa:'וילה', building_lobby:'לובי בניין'};
 const ptypeOf = a => a?.property_type || (a?.kind === 'building' ? 'building_lobby' : 'vacation_apt');
 const zoneSelect = (name, val, extra = '') => `<select class="inp" name="${name}" ${extra}><option value="">בחרו שכונה</option>${ZONES.map(([k, n]) => `<option value="${k}" ${val === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
 const brandMark = () => `<span class="brand"><img class="wmimg" src="icons/logo-wordmark.png" alt="GetSponga" width="152" height="42"></span>`;
+const DAYS_HE = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const phoneOk = v => /^(\+?972|0)?5\d{8}$/.test(String(v || '').replace(/[\s\-()]/g, ''));
+const chips = (k, items, sel, label) => `<div class="choices" role="group" aria-label="${label}">${items.map(([v, l]) => `<button type="button" class="choice" aria-pressed="${sel.includes(v)}" data-act="joinTog" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+function joinForm(j, mode){
+  // mode: 'apply' (new) | 'edit' (pending/approved cleaner editing)
+  return `<form class="joinf" data-submit="joinSend" novalidate>
+    ${mode === 'apply' ? `<label class="f"><span>שם מלא</span><input class="inp" data-bind="join.full_name" value="${esc(j.full_name || '')}" autocomplete="name"></label>
+    <div class="grid2"><label class="f"><span>טלפון (לוואטסאפ והתראות)</span><input class="inp" data-bind="join.phone" value="${esc(j.phone || '')}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-0000000"></label>
+    <label class="f"><span>אימייל</span><input class="inp" data-bind="join.email" value="${esc(j.email || '')}" type="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com"></label></div>` : ''}
+    <span class="flabel">באילו שכונות נוח לך לעבוד?</span>${chips('zones', ZONES.map(z => [z[0], z[1]]), j.zones || [], 'שכונות')}
+    <span class="flabel">סוגי ניקיון</span>${chips('types', Object.entries(PTYPE), j.types || [], 'סוגי ניקיון')}
+    <span class="flabel">ימים נוחים <small class="muted">(לא חובה, בלי בחירה = כל יום)</small></span>${chips('days', DAYS_HE.map((d, i) => [String(i), d]), (j.days || []).map(String), 'ימים נוחים')}
+    <div class="grid2"><label class="f"><span>תעריף לשעה (₪)</span><input class="inp" data-bind="join.hourly" value="${esc(j.hourly ?? '')}" type="number" inputmode="numeric" min="20" max="500" placeholder="למשל 70"></label>
+    <label class="f"><span>תעריף לסבב דירת נופש (₪) <small class="muted">לא חובה</small></span><input class="inp" data-bind="join.vacation" value="${esc(j.vacation ?? '')}" type="number" inputmode="numeric" min="50" max="3000" placeholder="למשל 250"></label></div>
+    ${mode === 'apply' ? `<div class="checks" style="margin:4px 0 14px"><label><input type="checkbox" data-bind="join.invoice" ${j.invoice ? 'checked' : ''}><span>אני עובד/ת כעצמאי/ת ויש לי אפשרות להוציא קבלה או חשבונית</span></label></div>` : `
+    <span class="flabel">התראות על עבודות חדשות</span>
+    <div class="tgl-row"><span><b>התראות לטלפון</b><small>${pushReady() ? 'פעילות במכשיר הזה' : 'מגיעות גם כשהאפליקציה סגורה'}</small></span>${pushReady() ? '<span class="tag">פעיל</span>' : '<button type="button" class="btn xs lagoon" data-act="pushOn">הפעלה</button>'}</div>
+    <label class="tgl-row"><span><b>מייל</b><small>${esc(j.email || S.profile?.email || '')} · השליחה תופעל בקרוב</small></span><input type="checkbox" class="tgl" data-bind="join.notify_email" ${j.notify_email !== false ? 'checked' : ''}></label>
+    <label class="tgl-row"><span><b>וואטסאפ</b><small>${esc(j.phone || '')} · בקרוב</small></span><input type="checkbox" class="tgl" data-bind="join.notify_whatsapp" ${j.notify_whatsapp ? 'checked' : ''}></label>`}
+    <button class="btn lagoon big" type="submit" ${j.sending ? 'disabled' : ''}>${j.sending ? 'שולח…' : mode === 'apply' ? 'שגר בקשת הצטרפות' : 'שמירת השינויים'}</button>
+    ${mode === 'apply' && !S.profile ? '<p class="muted small" style="text-align:center;margin-top:10px">בשליחה מתחברים עם Google, כדי שנוכל לעדכן אותך כשהפרופיל מאושר.</p>' : ''}
+  </form>`;
+}
+const cleanerToJoin = c => ({full_name:c.full_name, phone:c.phone, email:c.email, zones:[...(c.zones || [])], types:[...(c.work_types || [])], days:(c.available_days || []).map(String),
+  hourly:c.hourly_rate ?? '', vacation:c.vacation_rate ?? '', invoice:c.invoice_ok, notify_email:c.notify_email, notify_whatsapp:c.notify_whatsapp});
+async function finishCleanerDraft(){
+  let d; try { d = JSON.parse(localStorage.getItem('ce_cdraft') || 'null'); } catch {}
+  if (!d || !S.profile) return false;
+  localStorage.removeItem('ce_cdraft');
+  try { await api.rpc('cleaner_apply', joinArgs(d)); S.profile = await api.me(); S.joinDone = true; return true; }
+  catch (e) { S.join = d; toast(e.message, 'err'); return false; }
+}
+const joinArgs = j => ({p_full_name:(j.full_name || '').trim(), p_phone:(j.phone || '').trim(), p_email:(j.email || '').trim() || null, p_zones:j.zones || [], p_types:j.types || [],
+  p_days:(j.days || []).map(Number), p_hourly:+j.hourly || null, p_vacation:+j.vacation || null, p_invoice:!!j.invoice});
+function joinCheck(j, apply){
+  if (apply && (j.full_name || '').trim().length < 2) return 'נא למלא שם מלא';
+  if (apply && !phoneOk(j.phone)) return 'נא למלא מספר נייד תקין';
+  if (apply && j.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.email)) return 'כתובת המייל לא תקינה';
+  if (!(j.zones || []).length) return 'בחרו לפחות שכונה אחת';
+  if (!(j.types || []).length) return 'בחרו לפחות סוג ניקיון אחד';
+  if (!(+j.hourly >= 20 && +j.hourly <= 500)) return 'תעריף לשעה: בין 20 ל-500 ₪';
+  if (j.vacation && !(+j.vacation >= 50 && +j.vacation <= 3000)) return 'תעריף לסבב: בין 50 ל-3,000 ₪';
+  if (apply && !j.invoice) return 'כדי לעבוד דרך GetSponga צריך אפשרות להוציא קבלה או חשבונית';
+  return null;
+}
+V.join = {
+  async load(){
+    if (S.profile && !S.myCleaner) S.myCleaner = await api.myCleaner().catch(() => null);
+    if (S.myCleaner && !S.join?.edit) S.join = {...cleanerToJoin(S.myCleaner), edit:true};
+    S.join ??= {full_name:S.profile?.full_name || '', phone:S.profile?.phone || '', email:S.profile?.email || '', zones:[], types:Object.keys(PTYPE), days:[], hourly:'', vacation:'', invoice:false};
+  },
+  html(){
+    const c = S.myCleaner, j = S.join;
+    if (c && c.status !== 'approved') {
+      const rej = c.status === 'rejected';
+      return topbar() + `<main class="shell">
+        ${S.joinDone || !rej ? `<section class="card lime" style="text-align:center;padding:28px 20px">
+          <div class="circle" style="margin:0 auto 14px;background:#fff">${ICON.check}</div>
+          <h1 style="font-size:23px">הפרטים נקלטו בהצלחה!</h1>
+          <p style="margin-top:8px">הבקשה שלך בבדיקה. ברגע שהפרופיל יאושר תקבל/י עדכון ותוכל/י להתחיל לקבל הזמנות באזור שלך.</p></section>` : ''}
+        <section class="card"><div class="row between"><h3 style="font-size:17px;font-weight:700">סטטוס הפרופיל</h3>${rej ? '<span class="chip red">נדחה</span>' : '<span class="chip orange">ממתין לאישור</span>'}</div>
+          ${rej && c.reject_reason ? `<p class="small" style="margin-top:8px"><b>הסיבה:</b> ${esc(c.reject_reason)}. אפשר לעדכן ולשלוח שוב.</p>` : ''}
+          <div class="kv" style="margin-top:10px"><span>${esc(c.full_name)}</span><span dir="ltr">${esc(c.phone)}</span><span>${(c.zones || []).map(zoneName).join(', ')}</span><span>${money(c.hourly_rate)} לשעה</span></div>
+          <button class="btn sm ghost" style="margin-top:12px" data-act="recheck">בדיקה אם אושרתי</button></section>
+        <section class="card"><div class="card-h"><h3>${ICON.user} עדכון הפרטים</h3></div>${joinForm(j, 'edit')}</section></main>`;
+    }
+    return topbar() + `<main class="shell"><div class="hello"><p style="font-weight:600;color:var(--lime-ink)">למנקים עצמאיים באילת</p><h1>הצטרפות ל-GetSponga</h1><p>דקה אחת, ומתחילים לקבל עבודות באזור שלך.</p></div>
+      <section class="card">${joinForm(j, 'apply')}</section></main>`;
+  }
+};
 V.landing = {
   async load(){
     if ((S.lpAud ?? (qs.get('for') === 'cleaner' ? 'cleaner' : 'committee')) !== 'cleaner') {
@@ -1427,14 +1716,16 @@ V.landing = {
       <header class="gtop"><img src="icons/logo-wordmark.png" alt="GetSponga" width="150" height="42"><button class="btn xs odghost" data-act="lpAud" data-v="cleaner">אני מנקה</button></header>
       <div class="omap-wrap"><div id="omap" class="omap" dir="ltr" role="img" aria-label="מפת אילת עם אזורים שבהם יש מנקים זמינים"></div>
         <div class="omap-chip"><i></i>${onCall ? `${onCall} מנקים בכוננות כרגע באילת` : anyAv ? `${anyAv} מנקים פעילים באילת` : 'מנקים עצמאיים באילת'}</div>
-        <button class="omap-fab loc" data-act="ordLocate" aria-label="המיקום שלי: בחירת השכונה אוטומטית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button></div>
+        <div class="cpin" aria-hidden="true"><span class="cpin-tip" id="pinTip"></span><b></b><i></i></div>
+        <button class="omap-fab loc" data-act="ordLocate" aria-label="המיקום שלי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button></div>
       <section class="osheet">
         <span class="grab" aria-hidden="true"></span>
         <h1 style="font-size:24px;margin:0 0 4px">מנקה בדרך אליך, תוך דקות</h1>
         <p style="opacity:.75;margin:0 0 8px">דירת נופש, וילה או לובי בניין באילת. ממלאים, מחליקים, וזהו.</p>
         <h2 class="oh">1. איפה?</h2>
         <div class="seg2 dark" role="radiogroup" aria-label="סוג הנכס">${Object.entries(PTYPE).map(([k, l]) => `<label><input type="radio" name="gptype" value="${k}" data-change="ordPtype" ${o.ptype === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
-        <label class="f"><span>כתובת</span><input class="inp odark" data-bind="ord.address" value="${esc(o.address)}" placeholder="רחוב, מספר, דירה" autocomplete="street-address"></label>
+        <label class="f"><span>כתובת</span><input id="oAddr" class="inp odark" data-bind="ord.address" value="${esc(o.address)}" placeholder="למשל: שחמון 12, או שם הבניין" autocomplete="off" enterkeyhint="search"></label>
+        <ul class="osug" id="oSug" role="listbox" aria-label="הצעות כתובת"></ul>
         <label class="f"><span>שכונה</span><select class="inp odark" data-change="ordZone"><option value="">בחרו שכונה</option>${ZONES.map(([k, n]) => `<option value="${k}" ${o.zone === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <h2 class="oh">2. מתי?</h2>
         <div class="odays" role="radiogroup" aria-label="יום">${days.map((x, i) => { const f = freeOn(x);
@@ -1442,6 +1733,7 @@ V.landing = {
         <div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">
           <label class="sr" for="oTime">שעה</label><select id="oTime" class="inp odark" data-change="ordTime" style="flex:1">${o.day === today() ? `<option value="" ${!o.time ? 'selected' : ''}>הכי מהר שאפשר</option>` : ''}${hours.map(h => `<option value="${h}" ${o.time === h || (!o.time && o.day !== today() && h === '09:00') ? 'selected' : ''}>${h}</option>`).join('')}</select>
           <div class="ostep" role="group" aria-label="משך הניקיון"><button data-act="ordHours" data-v="-1" aria-label="פחות שעות">−</button><span><b class="num">${o.hours}</b> שעות</span><button data-act="ordHours" data-v="1" aria-label="יותר שעות">+</button></div></div>
+        <div class="onear" id="oNear" aria-live="polite"></div>
         <h2 class="oh">3. כמה דחוף?</h2>
         <div class="ourg" role="radiogroup" aria-label="סוג ההזמנה">
           <button role="radio" aria-checked="${o.urgency === 'scheduled'}" class="${o.urgency === 'scheduled' ? 'on' : ''}" data-act="ordUrg" data-v="scheduled">${ICON.cal}<span><b>סבב מתוכנן</b><small>${cfg.rate_scheduled ?? 80} ₪ לשעה</small></span></button>
@@ -1450,7 +1742,7 @@ V.landing = {
           <label class="f"><span>קוד כניסה / מיקום מפתח</span><input class="inp odark" id="oCode" value="${esc(o.code || '')}" autocomplete="off"></label>
           <label class="f"><span>הערה</span><textarea class="inp odark" id="oNote" placeholder="למשל: אורחים נכנסים ב-15:00">${esc(o.note || '')}</textarea></label>
           <label class="f"><span>טלפון לעדכונים</span><input class="inp odark" data-bind="ord.phone" value="${esc(o.phone || '')}" type="tel" inputmode="tel" dir="ltr" placeholder="050-0000000"></label></details>
-        <div class="osum"><div><span>${o.hours} שעות × ${rate} ₪</span><b class="num">₪${total}</b></div><small>משלמים ישירות למנקה אחרי הניקיון. בהחלקה מתחברים עם Google כדי שנוכל לעדכן אותך, וההזמנה יוצאת מיד למנקים.</small></div>
+        <div class="osum"><div id="oSum"><span>${o.hours} שעות × ${rate} ₪</span><b class="num">₪${total}</b></div><small>משלמים ישירות למנקה אחרי הניקיון. הכתובת המלאה נחשפת למנקה רק אחרי שההזמנה נסגרת. בהחלקה מתחברים עם Google כדי שנוכל לעדכן אותך, וההזמנה יוצאת מיד למנקים.</small></div>
         <div class="slide-wrap ${o.sending ? 'busy' : ''}"><label class="sr" for="oSlide">החלקה לאישור ההזמנה</label>
           <input id="oSlide" class="slide" type="range" min="0" max="100" value="0" ${o.sending ? 'disabled' : ''}><span class="slide-lbl">${o.sending ? 'מעבירים להתחברות…' : 'החליקו לאישור מהיר ⚡'}</span></div>
         <p class="small" style="opacity:.6;margin-top:10px;text-align:center">בהחלקה את/ה מסכים/ה ל<a href="terms.html" style="color:inherit">תנאי השימוש</a>. כבר רשומים? <button class="linkbtn" style="color:inherit" data-act="google" data-role="committee">כניסה</button></p>
@@ -1508,6 +1800,12 @@ V.landing = {
   html(){
     S.lpAud ??= qs.get('for') === 'cleaner' ? 'cleaner' : 'committee';
     if (S.lpAud !== 'cleaner') { S.lpAud = 'committee'; return this.guest(); }
+    S.join ??= {full_name:'', phone:'', email:'', zones:[], types:Object.keys(PTYPE), days:[], hourly:'', vacation:'', invoice:false};
+    return `<div class="lp"><div class="lp-top">${brandMark()}<button class="btn xs ghost" data-act="lpAud" data-v="committee">צריך ניקיון?</button></div>
+      <div class="hello"><p style="font-weight:600;color:var(--lime-ink)">למנקים עצמאיים באילת</p><h1>עבודות ניקיון באילת, ישר לטלפון</h1>
+        <p>דירות נופש, וילות ולובי בניינים. ממלאים פעם אחת, ומקבלים התראה על כל עבודה באזור שלך. הראשון שתופס, מקבל.</p></div>
+      <section class="card">${joinForm(S.join, 'apply')}</section>
+      <footer class="lp-foot">GetSponga היא פלטפורמה טכנולוגית שמחברת בין בעלי נכסים לבין מנקים עצמאיים באילת.<br><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer></div>`;
     const steps = [['נרשמים עם Google','בלי סיסמאות, שנייה וזה בפנים.'], ['פרטים ותשלום','כמה מילים עליך, ואיך מעבירים לך כסף.'], ['אימות זהות ועסק','צילום ת״ז ואישור עוסק. אחרי האישור מתחילים לקבל עבודות.'], ['מקבלים בניינים','ועדי בית פונים אליך, ואת/ה מאשר/ת מה שמתאים.']];
     const perks = [[ICON.bell,'עבודות ישר לטלפון','מדליקים ״זמין/ה עכשיו״ ומקבלים קודם את העבודות בשכונה שלך. הראשון שלוחץ ״קח עבודה״ מקבל.'],
       [ICON.wallet,'יודעים כמה מרוויחים','כל עבודה מראה מראש כמה שעות ומה הסכום שלך. הלקוח משלם לך ישירות.'],
@@ -1659,7 +1957,8 @@ V.cleaner = {
     const [tasks, pool, earn, contacts, history, settings, me, issues] = await Promise.all([
       api.cleanerTasks(), api.rpc('open_pool'), api.rpc('cleaner_earnings'), api.rpc('my_contacts'), api.cleanerHistory(), api.settings(), api.me(), api.cleanerIssues()
     ]);
-    const [sched, trustedBy, jobs] = await Promise.all([api.rpc('my_schedules').catch(() => []), api.rpc('my_trusted_by').catch(() => []), api.rpc('broadcast_jobs').catch(() => [])]);
+    const [sched, trustedBy, jobs, myc] = await Promise.all([api.rpc('my_schedules').catch(() => []), api.rpc('my_trusted_by').catch(() => []), api.rpc('broadcast_jobs').catch(() => []), api.myCleaner().catch(() => null)]);
+    S.myCleaner = myc; if (myc && !S.join?.edit) S.join = {...cleanerToJoin(myc), edit:true};
     S.profile = me;
     Object.assign(S.data, {tasks, pool, earn, contacts:contacts || [], history, settings, issues, sched:sched || [], trustedBy:trustedBy || [], jobs:jobs || []}); S.cfg = settings;
     if (qs.get('job')) { S.tab.c = 'today'; S.taskId = null; const jid = qs.get('job'); history.replaceState(null, '', location.pathname); setTimeout(() => document.getElementById('job-' + jid)?.scrollIntoView({block:'center'}), 300); }
@@ -1688,12 +1987,14 @@ V.cleaner = {
         <span class="mid"><b>${esc(a.name)}</b><span>${win(t)}${t.backup_cleaner === p.id ? ', כוננות גיבוי' : ''}${t.task_date < td ? ', מאתמול' : ''}</span></span>
         <span class="end" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${payOf(t) ? `<b class="num" style="font-size:16px">${money(payOf(t))}</b>` : ''}${chip(t.status)}</span></button></li>`; };
     const jobs = d.jobs || [];
+    const myc = S.myCleaner;
     const work = `<section class="card ${p.on_call ? 'lime' : ''}" style="margin-bottom:12px">
-        <div class="row between"><div><h3 style="font-size:18px;font-weight:700">${p.on_call ? 'את/ה בכוננות' : 'לא בכוננות'}</h3>
-          <p class="small ${p.on_call ? '' : 'muted'}">${p.on_call ? 'עבודות קרובות מגיעות אליך ראשון.' : 'הדליקו כדי לקבל ראשונים עבודות בשכונה.'}</p></div>
-          <button class="btn sm ${p.on_call ? 'ghost' : 'lagoon'}" ${p.on_call ? 'style="background:#fff"' : ''} data-act="onCall" data-on="${p.on_call ? '' : 1}">${p.on_call ? 'יציאה מכוננות' : 'זמין/ה עכשיו'}</button></div>
-        <div class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><label class="sr" for="cZone">השכונה שלי</label>${zoneSelect('zone', p.zone || '', 'id="cZone" data-change="zoneSet" style="flex:1"')}
-          ${pushReady() ? '<span class="tag">התראות פעילות</span>' : '<button class="btn sm ghost" style="background:#fff" data-act="pushOn">הפעלת התראות</button>'}</div></section>
+        <div class="row between"><div><span class="chip green" style="margin-bottom:6px">פרופיל פעיל</span><h3 style="font-size:18px;font-weight:700">${p.on_call ? 'זמין/ה לעבודות' : 'לא זמין/ה כרגע'}</h3>
+          <p class="small ${p.on_call ? '' : 'muted'}">${p.on_call ? 'עבודות באזור שלך מגיעות אליך ראשון.' : 'הדליקו כדי לקבל עבודות חדשות.'}</p></div>
+          <label class="tgl-big"><span class="sr">זמינות לעבודות</span><input type="checkbox" class="tgl" data-change="onCallTgl" ${p.on_call ? 'checked' : ''}></label></div>
+        <div class="row between" style="margin-top:10px;gap:8px"><span class="small">${myc ? `${(myc.zones || []).map(zoneName).join(', ') || 'בלי שכונה'} · ${money(myc.hourly_rate)} לשעה` : zoneName(p.zone) || 'בלי שכונה'}</span>
+          <button class="linkbtn" data-act="tab" data-key="c" data-id="profile">עריכה</button></div>
+        ${pushReady() ? '' : '<button class="btn sm ghost" style="background:#fff;margin-top:10px;width:100%" data-act="pushOn">הפעלת התראות לטלפון</button>'}</section>
       ${jobs.length ? `<div class="sec-h"><h2>עבודות פתוחות עכשיו</h2><span class="tag gold">${jobs.length}</span></div>
         ${jobs.map(j => `<section class="card jobc" id="job-${j.id}" style="margin-bottom:10px">
           <div class="row between"><span class="chip ${j.urgency === 'urgent' ? 'orange' : 'green'}">${j.urgency === 'urgent' ? 'דחוף' : 'מתוכנן'}</span><b class="num" style="font-size:24px">${money(j.cleaner_payout)}</b></div>
@@ -1701,7 +2002,7 @@ V.cleaner = {
           <p class="muted small">${j.task_date === today() ? 'היום' : fmtShort(j.task_date)}, ${win(j)} · ${j.est_hours} שעות${j.km != null ? ` · ${(+j.km).toFixed(1)} ק״מ ממך` : ''}</p>
           ${j.note ? `<p class="small" style="margin-top:6px">${esc(j.note)}</p>` : ''}
           <p class="muted small" style="margin-top:6px">הכתובת המלאה וקוד הכניסה נפתחים אחרי שלוקחים.</p>
-          <button class="btn lagoon" style="margin-top:12px" data-act="takeJob" data-id="${j.id}">קח עבודה</button></section>`).join('')}` : ''}`;
+          <button class="btn lagoon" style="margin-top:12px" data-act="takeJob" data-id="${j.id}">תפוס עבודה</button></section>`).join('')}` : ''}`;
     return work + `
       ${noPrices ? `<div class="alert orange" style="margin-top:0">עוד לא קבעת מחירון, ולכן אי אפשר לקחת עבודות פתוחות. <button class="linkbtn" data-act="tab" data-key="c" data-id="profile">קביעת מחירון</button></div>` : ''}
       <section class="card">
@@ -1849,10 +2150,7 @@ V.cleaner = {
         <label class="f"><span>איך מעבירים לך תשלום</span><input class="inp" name="payment_info" value="${esc(p.payment_info || '')}" placeholder="ביט 050-0000000"><small class="muted" style="display:block;margin-top:4px">מוצג רק לוועדי בית שאישרת.</small></label>
         <button class="btn lagoon" type="submit">שמירה</button>
       </form>
-      <form class="card" style="margin-top:12px" data-submit="workPrefs"><div class="card-h"><h3>${ICON.bell} איזה עבודות לשלוח לי</h3></div>
-        <label class="f"><span>השכונה שלי</span>${zoneSelect('zone', p.zone || '')}</label>
-        <ul class="checks">${Object.entries(PTYPE).map(([k, l]) => `<li><label><input type="checkbox" name="wt" value="${k}" ${(p.work_types || Object.keys(PTYPE)).includes(k) ? 'checked' : ''}><span>${l}</span></label></li>`).join('')}</ul>
-        <button class="btn lagoon sm" type="submit">שמירה</button></form>
+      ${S.myCleaner ? `<section class="card" style="margin-top:12px"><div class="row between"><h3 style="font-size:17px;font-weight:700">${ICON.bell} עבודות, תעריפים והתראות</h3><span class="chip green">פעיל</span></div>${joinForm(S.join || {...cleanerToJoin(S.myCleaner), edit:true}, 'edit')}</section>` : ''}
       <section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.check} הנהלים</h3></div><ul class="perks" style="margin:0"><li>עמידה בחלון הזמנים שסוכם.</li><li>צילום נזקים לפני תחילת העבודה.</li><li>4 תמונות סיום וצ׳ק-ליסט מלא בכל ניקיון.</li></ul></section>
       <div class="row" style="margin-top:12px"><a class="btn ghost sm" style="background:#fff" href="terms.html">תנאי שימוש</a><button class="btn ghost sm" style="background:#fff" data-act="signout">יציאה מהחשבון</button></div>`;
   }
@@ -2098,7 +2396,9 @@ V.committee = {
     const hours = Array.from({length:15}, (_, i) => `${String(7 + i).padStart(2, '0')}:00`);
     const sec = d.secrets?.[a.id] || {};
     return `<div class="omap-wrap"><div id="omap" class="omap" dir="ltr" role="img" aria-label="מפת אילת עם אזורים שבהם יש מנקים זמינים"></div>
-        <div class="omap-chip"><i></i>${onCall ? `${onCall} מנקים בכוננות כרגע באילת` : anyAv ? `${anyAv} מנקים פעילים באילת` : 'מחפשים מנקים באילת'}</div></div>
+        <div class="omap-chip"><i></i>${onCall ? `${onCall} מנקים בכוננות כרגע באילת` : anyAv ? `${anyAv} מנקים פעילים באילת` : 'מחפשים מנקים באילת'}</div>
+        <div class="cpin" aria-hidden="true"><span class="cpin-tip" id="pinTip"></span><b></b><i></i></div>
+        <button class="pin-ok" id="pinOk" type="button" data-act="pinOk" hidden>שמירת מיקום הנכס</button></div>
       <section class="osheet">
         <span class="grab" aria-hidden="true"></span>
         <div class="row between" style="align-items:center;margin-bottom:12px"><h1 style="font-size:22px;margin:0">הזמנת ניקיון מהירה</h1>
@@ -2112,6 +2412,7 @@ V.committee = {
         <div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">
           <label class="sr" for="oTime">שעה</label><select id="oTime" class="inp odark" data-change="ordTime" style="flex:1">${o.day === today() ? `<option value="" ${!o.time ? 'selected' : ''}>הכי מהר שאפשר</option>` : ''}${hours.map(h => `<option value="${h}" ${o.time === h || (!o.time && o.day !== today() && h === '09:00') ? 'selected' : ''}>${h}</option>`).join('')}</select>
           <div class="ostep" role="group" aria-label="משך הניקיון"><button data-act="ordHours" data-v="-1" aria-label="פחות שעות">−</button><span><b class="num">${o.hours}</b> שעות</span><button data-act="ordHours" data-v="1" aria-label="יותר שעות">+</button></div></div>
+        <div class="onear" id="oNear" aria-live="polite"></div>
         <h2 class="oh">2. סוג ההזמנה</h2>
         <div class="ourg" role="radiogroup" aria-label="סוג ההזמנה">
           <button role="radio" aria-checked="${o.urgency === 'scheduled'}" class="${o.urgency === 'scheduled' ? 'on' : ''}" data-act="ordUrg" data-v="scheduled">${ICON.cal}<span><b>סבב מתוכנן</b><small>${cfg.rate_scheduled ?? 80} ₪ לשעה</small></span></button>
@@ -2121,7 +2422,7 @@ V.committee = {
           <label class="f"><span>הערה לניקיון הזה (לא חובה)</span><textarea class="inp odark" id="oNote" placeholder="למשל: אורחים נכנסים ב-15:00">${esc(o.note || '')}</textarea></label>
           <div class="row" style="gap:8px;align-items:center"><button class="btn sm ${o.recording ? 'orange' : 'ghost odghost'}" data-act="ordRec">${o.recording ? '⏹ עצירה' : '🎙 הקלטה קולית'}</button>
             ${o.voiceUrl ? `<audio controls src="${esc(o.voiceUrl)}" style="height:36px;flex:1;min-width:0"></audio><button class="btn xs ghost odghost" data-act="ordRecDel" aria-label="מחיקת ההקלטה">✕</button>` : '<span class="small" style="opacity:.7">עד דקה, במקום להקליד</span>'}</div></details>
-        <div class="osum"><div><span>${o.hours} שעות × ${rate} ₪</span><b class="num">₪${total}</b></div><small>משלמים ישירות למנקה אחרי הניקיון. ההזמנה נשלחת קודם למנקים בכוננות בשכונה, ואחרי 2 דקות לכל המנקים באילת.</small></div>
+        <div class="osum"><div id="oSum"><span>${o.hours} שעות × ${rate} ₪</span><b class="num">₪${total}</b></div><small>משלמים ישירות למנקה אחרי הניקיון. ההזמנה נשלחת קודם למנקים בכוננות בשכונה, ואחרי 2 דקות לכל המנקים באילת.</small></div>
         <div class="slide-wrap ${o.sending ? 'busy' : ''}"><label class="sr" for="oSlide">החלקה לאישור ההזמנה</label>
           <input id="oSlide" class="slide" type="range" min="0" max="100" value="0" ${o.sending ? 'disabled' : ''}><span class="slide-lbl">${o.sending ? 'שולח למנקים…' : 'החליקו לאישור מהיר ⚡'}</span></div>
       </section>`;
@@ -2477,8 +2778,8 @@ V.admin = {
     const [profiles, aps, complexes, day, qa, settings, tags, bldMonth] = await Promise.all([
       api.profiles(), api.apartments(), api.complexes(), api.tasksOn(S.adminDate), api.qaTasks(), api.settings(), api.tags(), api.bldMonth()
     ]);
-    const [notices, audit, tokens, market] = await Promise.all([api.notices().catch(() => []), S.profile?.is_super ? api.audit().catch(() => []) : [], api.allTokens().catch(() => []), api.marketMonth().catch(() => [])]);
-    Object.assign(S.data, {profiles, aps, complexes, day, qa, settings, tags, bldMonth, notices, audit, tokens, market}); S.cfg = settings;
+    const [notices, audit, tokens, market, cleaners] = await Promise.all([api.notices().catch(() => []), S.profile?.is_super ? api.audit().catch(() => []) : [], api.allTokens().catch(() => []), api.marketMonth().catch(() => []), api.cleanersAll().catch(() => [])]);
+    Object.assign(S.data, {profiles, aps, complexes, day, qa, settings, tags, bldMonth, notices, audit, tokens, market, cleaners}); S.cfg = settings;
   },
   name(id){ return S.data.profiles.find(p => p.id === id)?.full_name || '—'; },
   html(){
@@ -2673,7 +2974,7 @@ V.admin = {
       ${pend.length ? pend.map(p => `<div class="card person"><span class="av">${initials(p.full_name)}</span><div class="info">
         <div class="row between"><h3>${esc(p.full_name)}</h3><span class="tag">${p.desired_role === 'host' ? 'בעל/ת נכס' : 'מנקה'}</span></div>
         <div class="kv"><span dir="ltr">${esc(p.phone || '')}</span><span>${esc(p.email || '')}</span>${p.business_type ? `<span>${BIZ[p.business_type]} <b dir="ltr">${esc(p.business_number || '')}</b></span>` : ''}${p.referred_by ? `<span>הופנה ע״י <b>${esc(this.name(p.referred_by))}</b></span>` : ''}</div>
-        <div class="kv" style="color:var(--muted)">${ans(p.onboarding)}</div>
+        ${(c => c ? `<div class="kv"><span>${(c.zones || []).map(zoneName).join(', ')}</span><span>${(c.work_types || []).map(t => PTYPE[t]).join(', ')}</span><span>${money(c.hourly_rate)} לשעה${c.vacation_rate ? ` · ${money(c.vacation_rate)} לסבב` : ''}</span><span>${c.available_days?.length ? 'ימים: ' + c.available_days.map(d => DAYS_HE[d]).join(' ') : 'כל יום'}</span><span>${c.invoice_ok ? 'מוציא/ה קבלות ✓' : ''}</span></div>` : `<div class="kv" style="color:var(--muted)">${ans(p.onboarding)}</div>`)((d.cleaners || []).find(c => c.id === p.id))}
         <div class="row" style="margin-top:12px">
           ${p.id_doc_path ? `<button class="btn xs ghost" data-act="kyc" data-p="${esc(p.id_doc_path)}">תעודת זהות</button>` : ''}
           ${p.business_doc_path ? `<button class="btn xs ghost" data-act="kyc" data-p="${esc(p.business_doc_path)}">אישור עוסק</button>` : ''}
@@ -2681,7 +2982,18 @@ V.admin = {
           <button class="btn xs green" data-act="review" data-id="${p.id}" data-ok="1">אישור כ${p.desired_role === 'host' ? 'בעל/ת נכס' : 'מנקה'}</button>
           <button class="btn xs ghost" data-act="review" data-id="${p.id}">דחייה</button></div></div></div>`).join('')
         : `<div class="card"><p class="muted">אין בקשות חדשות. שלחו את קישור האתר למנקים ולוועדי בית כדי להתחיל לגייס.</p></div>`}
+      ${this.rank()}
       ${this.users()}`;
+  },
+  rank(){
+    const r = S.rank || {zone:'', type:'', rows:null};
+    return `<section class="card" style="margin-top:18px"><div class="card-h"><h3>${ICON.users} מי מקבל עבודה ראשון</h3></div>
+      <p class="muted small" style="margin:-4px 0 10px">מנקים מאושרים לפי התאמה לשכונה, ואז מהתעריף הנמוך לגבוה. גל 1 מקבל ראשון (עד 5), גל 2 אחרי 2 דקות.</p>
+      <div class="row" style="gap:8px;flex-wrap:nowrap">${zoneSelect('rz', r.zone, 'data-change="rankZone" style="flex:1"')}
+        <select class="inp" data-change="rankType" style="width:auto"><option value="">כל הסוגים</option>${Object.entries(PTYPE).map(([k, l]) => `<option value="${k}" ${r.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      ${r.rows ? (r.rows.length ? `<ul class="rows" style="margin-top:10px">${r.rows.map((c, i) => `<li class="rowi"><span class="ic ${c.wave === 1 ? 'lime' : ''}">${i + 1}</span><span class="mid"><b>${esc(c.full_name)}${c.on_call ? ' · זמין/ה' : ''}</b><span>${(c.zones || []).map(zoneName).join(', ')}</span></span>
+          <span class="end" style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><b class="num">${money(c.hourly_rate)}</b><span class="tag">${c.wave === 1 ? 'גל 1' : c.wave === 2 ? 'קרוב' : 'גל 2'}</span></span></li>`).join('')}</ul>` : '<p class="muted" style="margin-top:10px">אין מנקים מאושרים שמתאימים.</p>') : ''}
+    </section>`;
   },
   users(){
     const d = S.data, sup = !!S.profile?.is_super, me = S.profile?.id;
@@ -2769,7 +3081,7 @@ V.admin = {
 /* ═════════════ actions ═════════════ */
 const setPath = (path, v) => {
   const k = path.split('.');
-  let o = k[0] === 'ob' ? S.ob : k[0] === 'draft' ? S.draft : k[0] === 'ord' ? (S.ord ??= {}) : S;
+  let o = k[0] === 'ob' ? S.ob : k[0] === 'draft' ? S.draft : k[0] === 'ord' ? (S.ord ??= {}) : k[0] === 'join' ? (S.join ??= {}) : S;
   for (let i = 1; i < k.length - 1; i++) o = o[k[i]] ??= {};
   o[k[k.length - 1]] = v;
   if (k[0] === 'draft') saveDrafts();
@@ -2811,7 +3123,7 @@ const ACT = {
   recheck: async () => { S.profile = await api.me(); route(); },
 
   /* onboarding */
-  obRole(el){ S.ob.role = el.dataset.v || null; S.ob.step = 0; if (el.dataset.v) localStorage.setItem('ce_role', el.dataset.v); scrollTo(0,0); paint(); if (S.ob.role === 'committee') CHG.kSearch(); },
+  obRole(el){ if (el.dataset.v === 'cleaner') { localStorage.setItem('ce_role', 'cleaner'); S.ob.role = 'cleaner'; return route(); } S.ob.role = el.dataset.v || null; S.ob.step = 0; if (el.dataset.v) localStorage.setItem('ce_role', el.dataset.v); scrollTo(0,0); paint(); if (S.ob.role === 'committee') CHG.kSearch(); },
   kPick(el){ const o = S.ob; o.claim = el.dataset.id || null; const b = (o.found || []).find(x => x.id === o.claim);
     if (b) Object.assign(o.answers, {address:b.address, city:b.city || o.answers.city, units:b.units_count || o.answers.units}); paint(); },
   obPick(el){ const {k, v, multi} = el.dataset; const a = S.ob.answers; if (multi) { a[k] = a[k] || []; a[k] = a[k].includes(v) ? a[k].filter(x => x !== v) : [...a[k], v]; } else a[k] = v; if (k === 'ptype' && v === 'building_lobby' && !S.ob.found) CHG.kSearch(); paint(); },
@@ -3100,6 +3412,7 @@ const ACT = {
   aptForm(el){ const a = el.dataset.id ? S.data.aps.find(x => x.id === el.dataset.id) : {}; S.modal = V.admin.aptForm(a); paint(); }
 };
 let REC = null;
+async function rankLoad(){ const r = S.rank; try { r.rows = await api.rpc('admin_rank_cleaners', {p_zone:r.zone || null, p_type:r.type || null, p_date:null}); } catch (e) { toast(e.message, 'err'); } paint(); }
 // guest draft → owner account + property + booking, right after Google sign-in
 async function finishDraft(){
   let d; try { d = JSON.parse(localStorage.getItem('ce_draft') || 'null'); } catch {}
@@ -3109,10 +3422,11 @@ async function finishDraft(){
   if (!['pending','host'].includes(S.profile.role)) { toast('החשבון הזה רשום כמנקה. להזמנת ניקיון צריך חשבון נפרד.', 'err'); return false; }
   try {
     const apt = await api.rpc('owner_quick_start', {p_full_name:S.profile.full_name || '', p_phone:d.phone || null, p_ptype:d.ptype, p_address:d.address, p_zone:d.zone || null});
+    if (d.lat) await api.rpc('set_apt_location', {p_apt:apt, p_lat:d.lat, p_lng:d.lng}).catch(e => console.warn(e));
     S.profile = await api.me();
     if (d.code) await api.secret(apt, {entry_code:d.code, lockbox_notes:null});
     const day = d.day < today() ? today() : d.day;
-    await api.rpc('book_cleaning', {p_apt:apt, p_date:day, p_time:day === today() && !d.time ? null : (d.time || '09:00'), p_urgency:d.urgency, p_hours:d.hours, p_note:d.note || null, p_voice:null});
+    await api.rpc('book_with_cleaner', {p_apt:apt, p_date:day, p_time:day === today() && !d.time ? null : (d.time || '09:00'), p_urgency:d.urgency, p_hours:d.hours, p_note:d.note || null, p_voice:null, p_cleaner:d.cleaner || null});
     localStorage.removeItem('ce_role');
     S.tab.k = 'order'; S.ord = {day:today(), urgency:'urgent', hours:null, time:'', apt};
     toast('ההזמנה נשלחה למנקים. נעדכן ברגע שמישהו לוקח אותה.');
@@ -3159,20 +3473,21 @@ Object.assign(ACT, {
       if (o.code != null && o.code.trim() !== (sec.entry_code || '')) await api.secret(a.id, {entry_code:o.code.trim() || null, lockbox_notes:sec.lockbox_notes || null});
       let voice = null;
       if (o.voice) voice = await api.upload('voice-notes', `${a.id}/${Date.now()}.${(o.voice.type || '').includes('mp4') ? 'm4a' : 'webm'}`, o.voice);
-      await api.rpc('book_cleaning', {p_apt:a.id, p_date:o.day, p_time:o.day === today() && !o.time ? null : (o.time || '09:00'), p_urgency:o.urgency, p_hours:o.hours, p_note:o.note || null, p_voice:DEMO ? null : voice});
-      Object.assign(o, {sending:false, note:'', voice:null, voiceUrl:null, notesOpen:false, code:undefined});
+      await api.rpc('book_with_cleaner', {p_apt:a.id, p_date:o.day, p_time:o.day === today() && !o.time ? null : (o.time || '09:00'), p_urgency:o.urgency, p_hours:o.hours, p_note:o.note || null, p_voice:DEMO ? null : voice, p_cleaner:o.cleaner || null});
+      Object.assign(o, {cleaner:null, nearKey:'', sending:false, note:'', voice:null, voiceUrl:null, notesOpen:false, code:undefined});
       await refresh(true);
       toast('ההזמנה נשלחה למנקים. נעדכן ברגע שמישהו לוקח אותה.');
       pushOffer();
     } catch (e) { o.sending = false; paint(); toast(e.message, 'err'); }
   },
+  joinTog(el){ const {k, v} = el.dataset, a = S.join[k] ||= []; S.join[k] = a.includes(v) ? a.filter(x => x !== v) : [...a, v]; el.setAttribute('aria-pressed', String(S.join[k].includes(v))); },
   async ordGuest(){
     const o = S.ord;
     o.note = document.getElementById('oNote')?.value ?? o.note; o.code = document.getElementById('oCode')?.value ?? o.code;
     const back = () => { const sl = document.getElementById('oSlide'); if (sl) sl.value = 0; };
     if ((o.address || '').trim().length < 3) { back(); return toast('נא למלא כתובת', 'err'); }
     if (!o.zone) { back(); return toast('בחרו שכונה, כדי שהמנקים הקרובים יקבלו ראשונים', 'err'); }
-    const draft = {ptype:o.ptype, address:o.address.trim(), zone:o.zone, day:o.day, time:o.time || '', hours:o.hours, urgency:o.urgency, note:o.note || '', code:o.code || '', phone:o.phone || '', ts:Date.now()};
+    const draft = {ptype:o.ptype, address:o.address.trim(), zone:o.zone, day:o.day, time:o.time || '', hours:o.hours, urgency:o.urgency, note:o.note || '', code:o.code || '', phone:o.phone || '', ...(o.locked && o.lat ? {lat:o.lat, lng:o.lng} : {}), cleaner:o.cleaner || null, ts:Date.now()};
     try { localStorage.setItem('ce_draft', JSON.stringify(draft)); localStorage.setItem('ce_role', 'committee'); } catch {}
     o.sending = true; paint();
     if (DEMO) { D.cur = 'new'; S.profile = D.me(); await finishDraft(); return route(); }
@@ -3259,17 +3574,22 @@ Object.assign(ACT, {
   async ntcDel(el){ if (!DEMO && !confirm('למחוק את ההודעה? היא תיעלם אצל כולם.')) return; try { await api.noticeDel(el.dataset.id); toast('ההודעה נמחקה'); await refresh(true); } catch (e) { toast(e.message, 'err'); } }
 });
 const CHG = {
+  async rankZone(el){ S.rank = {...(S.rank || {}), zone:el.value}; await rankLoad(); },
+  async rankType(el){ S.rank = {...(S.rank || {}), type:el.value}; await rankLoad(); },
+  async onCallTgl(el){ const on = el.checked; if (on && !S.profile.zone && !(S.myCleaner?.zones || []).length) { el.checked = false; return toast('בחרו קודם שכונה בפרופיל', 'err'); }
+    await run(async () => { await api.rpc('set_on_call', {p_on:on, p_zone:null}); S.profile.on_call = on; await refresh(true); }, on ? 'זמין/ה לעבודות' : 'לא זמין/ה כרגע'); if (on) pushOffer(); },
   ordLocate(){
     if (!navigator.geolocation) return toast('הדפדפן לא תומך במיקום', 'err');
     navigator.geolocation.getCurrentPosition(pos => {
       const {latitude:la, longitude:lo} = pos.coords, d2 = z => (z[2] - la) ** 2 + ((z[3] - lo) * Math.cos(la * Math.PI / 180)) ** 2;
       const best = [...ZONES].sort((x, y) => d2(x) - d2(y))[0];
       if (d2(best) > 0.0009) return toast('נראה שאת/ה לא באילת. בחרו שכונה מהרשימה.', 'err');
-      S.ord.zone = best[0]; paint(); toast('השכונה: ' + best[1]);
-    }, () => toast('אין הרשאה למיקום. בחרו שכונה מהרשימה.', 'err'), {enableHighAccuracy:false, timeout:8000, maximumAge:600000});
+      if (S.ord.guest && S.ord.zone !== best[0]) { S.ord.zone = best[0]; const sel = document.querySelector('[data-change=ordZone]'); if (sel) sel.value = best[0]; }
+      mapFly(la, lo, 17); toast('דייקו את הסיכה ולחצו "אישור מיקום"');
+    }, () => toast('אין הרשאה למיקום. הקלידו כתובת או בחרו שכונה.', 'err'), {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
   },
   ordPtype(el){ S.ord.ptype = el.value; S.ord.hours = null; paint(); },
-  ordZone(el){ S.ord.zone = el.value; paint(); },
+  ordZone(el){ S.ord.zone = el.value; const z = ZONES.find(x => x[0] === el.value); paint(); if (z) mapFly(z[2], z[3], 15); },
   ordApt(el){ S.ord = {...S.ord, apt:el.value, hours:null, code:undefined}; paint(); },
   ordTime(el){ S.ord.time = el.value; paint(); },
   async zoneSet(el){ await run(async () => { await api.rpc('set_work_prefs', {p_zone:el.value || null, p_types:S.profile.work_types || ['vacation_apt','villa','building_lobby']}); S.profile.zone = el.value; await refresh(true); }, 'השכונה נשמרה'); },
@@ -3320,6 +3640,22 @@ const CHG = {
     await run(async () => { await api.rpc('admin_set_verified', {p_user:p.id, p_verified:el.value === 'paid' ? true : el.value === 'refunded' ? false : p.is_verified, p_deposit_status:el.value}); await refresh(true); }, 'עודכן'); }
 };
 const SUB = {
+  async joinSend(){
+    const j = S.join, apply = !j.edit || !S.myCleaner, err = joinCheck(j, apply && !S.myCleaner);
+    if (err) return toast(err, 'err');
+    if (!S.profile) {
+      try { localStorage.setItem('ce_cdraft', JSON.stringify(j)); localStorage.setItem('ce_role', 'cleaner'); } catch {}
+      if (DEMO) { D.cur = 'new'; S.profile = D.me(); await finishCleanerDraft(); S.myCleaner = await api.myCleaner(); S.join = null; return route(); }
+      return ACT.google({dataset:{role:'cleaner'}});
+    }
+    j.sending = true; paint();
+    try {
+      if (S.myCleaner) await api.rpc('cleaner_update', {p_zones:j.zones, p_types:j.types, p_days:(j.days || []).map(Number), p_hourly:+j.hourly, p_vacation:+j.vacation || null, p_notify_email:j.notify_email !== false, p_notify_whatsapp:!!j.notify_whatsapp});
+      else { await api.rpc('cleaner_apply', joinArgs(j)); S.joinDone = true; S.profile = await api.me(); }
+      S.myCleaner = await api.myCleaner(); S.join = null; j.sending = false;
+      toast(S.joinDone && !j.edit ? 'הבקשה נשלחה' : 'נשמר'); await refresh(true);
+    } catch (e) { j.sending = false; paint(); toast(e.message, 'err'); }
+  },
   async rates(f){
     await run(async () => { await api.upd('settings', 1, {rate_scheduled:+f.rs.value, rate_urgent:+f.ru.value, platform_fee_pct:+f.fee.value, tier1_km:+f.km.value, map_key:f.mk.value.trim() || null, updated_at:nowIso()}); await refresh(true); }, 'המחירים נשמרו');
   },
@@ -3520,6 +3856,40 @@ document.addEventListener('click', e => {
   if (el.tagName === 'A') return;
   e.preventDefault(); f(el, e);
 });
+Object.assign(ACT, {
+  async pinOk(){
+    const o = S.ord, a = mapApt(); if (!o || !a || !o.lat) return;
+    o.saving = true; pinUi();
+    try { await api.rpc('set_apt_location', {p_apt:a.id, p_lat:o.lat, p_lng:o.lng}); a.lat = o.lat; a.lng = o.lng; o.moved = false; toast('אזור הנכס נשמר'); }
+    catch (e) { toast(e.message, 'err'); }
+    o.saving = false; pinUi();
+  },
+  nearPick(el){
+    const o = S.ord, c = o?.near?.find(x => x.cid === el.dataset.cid); if (!c) return;
+    const pt = o.ptype || ptypeOf(mapApt()), later = c.tier === 3;
+    S.modal = `<div class="qpick"><div class="row between" style="align-items:flex-start"><div><h2 style="margin:0">${esc(c.first_name)}</h2>
+        <p class="small" style="margin:4px 0 0">${c.rating > 0 ? `★ ${(+c.rating).toFixed(1)} · ${c.rating_count} ביקורות` : 'מנקה חדש/ה בפלטפורמה'} · ${+c.km < .3 ? 'באזור הנכס' : `כ-${(+c.km).toFixed(1)} ק״מ מהנכס`}</p></div>
+        <b class="num" style="font-size:24px">₪${c.price}</b></div>
+      <p class="small" style="margin:10px 0 0">${PTYPE[pt]} · ${o.hours} שעות${later ? ` · <b>פנוי/ה ${dayTag(c.free_day)}</b>` : ''}</p>
+      <p class="small" style="opacity:.75;margin:6px 0 14px">ההזמנה נשלחת קודם אל ${esc(c.first_name)}. אם לא תאשר/י תוך 2 דקות, נשלח אותה גם למנקים נוספים באילת.</p>
+      <button class="btn lagoon big" data-act="nearChoose" data-cid="${c.cid}">${later ? `בחירה ב${esc(c.first_name)} ל${dayTag(c.free_day).replace(/^ביום /, 'יום ')}` : `בחירה ב${esc(c.first_name)}`}</button>
+      <button class="btn ghost" style="margin-top:8px;width:100%" data-act="closeModal" data-force="1">חזרה למפה</button></div>`;
+    paint();
+  },
+  nearChoose(el){
+    const o = S.ord, c = o?.near?.find(x => x.cid === el.dataset.cid); if (!c) return;
+    o.cleaner = c.cid; S.modal = null;
+    if (c.tier === 3 && c.free_day !== o.day) { o.day = c.free_day; if (o.day !== today() && !o.time) o.time = '09:00'; }
+    paint(); drawNear(false);
+    setTimeout(() => document.getElementById('oSlide')?.scrollIntoView({behavior:'smooth', block:'center'}), 80);
+  },
+  nearClear(){ S.ord.cleaner = null; drawNear(false); nearUi(); sumUi(); },
+  geoPick(el){
+    const r = GEO.res[+el.dataset.i]; if (!r) return;
+    S.ord.address = r.label; S.ord.addrAuto = false; const inp = document.getElementById('oAddr'); if (inp) inp.value = r.label;
+    document.getElementById('oSug').innerHTML = ''; GEO.res = []; geoGo(r, true);
+  },
+});
 document.addEventListener('change', e => { const f = CHG[e.target.dataset.change]; if (f) f(e.target, e); });
 function filterUsers(){
   const q = (document.getElementById('uq')?.value || '').trim().toLowerCase(), r = document.getElementById('ur')?.value || '';
@@ -3528,7 +3898,7 @@ function filterUsers(){
 document.addEventListener('input', e => { if (e.target.dataset.filter) return filterUsers(); if (S.ord && e.target.id === 'oNote') S.ord.note = e.target.value; if (S.ord && e.target.id === 'oCode') S.ord.code = e.target.value; if (e.target.id === 'oSlide' && +e.target.value >= 96 && !S.ord?.sending) { e.target.value = 100; ACT.ordBook(); } });
 document.addEventListener('change', e => { if (e.target.id === 'oSlide' && +e.target.value < 96) e.target.value = 0; });
 document.addEventListener('change', e => { if (e.target.dataset.filter) filterUsers(); });
-document.addEventListener('input', e => { const b = e.target.dataset.bind; if (b) setPath(b, e.target.type === 'checkbox' ? e.target.checked : e.target.value); });
+document.addEventListener('input', e => { const b = e.target.dataset.bind; if (b) setPath(b, e.target.type === 'checkbox' ? e.target.checked : e.target.value); if (e.target.id === 'oAddr') { if (S.ord) S.ord.addrAuto = false; clearTimeout(GEO.t); const q = GEO.q = e.target.value.trim(); GEO.t = setTimeout(() => geoSearch(q), 650); } });
 document.addEventListener('submit', e => { const f = SUB[e.target.dataset.submit]; if (f) { e.preventDefault(); f(e.target); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.modal || S.lb)) { S.modal = null; S.lb = null; askResolve?.(null); paint(); } });
 
@@ -3538,6 +3908,7 @@ function route(){
   if (!p) return show(V.landing);
   if (p.blocked_at && !IMP) return show(V.blocked);
   if (p.role === 'admin') return show(V.admin);
+  if (p.role !== 'admin' && p.role !== 'host' && (p.desired_role === 'cleaner' || (p.role === 'pending' && (localStorage.getItem('ce_role') === 'cleaner' || S.ob?.role === 'cleaner'))) && !(p.role === 'cleaner' && p.status === 'approved')) return show(V.join);
   if (p.status !== 'approved' || p.role === 'pending') return show(V.onboarding);
   if (p.role === 'cleaner') return show(V.cleaner);
   if (p.role === 'host') return show(V.committee);   // vacation-host screens are frozen (V.host kept in code)
@@ -3592,6 +3963,7 @@ async function boot(){
     try { S.cfg = await q(sb.from('settings').select('*').eq('id', 1).single()); } catch { S.cfg = {}; }
     S.profile = await api.me();
     if (S.profile && localStorage.getItem('ce_draft')) await finishDraft();
+    if (S.profile && localStorage.getItem('ce_cdraft')) await finishCleanerDraft();
     await loadNotices(); await loadChat();
     if (location.search.includes('code=')) history.replaceState(null, '', location.pathname + (qs.has('demo') ? '?demo' : ''));
     route(); live(); if (!IMP) setTimeout(() => INST.maybe(), 1200);

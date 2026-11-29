@@ -1,5 +1,5 @@
 // GetSponga — service worker: always fetch the latest site; cached copy only when offline.
-const CACHE = 'sponga-v4';
+const CACHE = 'sponga-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
