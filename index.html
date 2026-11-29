@@ -1755,10 +1755,48 @@ function pinUi(){
   if (btn) { btn.hidden = !o.moved; btn.disabled = !!o.saving; btn.textContent = o.saving ? 'שומר…' : 'שמירת מיקום הנכס'; }
   document.querySelector('.cpin')?.classList.toggle('locked', !!o.locked);
 }
+// ITM (EPSG:2039, Israel 1993 / GRS80) -> WGS84. Inverse transverse Mercator + 7-parameter Helmert (PROJ towgs84, position-vector).
+function itmToWgs84(E, N){
+  const a = 6378137, f = 1 / 298.257222101, k0 = 1.0000067, lat0 = 31.7343936111111 * Math.PI / 180, lon0 = 35.2045169444444 * Math.PI / 180, E0 = 219529.584, N0 = 626907.39;
+  const e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const M = p => a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * p) + (15 * e2 * e2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * p) - (35 * e2 ** 3 / 3072) * Math.sin(6 * p));
+  const m = M(lat0) + (N - N0) / k0, mu = m / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256)), e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + (151 * e1 ** 3 / 96) * Math.sin(6 * mu) + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+  const C1 = ep2 * Math.cos(p1) ** 2, T1 = Math.tan(p1) ** 2, N1 = a / Math.sqrt(1 - e2 * Math.sin(p1) ** 2), R1 = a * (1 - e2) / (1 - e2 * Math.sin(p1) ** 2) ** 1.5, D = (E - E0) / (N1 * k0);
+  const lat = p1 - (N1 * Math.tan(p1) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D ** 4 / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D ** 6 / 720);
+  const lon = lon0 + (D - (1 + 2 * T1 + C1) * D ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D ** 5 / 120) / Math.cos(p1);
+  // geodetic -> ECEF (GRS80), Helmert, ECEF -> geodetic (WGS84)
+  const nu = a / Math.sqrt(1 - e2 * Math.sin(lat) ** 2), X = nu * Math.cos(lat) * Math.cos(lon), Y = nu * Math.cos(lat) * Math.sin(lon), Z = nu * (1 - e2) * Math.sin(lat);
+  const sec = Math.PI / 648000, rx = -0.33077 * sec, ry = -1.85269 * sec, rz = 1.66969 * sec, s = 1 + 5.4248e-6;
+  const X2 = -24.0024 + s * (X - rz * Y + ry * Z), Y2 = -17.1032 + s * (rz * X + Y - rx * Z), Z2 = -17.8444 + s * (-ry * X + rx * Y + Z);
+  const fw = 1 / 298.257223563, e2w = fw * (2 - fw), pp = Math.hypot(X2, Y2); let la = Math.atan2(Z2, pp * (1 - e2w));
+  for (let i = 0; i < 6; i++) { const nw = a / Math.sqrt(1 - e2w * Math.sin(la) ** 2); la = Math.atan2(Z2 + e2w * nw * Math.sin(la), pp); }
+  return [la * 180 / Math.PI, Math.atan2(Y2, X2) * 180 / Math.PI];
+}
+// Israeli address search through GovMap's search service (token from admin settings). Any failure, timeout,
+// missing token or empty answer returns null, and the caller falls back to the existing search unchanged.
+async function govSearch(q){
+  const tok = (S.cfg?.govmap_token || '').trim(); if (!tok) return null;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 3500);
+  try {
+    const r = await fetch('https://www.govmap.gov.il/api/search-service/api-search', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({apiKey:tok, searchText:`${q} אילת`}), signal:ctl.signal});
+    if (!r.ok) return null;
+    const j = await r.json(), list = Array.isArray(j) ? j : (j.results || j.data || j.items || j.Results || []);
+    const out = (Array.isArray(list) ? list : []).map(it => {
+      const m = /POINT\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)/i.exec(it.centroid || it.Centroid || ''); if (!m) return null;
+      const [lat, lng] = itmToWgs84(+m[1], +m[2]), type = String(it.type || it.Type || '').toLowerCase();
+      const label = String(it.text || it.Text || '').replace(/\s*,?\s*אילת\s*$/, '').trim();
+      return label ? {lat, lng, label, sub:'אילת', exact:type === 'address' || type === 'poi', src:'govmap'} : null;
+    }).filter(x => x && kmBetween(EILAT[0], EILAT[1], x.lat, x.lng) < 12).slice(0, 4);
+    return out.length ? out : null;
+  } catch { return null; }
+  finally { clearTimeout(timer); }
+}
 async function geoSearch(q){
   q = q.trim(); const box = document.getElementById('oSug');
   if (q.length < 3) { GEO.res = []; if (box) box.innerHTML = ''; return; }
   let res = GEO.cache[q];
+  if (!res) { res = await govSearch(q); if (res) GEO.cache[q] = res; }
   if (!res) {
     try {
       const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q + ' אילת')}&limit=5&lat=${EILAT[0]}&lon=${EILAT[1]}&bbox=34.86,29.47,35.02,29.62`);
@@ -1975,8 +2013,8 @@ V.join = {
 V.landing = {
   async load(){
     if ((S.lpAud ?? (qs.get('for') === 'cleaner' ? 'cleaner' : 'committee')) !== 'cleaner') {
-      const [map, avail] = await Promise.all([api.rpc('cleaner_map_public').catch(() => []), api.rpc('day_availability_public', {p_days:7}).catch(() => [])]);
-      S.data.map = map || []; S.data.avail = avail || [];
+      const [map, avail, cfg] = await Promise.all([api.rpc('cleaner_map_public').catch(() => []), api.rpc('day_availability_public', {p_days:7}).catch(() => []), S.cfg ? S.cfg : api.settings().catch(() => null)]);
+      S.data.map = map || []; S.data.avail = avail || []; if (cfg) S.cfg = cfg;
     }
   },
   guest(){
@@ -3204,6 +3242,7 @@ V.admin = {
         <div class="grid2"><label class="f"><span>סבב מתוכנן (₪ לשעה)</span><input class="inp" name="rs" type="number" min="1" value="${st.rate_scheduled ?? 80}"></label><label class="f"><span>גיבוי דחוף (₪ לשעה)</span><input class="inp" name="ru" type="number" min="1" value="${st.rate_urgent ?? 100}"></label></div>
         <div class="grid2"><label class="f"><span>עמלת פלטפורמה (%)</span><input class="inp" name="fee" type="number" min="0" max="50" value="${st.platform_fee_pct ?? 20}"></label><label class="f"><span>רדיוס שלב 1 (ק״מ)</span><input class="inp" name="km" type="number" min="1" max="20" step="0.5" value="${st.tier1_km ?? 3}"></label></div>
         <label class="f"><span>מפתח מפה של MapTiler (לא חובה)</span><input class="inp" name="mk" dir="ltr" autocomplete="off" value="${esc(st.map_key || '')}" placeholder="ריק = מפת ברירת המחדל"></label>
+        <label class="f"><span>Token של GovMap לחיפוש כתובות (לא חובה)</span><input class="inp" name="gm" dir="ltr" autocomplete="off" value="${esc(st.govmap_token || '')}" placeholder="ריק = החיפוש הקיים"></label>
         <button class="btn sm lagoon" type="submit">שמירה</button><p class="muted small" style="margin-top:8px">המחירים חלים על הזמנות חדשות. הזמנות קיימות שומרות את המחיר שהוצג.</p></form>
       <h2 style="font-size:18px;font-weight:700;margin-bottom:10px">בניינים</h2>
       <div class="stats">
@@ -4042,7 +4081,7 @@ const SUB = {
     } catch (e) { j.sending = false; paint(); toast(e.message, 'err'); }
   },
   async rates(f){
-    await run(async () => { await api.upd('settings', 1, {rate_scheduled:+f.rs.value, rate_urgent:+f.ru.value, platform_fee_pct:+f.fee.value, tier1_km:+f.km.value, map_key:f.mk.value.trim() || null, updated_at:nowIso()}); await refresh(true); }, 'המחירים נשמרו');
+    await run(async () => { await api.upd('settings', 1, {rate_scheduled:+f.rs.value, rate_urgent:+f.ru.value, platform_fee_pct:+f.fee.value, tier1_km:+f.km.value, map_key:f.mk.value.trim() || null, govmap_token:f.gm.value.trim() || null, updated_at:nowIso()}); await refresh(true); }, 'המחירים נשמרו');
   },
   async propSave(f){
     const v = Object.fromEntries(new FormData(f)), id = f.dataset.id, pt = v.ptype || 'vacation_apt';
