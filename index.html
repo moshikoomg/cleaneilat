@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ועדלי · ועד בית דיגיטלי ושקיפות לבנייני מגורים</title>
-<meta name="description" content="ועד בית דיגיטלי ושקיפות לדיירים: מתי ניקו את הבניין ועם אילו תמונות, הקבלות של הבניין והצעות מחיר מספקים, במקום אחד. חינם לוועדי בית באילת.">
-<meta name="theme-color" content="#ECEEF1">
+<title>GetSponga · ניקיון לדירות נופש, וילות ובניינים באילת</title>
+<meta name="description" content="GetSponga: מזמינים ניקיון לדירת נופש, וילה או לובי בניין באילת, והמנקים העצמאיים הקרובים מקבלים את העבודה לטלפון. מתוכנן או דחוף.">
+<meta name="theme-color" content="#0C3A40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="ועדלי">
-<meta name="application-name" content="ועדלי">
+<meta name="apple-mobile-web-app-title" content="GetSponga">
+<meta name="application-name" content="GetSponga">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +20,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
-  --bg:#ECEEF1; --card:#FFFFFF; --soft:#F5F6F8; --line:#E6E8EC;
+  --bg:#EAF1F1; --card:#FFFFFF; --soft:#F5F6F8; --line:#E6E8EC;
   --ink:#14171C; --ink2:#4B525C; --muted:#8C929B;
-  --lime:#C7F17C; --lime2:#B5E866; --lime-soft:#EDFAD6; --lime-ink:#2F5410;
-  --forest:#1F3B17; --forest2:#2C5022;
+  --lime:#62EFB8; --lime2:#3FE3A2; --lime-soft:#DDFBEE; --lime-ink:#0B5C45;
+  --forest:#0C3A40; --forest2:#125660;
+  --teal-deep:#0A2A30; --teal-card:#123A42; --mint:#62EFB8;
   --orange:#F08A24; --orange-soft:#FFF0DF; --orange-ink:#9A4F05;
   --red:#E5484D; --red-soft:#FDECEC;
   --gray-soft:#EEF0F2; --gray-ink:#666D77;
@@ -93,6 +94,7 @@ textarea.inp{min-height:90px;resize:vertical;padding-top:14px}
 .top-in{display:flex;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:12px 16px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.2px}
 .brand i{display:block;width:32px;height:32px;background:url("icons/icon-192.png") center/100% no-repeat}
+.wm{font-weight:800;letter-spacing:-.5px;direction:ltr;unicode-bidi:isolate;color:var(--forest)}.wm b{font-weight:800;color:#18B884}
 .top .sp{flex:1}
 .who{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:right}
 .who b{display:block;font-size:17px;font-weight:600}
@@ -288,6 +290,61 @@ textarea.inp{min-height:90px;resize:vertical;padding-top:14px}
 [hidden]{display:none!important}
 .impbar{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#B42318;color:#fff;padding:10px 14px;font-size:14px;line-height:1.4}
 .impbar .btn{background:#fff;color:#B42318;flex:none}
+.omap-wrap{position:relative;border-radius:28px 28px 0 0;overflow:hidden;background:var(--teal-deep);height:min(42vh,340px);margin:-4px 0 0}
+.omap{position:absolute;inset:0;background:var(--teal-deep)}
+.omap-chip{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;background:rgba(10,42,48,.88);color:#fff;border:1px solid rgba(98,239,184,.35);padding:7px 14px;border-radius:999px;font-size:13.5px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.omap-chip i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(98,239,184,.25)}
+.osheet{position:relative;z-index:2;background:var(--teal-deep);color:#EAF7F3;border-radius:28px;padding:18px 16px 22px;margin-top:-26px;box-shadow:0 -10px 30px -12px rgba(0,0,0,.4)}
+.osheet .grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 12px}
+.osheet h1,.osheet h2{color:#fff}
+.oh{font-size:16px;font-weight:700;margin:18px 0 10px}
+.otag{background:var(--teal-card);padding:6px 12px;border-radius:999px;font-size:13.5px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inp.odark{background:var(--teal-card);color:#fff;border-color:transparent}
+.inp.odark option{color:#111}
+.odays{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.oday{flex:none;min-width:62px;border:0;border-radius:18px;background:var(--teal-card);color:#fff;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.oday b{font-size:15px}.oday small{opacity:.7;font-size:12px}
+.oday.on{background:var(--mint);color:var(--teal-deep)}.oday.on small{opacity:.85}
+.dot{width:7px;height:7px;border-radius:50%;margin-top:4px}.dot.g{background:var(--mint)}.dot.o{background:#F7A23B}.dot.n{background:rgba(255,255,255,.25)}
+.oday.on .dot.g{background:var(--teal-deep)}
+.ostep{display:flex;align-items:center;gap:4px;background:var(--teal-card);border-radius:16px;padding:4px}
+.ostep button{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:20px}
+.ostep span{padding:0 6px;white-space:nowrap;font-size:14px}
+.ourg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ourg button{display:flex;gap:10px;align-items:center;text-align:right;border:1.5px solid transparent;border-radius:20px;background:var(--teal-card);color:#fff;padding:12px}
+.ourg button svg{width:22px;height:22px;flex:none;opacity:.85}
+.ourg button span{display:flex;flex-direction:column}.ourg small{opacity:.75;font-size:12.5px}
+.ourg button.on{border-color:var(--mint);box-shadow:0 0 0 3px rgba(98,239,184,.18)}
+.onotes{margin-top:14px;background:var(--teal-card);border-radius:18px;padding:12px 14px}
+.onotes summary{cursor:pointer;font-weight:700;list-style:none}.onotes summary::-webkit-details-marker{display:none}
+.onotes[open] summary{margin-bottom:10px}
+.onotes .f span{color:#CFE9E2}
+.btn.odghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);background:transparent}
+.osum{margin:16px 0 12px}.osum div{display:flex;justify-content:space-between;align-items:baseline}.osum b{font-size:26px;color:#fff}.osum span{opacity:.8}
+.osum small{display:block;opacity:.65;font-size:12.5px;margin-top:4px;line-height:1.45}
+.slide-wrap{position:relative;height:62px;border-radius:999px;background:var(--mint);overflow:hidden}
+.slide-wrap.busy{opacity:.7}
+.slide-lbl{position:absolute;inset:0;display:grid;place-items:center;color:var(--teal-deep);font-weight:800;font-size:17px;pointer-events:none}
+.slide{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;direction:ltr;z-index:2;cursor:grab}
+.slide::-webkit-slider-runnable-track{height:62px;background:transparent}
+.slide::-webkit-slider-thumb{-webkit-appearance:none;width:54px;height:54px;margin-top:4px;border-radius:50%;background:var(--teal-deep);box-shadow:0 0 0 4px rgba(10,42,48,.15);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2362EFB8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M13 6l6 6-6 6'/%3E%3C/svg%3E");background-size:26px;background-position:center;background-repeat:no-repeat}
+.slide::-moz-range-thumb{width:54px;height:54px;border:0;border-radius:50%;background:var(--teal-deep)}
+.slide:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:999px}
+.olive{display:flex;gap:12px;align-items:center;background:var(--teal-card);border-radius:18px;padding:12px;margin-bottom:10px}
+.olive b{display:block;font-size:14.5px}.olive small{opacity:.75;font-size:12.5px}
+.olive.ok{box-shadow:inset 0 0 0 1.5px var(--mint)}
+.okic{width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--teal-deep);display:grid;place-items:center;flex:none}.okic svg{width:18px;height:18px}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--mint);flex:none;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(98,239,184,.6)}100%{box-shadow:0 0 0 14px rgba(98,239,184,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.zpin{display:flex;flex-direction:column;align-items:center;gap:3px;transform:translateY(-6px)}
+.zpin i{width:16px;height:16px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 6px rgba(98,239,184,.22),0 0 18px rgba(98,239,184,.6)}
+.zpin span{background:rgba(10,42,48,.9);color:#fff;font:600 12px/1.2 var(--f);padding:4px 8px;border-radius:10px;white-space:nowrap;direction:rtl}
+.zdot{width:12px;height:12px;border-radius:50%;background:rgba(98,239,184,.75);box-shadow:0 0 12px rgba(98,239,184,.5)}
+.hpin{width:22px;height:22px;border-radius:7px;background:#fff;border:3px solid var(--mint);transform:rotate(45deg)}
+.leaflet-container{font:inherit;background:var(--teal-deep)}
+.leaflet-control-attribution{font-size:10px;background:rgba(10,42,48,.7)!important;color:#9BC!important}.leaflet-control-attribution a{color:#BDE!important}
+.jobc{border:1.5px solid var(--lime2)}
 .chatbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px -8px rgba(20,23,28,.3)}
 .chatbtn svg{width:22px;height:22px}
 .chatbtn .badge{position:absolute;top:-2px;inset-inline-end:-2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--forest);color:#fff;font-size:11px;line-height:19px;font-weight:600}
@@ -453,7 +510,7 @@ const CHECK = [
   ['floors','הרצפות נשטפו'], ['trash','הפחים רוקנו והשקיות הוחלפו'],
   ['supplies','המתכלים הושלמו: נייר, סבון, קפה'], ['close','המזגן והאורות כובו, החלונות נעולים']
 ];
-const SLOTS = [['bed','מיטה מסודרת'], ['bath','חדר רחצה'], ['kitchen','מטבח'], ['living','סלון']];
+const SLOTS = [['living','סלון'], ['bath','חדר רחצה'], ['bed','חדר שינה'], ['kitchen','מטבח']];   // first 2 required
 const BIZ = {osek_zair:'עוסק זעיר', osek_murshe:'עוסק מורשה', company:'חברה בע״מ'};
 
 /* ═════════════ state ═════════════ */
@@ -521,7 +578,11 @@ const D = {
     Object.assign(this.tasks.find(t => t.id === 't5'), {status:'pending', is_urgent:false});
     this.apartments.push(
       A('bd1', {kind:'building', host_id:'k1', cleaner_id:'c2', name:'הדקל 11', address:'הדקל 11', city:'אילת', units_count:24, connection_status:'active'}),
-      A('bd2', {kind:'building', host_id:null, name:'אדמונית 4', address:'אדמונית 4', city:'אילת', units_count:16, connection_status:'pending_interest', interest_count:5}));
+      A('bd2', {kind:'building', host_id:null, name:'אדמונית 4', address:'אדמונית 4', city:'אילת', units_count:16, connection_status:'pending_interest', interest_count:5}),
+      A('va1', {kind:'vacation', property_type:'vacation_apt', host_id:'k1', name:'סוויטה בטיילת', address:'שדרות התמרים 4, דירה 12', zone:'north_beach', size:'2'}),
+      A('vl1', {kind:'vacation', property_type:'villa', host_id:'k1', name:'וילה בשחמון', address:'הרימון 18', zone:'shahamon', size:'3'}));
+    this.apartments.forEach(a => { a.property_type ??= a.kind === 'building' ? 'building_lobby' : 'vacation_apt'; a.zone ??= a.kind === 'building' ? 'dekalim' : 'center'; });
+    this.secrets.va1 = {entry_code:'4521', lockbox_notes:'כספת מפתחות ליד הדלת'};
     this.secrets.bd1 = {entry_code:'1100#', lockbox_notes:'קוד לדלת הכניסה הראשית'};
     const fullB = h => ({entrance:ph('לובי כניסה', h), stairs:ph('חדר מדרגות', h + 20), floors:ph('מעלית', h + 40), bins:ph('חדר אשפה', h + 60)});
     this.tasks.push(
@@ -548,6 +609,7 @@ const D = {
     this.notices = [{id:'nt1', audience:'committee', building_id:null, user_id:null, kind:'tip', title:'חדש: הורדת כל הקבלות של החודש', body:'בלשונית ״קבלות״ אפשר להוריד את כל הקבלות של החודש בקובץ אחד.', active:true, expires_at:null, created_by:'a1', created_at:addDays(td,-1) + 'T08:00:00Z'},
       {id:'nt2', audience:'residents', building_id:'bd1', user_id:null, kind:'notice', title:'ביום ראשון יש ניקיון יסודי', body:'נא לא להשאיר נעליים ועגלות בחדר המדרגות.', active:true, expires_at:null, created_by:'a1', created_at:addDays(td,-2) + 'T08:00:00Z'}];
     this.noticeReads = [];
+    this.profiles.filter(x => x.role === 'cleaner').forEach((x, i) => Object.assign(x, {zone:['shahamon','center','tzofit','north_beach','ganim'][i % 5], on_call:i < 3, work_types:['vacation_apt','villa','building_lobby']}));
     this.messages = [{id:'m1', host_id:'k1', cleaner_id:'c2', sender_id:'c2', body:'היי, הגעתי לבניין. הדלת של חדר האשפה נעולה, יש למישהו מפתח?', created_at:addDays(td,-1) + 'T06:10:00Z', read_at:null}];
     this.audit = [];
     this.issues = [{id:'i1', building_id:'bd1', category:'cleaning', body:'חדר האשפה לא נוקה מאז יום ראשון', status:'open', me_too:2, device_id:'00000000-0000-4000-8000-000000000001', created_at:addDays(td,-1) + 'T17:20:00Z'},
@@ -562,7 +624,7 @@ const D = {
     const lm = addDays(td.slice(0,8) + '01', -5) + 'T12:00:00Z';
     [['c1','task',3850],['c1','referral',420],['c2','task',300],['c2','referral',4300],['c3','task',2600],['c4','task',1900]].forEach(([u,k,a]) => this.wallet.push({id:uid(), user_id:u, kind:k, amount:a, created_at:lm}));
     this.payouts = [];
-    this.settings = {id:1, monthly_fee:49, trial_days:30, referral_fee:10, urgent_surcharge:80, pool_delay_hours:3, deposit_amount:1500, referral_cap_ratio:0, referral_monthly_cap:0, referral_months:0, feature_deposit:false, feature_referral:false};
+    this.settings = {id:1, rate_scheduled:80, rate_urgent:100, platform_fee_pct:20, tier1_km:3, tier2_after_sec:120, monthly_fee:49, trial_days:30, referral_fee:10, urgent_surcharge:80, pool_delay_hours:3, deposit_amount:1500, referral_cap_ratio:0, referral_monthly_cap:0, referral_months:0, feature_deposit:false, feature_referral:false};
   },
   me(){ return this.profiles.find(p => p.id === ({admin:'a1', cleaner:'c1', host:'h1', committee:'k1', new:'n1'})[this.cur]); },
   calc(uid, ym){
@@ -704,6 +766,29 @@ const D = {
         if (ref) this.wallet.push({id:uid(), user_id:c.referred_by, task_id:t.id, kind:'referral', amount:ref, source_cleaner:c.id, created_at:nowIso()});
         return; }
       case 'admin_needs_fix': Object.assign(t, {status:'needs_fix', admin_note:a.p_note}); return;
+      case 'cleaner_map': return ZONES.map(([k, n, lat, lng]) => { const cs = this.profiles.filter(x => x.role === 'cleaner' && x.status === 'approved' && x.zone === k && !x.blocked_at);
+        return {zone:k, name:n, lat, lng, available:cs.length, on_call:cs.filter(x => x.on_call).length, first_names:cs.sort((a, b) => b.on_call - a.on_call).slice(0, 3).map(x => x.full_name.split(' ')[0])}; });
+      case 'day_availability': return Array.from({length:a.p_days || 7}, (_, i) => { const d = addDays(today(), i);
+        return {day:d, free:this.profiles.filter(x => x.role === 'cleaner' && x.status === 'approved' && this.tasks.filter(t => t.primary_cleaner === x.id && t.task_date === d && t.status !== 'cancelled').length < 2).length - (i === 2 ? 3 : 0)}; });
+      case 'set_on_call': Object.assign(me, {on_call:a.p_on, zone:a.p_zone || me.zone}); return a.p_on;
+      case 'set_work_prefs': Object.assign(me, {zone:a.p_zone, work_types:a.p_types}); return;
+      case 'book_cleaning': { const ap = this.apartments.find(x => x.id === a.p_apt && x.host_id === me.id); if (!ap) err('הנכס לא שייך לך');
+        if (!(a.p_hours >= 1 && a.p_hours <= 12)) err('משך הניקיון: בין שעה ל-12 שעות');
+        const st = this.settings, rate = a.p_urgency === 'urgent' ? st.rate_urgent : st.rate_scheduled, total = Math.round(rate * a.p_hours), fee = Math.round(total * st.platform_fee_pct / 100);
+        const start = a.p_time || (a.p_date === today() ? new Date().toTimeString().slice(0, 5) : '09:00'), [h, m] = start.split(':').map(Number), endM = Math.min(h * 60 + m + a.p_hours * 60, 1439);
+        const id = uid(); this.tasks.push({id, apartment_id:ap.id, host_id:me.id, task_date:a.p_date, window_start:start, window_end:`${String(Math.floor(endM / 60)).padStart(2, '0')}:${String(endM % 60).padStart(2, '0')}`,
+          status:'pending', source:'host', requested_by:me.id, request_note:a.p_note || null, urgency:a.p_urgency, is_urgent:a.p_urgency === 'urgent', est_hours:a.p_hours, hourly_rate:rate,
+          total_client_price:total, platform_fee:fee, cleaner_payout:total - fee, price:total - fee, voice_note_path:a.p_voice || null, broadcast_status:'broadcasting', broadcast_tier:1, broadcast_at:nowIso(), offer_status:'none', created_at:nowIso()});
+        return id; }
+      case 'broadcast_jobs': return this.tasks.filter(t => t.broadcast_status === 'broadcasting' && !t.primary_cleaner && t.status === 'pending').map(t => { const ap = this.apartments.find(x => x.id === t.apartment_id);
+        return {id:t.id, task_date:t.task_date, window_start:t.window_start, window_end:t.window_end, urgency:t.urgency, est_hours:t.est_hours, cleaner_payout:t.cleaner_payout, property_type:ap.property_type, zone:ap.zone, zone_name:zoneName(ap.zone), km:1.2, tier:t.broadcast_tier, broadcast_at:t.broadcast_at, note:t.request_note}; });
+      case 'take_job': { const t = this.tasks.find(x => x.id === a.p_task);
+        if (!t || t.broadcast_status !== 'broadcasting' || t.primary_cleaner) err('המשימה כבר נתפסה, נעדכן בקריאה הבאה');
+        Object.assign(t, {primary_cleaner:me.id, offer_status:'accepted', broadcast_status:'assigned', assigned_at:nowIso()});
+        const ap = this.apartments.find(x => x.id === t.apartment_id);
+        if (!this.connections.some(c => c.host_id === ap.host_id && c.cleaner_id === me.id)) this.connections.push({host_id:ap.host_id, cleaner_id:me.id, status:'accepted', created_at:nowIso()});
+        this.notices.unshift({id:uid(), audience:'user', user_id:ap.host_id, kind:'notice', title:`המנקה ${me.full_name.split(' ')[0]} אישר/ה את הניקיון`, body:`${ap.address} · ${fmtShort(t.task_date)}. אפשר לדבר איתו/ה בצ׳אט.`, active:true, created_at:nowIso()});
+        return {id:t.id, address:ap.address}; }
       case 'open_pool':
         return this.tasks.filter(x => !x.primary_cleaner && x.status === 'pending' && x.task_date >= today()).map(x => { const j = this.join(x);
           return {id:x.id, task_date:x.task_date, window_start:x.window_start, window_end:x.window_end, apartment:j.apartment.name, complex:j.apartment.complex?.name, address:j.apartment.address, size:j.apartment.size, pay:+me.prices?.[j.apartment.size] || null}; });
@@ -797,7 +882,7 @@ const TASK_SEL = '*, apartment:apartments(id,name,address,city,kind,size,notes,i
 async function q(p){ const {data, error} = await p; if (error) throw new Error(error.message); return data; }
 const ADM_ERR = {forbidden:'רק סופר אדמין יכול לעשות את זה.', exists:'כבר יש משתמש עם המייל הזה.', 'has history':'למשתמש יש היסטוריה במערכת (ניקיונות, קבלות או הודעות), ולכן אי אפשר למחוק אותו. אפשר לחסום אותו במקום.',
   'not found':'המשתמש לא נמצא.', 'bad input':'בדקו את המייל והתפקיד.', unauthorized:'צריך להתחבר מחדש.', self:'זה החשבון שלך.', 'link failed':'לא הצלחנו לפתוח כניסה בשם המשתמש. נסו שוב.'};
-const ROLE_HE = {admin:'מנהל', host:'ועד בית', cleaner:'מנקה', pending:'בהרשמה'};
+const ROLE_HE = {admin:'מנהל', host:'בעל/ת נכס', cleaner:'מנקה', pending:'בהרשמה'};
 const AUD_HE = {members:'כל המנקים וועדי הבית', committee:'ועדי בית', cleaner:'מנקים', residents:'דיירים (בדף הבניין)', user:'משתמש מסוים'};
 const KIND_HE = {notice:'הודעה', tip:'טיפ / הצעה', alert:'חשוב'};
 function impBar(){
@@ -805,7 +890,7 @@ function impBar(){
 }
 function noticeCard(n, btn){
   return `<section class="ntc ${n.kind === 'alert' ? 'alert' : n.kind === 'tip' ? 'tip' : ''}"><span class="ic">${ICON.bell}</span>
-    <div class="mid"><b>${esc(n.title)}</b>${n.body ? `<p>${esc(n.body)}</p>` : ''}<small>מצוות ועדלי · ${fmtShort(ilDate(n.created_at))}</small></div>
+    <div class="mid"><b>${esc(n.title)}</b>${n.body ? `<p>${esc(n.body)}</p>` : ''}<small>מצוות GetSponga · ${fmtShort(ilDate(n.created_at))}</small></div>
     ${btn ? `<button class="btn xs ghost" data-act="ntcRead" data-id="${n.id}">הבנתי</button>` : ''}</section>`;
 }
 /* ═════════════ in-app chat (committee ↔ cleaner) ═════════════ */
@@ -841,6 +926,27 @@ async function chatRefresh(){
   const cl = document.getElementById('chatList'); if (cl) cl.scrollTop = cl.scrollHeight;
 }
 let chatPoll;
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const pushReady = () => { try { return Notification.permission === 'granted' && localStorage.getItem('ce_push') === S.profile?.id; } catch { return false; } };
+async function pushEnable(){
+  if (DEMO) { try { localStorage.setItem('ce_push', S.profile.id); } catch {} toast('ההתראות פעילות'); return true; }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification) { toast(INST.ios() ? 'באייפון: קודם מוסיפים את GetSponga למסך הבית, ופותחים משם.' : 'הדפדפן הזה לא תומך בהתראות.', 'err'); return false; }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast('ההתראות חסומות. אפשר לאשר אותן בהגדרות הדפדפן.', 'err'); return false; }
+    const reg = await navigator.serviceWorker.ready, {key} = await (await fetch(`${CFG.url}/functions/v1/push?vapid=1`)).json();
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)});
+    const j = sub.toJSON();
+    await q(sb.from('push_subs').upsert({endpoint:j.endpoint, user_id:S.profile.id, p256dh:j.keys.p256dh, auth:j.keys.auth}, {onConflict:'endpoint'}));
+    localStorage.setItem('ce_push', S.profile.id); toast('ההתראות פעילות'); return true;
+  } catch (e) { toast('לא הצלחנו להפעיל התראות: ' + e.message, 'err'); return false; }
+}
+function pushOffer(){
+  if (pushReady() || S.pushAsked) return; S.pushAsked = true;
+  S.modal = `<h2>לקבל התראה לטלפון?</h2><p class="muted" style="margin:6px 0 16px">${S.profile.role === 'cleaner' ? 'כך עבודות קרובות מגיעות אליך גם כשהאפליקציה סגורה.' : 'נודיע לך ברגע שמנקה לוקח את ההזמנה.'}</p>
+    <button class="btn lagoon" data-act="pushYes">כן, להפעיל התראות</button><button class="btn ghost sm" style="margin-top:10px;width:100%" data-act="closeModal" data-force="1">לא עכשיו</button>`;
+  paint();
+}
 const noticesBar = () => `<div class="shell ntc-wrap">${S.notices.slice(0, 3).map(n => noticeCard(n, true)).join('')}</div>`;
 async function loadNotices(){
   const p = S.profile;
@@ -1006,21 +1112,27 @@ const api = {
   async committeeData(){
     const from = addDays(today(), -60), to = addDays(today(), 90);
     if (DEMO) {
-      const aps = D.apartments.filter(a => a.host_id === S.profile.id && a.kind === 'building' && !a.deleted_at), ids = aps.map(a => a.id);
-      return {aps, tasks:D.tasks.filter(t => ids.includes(t.apartment_id) && t.task_date >= from && t.task_date <= to && t.status !== 'cancelled').map(t => D.join(t)),
-        tokens:{...(D.tokens[ids[0]] || {})}, issues:D.issues.filter(i => ids.includes(i.building_id)).sort((x, y) => y.created_at.localeCompare(x.created_at)),
+      const aps = D.apartments.filter(a => a.host_id === S.profile.id && !a.deleted_at).sort((x, y) => (y.kind === 'building') - (x.kind === 'building')), ids = aps.map(a => a.id), bid = aps.find(a => a.kind === 'building')?.id;
+      return {aps, secrets:Object.fromEntries(ids.filter(i => D.secrets[i]).map(i => [i, D.secrets[i]])), tasks:D.tasks.filter(t => ids.includes(t.apartment_id) && t.task_date >= from && t.task_date <= to && t.status !== 'cancelled').map(t => D.join(t)),
+        tokens:{...(D.tokens[bid] || {})}, issues:D.issues.filter(i => ids.includes(i.building_id)).sort((x, y) => y.created_at.localeCompare(x.created_at)),
         receipts:D.building_receipts.filter(r => ids.includes(r.building_id)).sort((x, y) => y.receipt_date.localeCompare(x.receipt_date))};
     }
-    const aps = await q(sb.from('apartments').select('*').eq('host_id', S.profile.id).eq('kind', 'building').is('deleted_at', null).order('created_at'));
-    if (!aps.length) return {aps, tasks:[], tokens:{}, issues:[], receipts:[]};
-    const ids = aps.map(a => a.id);
-    const [tasks, tk, issues, receipts] = await Promise.all([
+    const aps = (await q(sb.from('apartments').select('*').eq('host_id', S.profile.id).is('deleted_at', null).order('created_at'))).sort((x, y) => (y.kind === 'building') - (x.kind === 'building'));
+    if (!aps.length) return {aps, secrets:{}, tasks:[], tokens:{}, issues:[], receipts:[]};
+    const ids = aps.map(a => a.id), bid = aps.find(a => a.kind === 'building')?.id || '00000000-0000-0000-0000-000000000000';
+    const [tasks, tk, issues, receipts, sec] = await Promise.all([
       q(sb.from('tasks').select(TASK_SEL).in('apartment_id', ids).gte('task_date', from).lte('task_date', to).neq('status','cancelled').order('task_date', {ascending:false})),
-      q(sb.from('building_tokens').select('*').eq('building_id', ids[0])),
+      q(sb.from('building_tokens').select('*').eq('building_id', bid)),
       q(sb.from('building_issues').select('*').in('building_id', ids).order('created_at', {ascending:false}).limit(100)),
-      q(sb.from('building_receipts').select('*').in('building_id', ids).gte('receipt_date', addDays(today(), -400)).order('receipt_date', {ascending:false}))
+      q(sb.from('building_receipts').select('*').in('building_id', ids).gte('receipt_date', addDays(today(), -400)).order('receipt_date', {ascending:false})),
+      q(sb.from('apartment_secrets').select('*').in('apartment_id', ids))
     ]);
-    return {aps, tasks, tokens:tk[0] || {}, issues, receipts};
+    return {aps, secrets:Object.fromEntries(sec.map(x => [x.apartment_id, x])), tasks, tokens:tk[0] || {}, issues, receipts};
+  },
+  async marketMonth(){
+    const from = today().slice(0, 8) + '01';
+    if (DEMO) return D.tasks.filter(t => t.broadcast_status && t.task_date >= from);
+    return q(sb.from('tasks').select('id, status, broadcast_status, total_client_price, platform_fee, cleaner_payout, broadcast_at, assigned_at, urgency').not('broadcast_status', 'is', null).gte('task_date', from));
   },
   async bldMonth(){
     const from = today().slice(0, 8) + '01';
@@ -1124,6 +1236,33 @@ function paint(){
     + (S.lb ? `<div class="lb" data-act="closeLb"><img src="${esc(S.lb)}" alt="תמונה מוגדלת"></div>` : '');
   scrollTo(0, y);
   hydrate();
+  if (document.getElementById('omap')) drawMap(); else if (LMAP) { try { LMAP.remove(); } catch {} LMAP = null; }
+}
+let LMAP = null;
+function loadLeaflet(){
+  if (window.L) return Promise.resolve();
+  return window.__lf ??= new Promise((ok, no) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'; js.onload = ok; js.onerror = no; document.head.appendChild(js);
+  });
+}
+async function drawMap(){
+  const el = document.getElementById('omap'); if (!el) return;
+  try { await loadLeaflet(); } catch { return; }
+  if (!document.body.contains(el)) return;
+  if (LMAP) { try { LMAP.remove(); } catch {} LMAP = null; }
+  const m = LMAP = L.map(el, {zoomControl:false, attributionControl:true, scrollWheelZoom:false}).setView([29.5560, 34.9480], 13);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom:18, subdomains:'abcd', attribution:'© OpenStreetMap © CARTO'}).addTo(m);
+  const a = S.data.aps?.find(x => x.id === S.ord?.apt), home = a?.zone && ZONES.find(z => z[0] === a.zone);
+  const km = (z1, z2) => { const R = 6371, r = x => x * Math.PI / 180, dLa = r(z2[2] - z1[2]), dLo = r(z2[3] - z1[3]); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(z1[2])) * Math.cos(r(z2[2])) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  if (home) L.marker([home[2], home[3]], {icon:L.divIcon({className:'', html:'<div class="hpin" title="הנכס"></div>', iconSize:[22, 22]})}).addTo(m);
+  for (const z of S.data.map || []) {
+    if (!z.available) continue;
+    const zz = ZONES.find(x => x[0] === z.zone); if (!zz) continue;
+    const eta = home ? Math.max(3, Math.round(3 + km(home, zz) * 2.5)) : null;
+    const html = z.on_call ? `<div class="zpin"><i></i><span>${esc((z.first_names || [])[0] || 'מנקה')}${eta ? ` · ${eta} דק׳` : ''}</span></div>` : '<div class="zdot"></div>';
+    L.marker([z.lat, z.lng], {icon:L.divIcon({className:'', html, iconSize:z.on_call ? [90, 40] : [12, 12]}), keyboard:false, title:`${z.name}: ${z.available} מנקים`}).addTo(m);
+  }
 }
 async function show(view){ S.view = view; app.innerHTML = '<div class="loading"><div class="spin"></div></div>'; await refresh(); }
 async function refresh(silent){
@@ -1149,12 +1288,12 @@ Object.assign(ICON, {
 
 function topbar(){
   const p = S.profile;
-  const roleName = {admin:'מנהל מערכת', cleaner:p?.is_verified ? 'מנקה מאומת/ת ★' : 'מנקה', host:'ועד בית', pending:'הרשמה'}[p?.role] || '';
+  const roleName = {admin:'מנהל מערכת', cleaner:p?.is_verified ? 'מנקה מאומת/ת ★' : 'מנקה', host:'בעל/ת נכס', pending:'הרשמה'}[p?.role] || '';
   return `<header class="top"><div class="top-in">
     ${p ? `<button class="who" data-act="account" aria-label="חשבון">
       <span class="av">${p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : initials(p.full_name || p.email)}</span>
       <span><b>${p.full_name ? 'שלום, ' + esc(first(p.full_name)) : 'ברוך הבא'}</b><small>${roleName}</small></span></button>`
-      : `<a class="brand" href="#" data-act="home"><i aria-hidden="true"></i>ועדלי</a>`}
+      : `<a class="brand" href="#" data-act="home"><i aria-hidden="true"></i><span class="wm">Get<b>Sponga</b></span></a>`}
     <span class="sp"></span>
     ${p && ['host','cleaner'].includes(p.role) && p.status === 'approved' && !p.blocked_at ? chatBtn() : ''}
     ${DEMO ? `<label class="sr" for="demoSw">החלף תצוגה בהדגמה</label><select id="demoSw" class="demo-sw" data-change="demoRole">
@@ -1178,88 +1317,96 @@ const validBasics = o => (o.full_name || '').trim().split(/\s+/).length < 2 ? '�
   : !/^0\d[\d-]{7,10}$/.test((o.phone || '').replace(/\s/g, '')) ? 'נא למלא מספר טלפון ישראלי תקין' : null;
 
 const authBlock = role => `<div class="auth">
-  <button class="btn" data-act="google" data-role="${role}">${ICON.google} ${role === 'host' ? 'פתיחת חשבון עם Google' : role === 'committee' ? 'פתיחת ועד דיגיטלי עם Google' : 'הצטרפות עם Google'}</button>
+  <button class="btn" data-act="google" data-role="${role}">${ICON.google} ${role === 'host' ? 'פתיחת חשבון עם Google' : role === 'committee' ? 'מתחילים עם Google' : 'הצטרפות עם Google'}</button>
   <details><summary>אין Google? כניסה עם קישור למייל</summary>
     <form data-submit="email" data-role="${role}"><input class="inp" type="email" name="email" required placeholder="name@example.com" autocomplete="email" dir="ltr"><button class="btn ghost" type="submit">שלחו לי קישור כניסה</button></form>
   </details>
 </div>`;
 const V = {};
+const FREEZE_RES = !(DEMO && qs.has('res'));   // resident transparency (resident links, issues, receipts) is frozen; code kept
 V.blocked = {html(){ return topbar() + `<main class="shell"><section class="card" style="margin-top:20px"><h2 style="font-size:20px">החשבון חסום</h2>
-  <p class="muted" style="margin:6px 0 16px">החשבון הזה הושעה. לפרטים פנו לצוות ועדלי.</p><button class="btn ghost" data-act="signout">יציאה מהחשבון</button></section></main>`; }};
-const lpSeg = () => `<div class="seg" role="group" aria-label="למי האתר" style="max-width:420px">${[['committee','ועד בית'], ['cleaner','אני מנקה']].map(([v, l]) => `<button aria-pressed="${S.lpAud === v}" data-act="lpAud" data-v="${v}">${l}</button>`).join('')}</div>`;
+  <p class="muted" style="margin:6px 0 16px">החשבון הזה הושעה. לפרטים פנו לצוות GetSponga.</p><button class="btn ghost" data-act="signout">יציאה מהחשבון</button></section></main>`; }};
+const lpSeg = () => `<div class="seg" role="group" aria-label="למי האתר" style="max-width:420px">${[['committee','צריך ניקיון'], ['cleaner','אני מנקה']].map(([v, l]) => `<button aria-pressed="${S.lpAud === v}" data-act="lpAud" data-v="${v}">${l}</button>`).join('')}</div>`;
+const ZONES = [['north_beach','חוף צפוני והמלונות',29.5540,34.9640], ['center','מרכז העיר',29.5577,34.9519], ['old_city','העיר העתיקה',29.5545,34.9480], ['dekalim','הדקלים',29.5600,34.9440],
+  ['ganim','גנים',29.5630,34.9480], ['shahamon','שחמון',29.5700,34.9370], ['tzeelim','צאלים',29.5655,34.9425], ['yaelim','יעלים',29.5520,34.9390], ['tzofit','צופית',29.5480,34.9430],
+  ['mitzpe_yam','מצפה ים',29.5450,34.9370], ['ofir','אופיר',29.5610,34.9340], ['south_coast','חוף דרומי ואלמוג',29.5100,34.9250]];
+const zoneName = k => ZONES.find(z => z[0] === k)?.[1] || '';
+const PTYPE = {vacation_apt:'דירת נופש', villa:'וילה', building_lobby:'לובי בניין'};
+const ptypeOf = a => a?.property_type || (a?.kind === 'building' ? 'building_lobby' : 'vacation_apt');
+const zoneSelect = (name, val, extra = '') => `<select class="inp" name="${name}" ${extra}><option value="">בחרו שכונה</option>${ZONES.map(([k, n]) => `<option value="${k}" ${val === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+const brandMark = () => `<span class="brand"><i aria-hidden="true"></i><span class="wm">Get<b>Sponga</b></span></span>`;
 V.landing = {
   committee(){
-    const steps = [['פותחים ועד דיגיטלי','נרשמים עם Google. חינם.'], ['מוסיפים את הבניין','כתובת ומספר דירות, ונפתח לבניין דף שקוף.'], ['משתפים את הדיירים','קישור בקבוצת הוואטסאפ, או QR / מדבקת NFC בכניסה.'], ['רואים כל ניקיון','המנקה מצלם/ת בסוף, והדיירים רואים מתי ומה נוקה.']];
-    const perks = [[ICON.cam,'שקיפות לכל הדיירים','תאריך ושעה של כל ניקיון, 4 תמונות וצ׳ק-ליסט: לובי, מעלית, מדרגות, שטיחי כניסה וחדר אשפה.'],
-      [ICON.coins,'הצעות מחיר במקום אחד','הצעות מספקים לניקיון, מעליות, גינון ותחזוקה, כולל הצעות קבוצתיות מוזלות דרך Sponja.'],
-      [ICON.wallet,'קבלות פתוחות לכולם','הקבלות של הבניין זמינות לכל דייר, בלי לבקש ובלי לחכות.']];
+    const steps = [['מוסיפים נכס','דירת נופש, וילה או לובי בניין. כתובת, שכונה וקוד כניסה, פעם אחת.'], ['בוחרים יום ושעות','מתוכנן ב-80 ₪ לשעה, או גיבוי דחוף ב-100 ₪ לשעה.'], ['מחליקים לאישור','המנקים הקרובים מקבלים התראה. הראשון שלוקח, בדרך אליך.']];
+    const perks = [[ICON.bell,'תוך דקות, לא ימים','ההזמנה נשלחת קודם למנקים בכוננות בשכונה, ואחרי 2 דקות לכל המנקים באילת.'],
+      [ICON.cam,'רואים שהעבודה נעשתה','בסוף כל ניקיון המנקה מעלה תמונות מהשטח וצ׳ק-ליסט. הכול נשמר בהיסטוריה.'],
+      [ICON.chat,'הכול בתוך האפליקציה','צ׳אט עם המנקה, קוד הכניסה נחשף רק ביום הניקיון, והקלטה קולית במקום להקליד הוראות.']];
     return `<div class="lp">
-    <div class="lp-top"><span class="brand"><i aria-hidden="true"></i>ועדלי</span></div>
+    <div class="lp-top">${brandMark()}</div>
     ${lpSeg()}
     <div class="lp-grid">
       <section class="card hero-card">
-        <span class="tag gold">לוועדי בית ודיירים</span>
-        <h1 style="margin-top:14px">רואים מתי ניקו את הבניין, בלי לשאול אף אחד.</h1>
-        <p class="lead">דף שקוף לכל דיירי הבניין: מתי היה ניקיון ועם אילו תמונות, הקבלות של הבניין והצעות מחיר מספקים. פתיחת ועד דיגיטלי בחינם.</p>
-        <p style="font-weight:600;margin:-4px 0 18px">זה לא משטרה, זה שקיפות — להאיר איפה שחשוך.</p>
+        <span class="tag gold">דירות נופש · וילות · בניינים · אילת</span>
+        <h1 style="margin-top:14px">מנקה בדרך אליך, תוך דקות.</h1>
+        <p class="lead">בוחרים יום, מחליקים לאישור, והמנקים העצמאיים הקרובים מקבלים את העבודה לטלפון. מתוכנן או דחוף, לדירת נופש, לווילה או ללובי של הבניין.</p>
         ${authBlock('committee')}
       </section>
       <div class="grid-cards">
-        <section class="card lime earn-demo" aria-label="דוגמה לדף בניין">
-          <div class="earn-row"><span class="vbadge"><i>✓</i>מחובר לניהול שקוף</span><span class="delta">24 דירות</span></div>
-          <h3 style="font-size:20px;font-weight:700;margin-top:14px">הדקל 11, אילת</h3>
-          <div class="mini"><div><span>ניקיון אחרון</span><b class="num">אתמול 09:40</b></div><div><span>תמונות</span><b class="num">4</b></div></div>
+        <section class="card lime earn-demo" aria-label="דוגמה להזמנה">
+          <div class="earn-row"><span class="vbadge"><i>✓</i>אושר תוך 2 דקות</span><span class="delta">גיבוי דחוף</span></div>
+          <h3 style="font-size:20px;font-weight:700;margin-top:14px">וילה בשחמון · 3 שעות</h3>
+          <div class="mini"><div><span>המנקה</span><b>יוסף, 4 דק׳ ממך</b></div><div><span>סה״כ</span><b class="num">₪300</b></div></div>
         </section>
-        <section class="card"><div class="card-h"><h3>${ICON.eye} מה הדיירים רואים</h3></div>
+        <section class="card"><div class="card-h"><h3>${ICON.coins} מחירים פשוטים</h3></div>
           <ul class="rows">
-            <li class="rowi"><span class="ic lime">${ICON.broom}</span><span class="mid"><b>הניקיון האחרון</b><span>תאריך, שעה, תמונות וצ׳ק-ליסט</span></span></li>
-            <li class="rowi"><span class="ic">${ICON.wallet}</span><span class="mid"><b>קבלות</b><span>על מה שולם ולמי</span></span></li>
-            <li class="rowi"><span class="ic orange">${ICON.coins}</span><span class="mid"><b>הצעות מחיר</b><span>מכמה ספקים, אחת ליד השנייה</span></span></li>
+            <li class="rowi"><span class="ic lime">${ICON.cal}</span><span class="mid"><b>סבב מתוכנן</b><span>יום או יותר מראש</span></span><span class="end"><b class="num">80 ₪ לשעה</b></span></li>
+            <li class="rowi"><span class="ic orange">${ICON.bell}</span><span class="mid"><b>גיבוי דחוף</b><span>להיום, הכי מהר שאפשר</span></span><span class="end"><b class="num">100 ₪ לשעה</b></span></li>
           </ul></section>
       </div>
     </div>
     <h2 class="lp-sec-title">איך זה עובד</h2>
     <ol class="steps">${steps.map(([b, t]) => `<li><div><b>${b}</b><span>${t}</span></div></li>`).join('')}</ol>
-    <h2 class="lp-sec-title">למה ועד דיגיטלי</h2>
+    <h2 class="lp-sec-title">למה GetSponga</h2>
     <div class="grid-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       ${perks.map(([ic, h, p]) => `<section class="card"><div class="card-h"><h3>${ic} ${h}</h3></div><p class="muted">${p}</p></section>`).join('')}
     </div>
     <section class="card lime" style="margin-top:12px;text-align:center;padding:30px 22px">
-      <h2 style="font-size:24px;letter-spacing:-.3px">פותחים ועד דיגיטלי, בחינם</h2>
-      <p class="muted" style="margin:6px 0 18px">אין צורך שכל הוועד יירשם. מספיק אחד, והדיירים רק נכנסים לקישור.</p>
+      <h2 style="font-size:24px;letter-spacing:-.3px">ההזמנה הראשונה לוקחת דקה</h2>
+      <p class="muted" style="margin:6px 0 18px">נרשמים עם Google, מוסיפים נכס ומזמינים.</p>
       <div style="max-width:420px;margin:0 auto">${authBlock('committee')}</div>
     </section>
-    <footer class="lp-foot">ועדלי היא פלטפורמה טכנולוגית שמחברת בין ועדי בית ודיירים לבין נותני שירות עצמאיים. ההתקשרות והתשלום הם ישירות ביניהם.<br><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer>
+    <footer class="lp-foot">GetSponga היא פלטפורמה טכנולוגית שמחברת בין בעלי נכסים לבין מנקים עצמאיים באילת. השירות ניתן על ידי המנקים, והתשלום עובר ישירות אליהם.<br><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer>
   </div>`;
   },
   html(){
     S.lpAud ??= qs.get('for') === 'cleaner' ? 'cleaner' : 'committee';
     if (S.lpAud !== 'cleaner') { S.lpAud = 'committee'; return this.committee(); }
-    const steps = [['נרשמים עם Google','בלי סיסמאות, שנייה וזה בפנים.'], ['פרטים ותשלום','כמה מילים עליך, ואיך מעבירים לך כסף.'], ['אימות זהות ועסק','צילום ת״ז ואישור עוסק. אחרי האישור מופיעים ברשימה.'], ['מקבלים בניינים','ועדי בית פונים אליך, ואת/ה מאשר/ת מה שמתאים.']];
-    const perks = [[ICON.cal,'עבודה קבועה','בניין הוא לקוח קבוע: ניקיון שבועי או פעמיים בשבוע, באותן שעות.'],
-      [ICON.wallet,'בלי עמלה','ועד הבית משלם לך ישירות, במחיר שסיכמתם. אנחנו לא לוקחים אחוזים מהעבודה.'],
-      [ICON.cam,'התיעוד מדבר בשבילך','4 תמונות בסוף כל ניקיון. הדיירים רואים שהעבודה נעשתה, בלי ויכוחים.']];
+    const steps = [['נרשמים עם Google','בלי סיסמאות, שנייה וזה בפנים.'], ['פרטים ותשלום','כמה מילים עליך, ואיך מעבירים לך כסף.'], ['אימות זהות ועסק','צילום ת״ז ואישור עוסק. אחרי האישור מתחילים לקבל עבודות.'], ['מקבלים בניינים','ועדי בית פונים אליך, ואת/ה מאשר/ת מה שמתאים.']];
+    const perks = [[ICON.bell,'עבודות ישר לטלפון','מדליקים ״זמין/ה עכשיו״ ומקבלים קודם את העבודות בשכונה שלך. הראשון שלוחץ ״קח עבודה״ מקבל.'],
+      [ICON.wallet,'יודעים כמה מרוויחים','כל עבודה מראה מראש כמה שעות ומה הסכום שלך. הלקוח משלם לך ישירות.'],
+      [ICON.cam,'התיעוד מגן עליך','תמונות לפני ואחרי וצ׳ק-ליסט. הלקוח רואה שהעבודה נעשתה, בלי ויכוחים.']];
     return `<div class="lp">
-    <div class="lp-top"><span class="brand"><i aria-hidden="true"></i>ועדלי</span></div>
+    <div class="lp-top">${brandMark()}</div>
     ${lpSeg()}
     <div class="lp-grid">
       <section class="card hero-card">
-        <span class="tag gold">למנקים ואנשי תחזוקה באילת</span>
-        <h1 style="margin-top:14px">עבודה קבועה בניקיון בנייני מגורים, ישירות מול ועדי הבית.</h1>
-        <p class="lead">ועדי בית בוחרים מנקה מהרשימה, מזמינים ניקיונות ומשלמים לך ישירות. התמונות בסוף כל ניקיון מראות לדיירים שהעבודה נעשתה.</p>
+        <span class="tag gold">למנקים עצמאיים באילת</span>
+        <h1 style="margin-top:14px">עבודות ניקיון באילת, ישר לטלפון.</h1>
+        <p class="lead">דירות נופש, וילות ולובי בניינים. בוחרים שכונה, מדליקים ״זמין/ה״, ומקבלים התראה על כל עבודה קרובה.</p>
         ${authBlock('cleaner')}
       </section>
       <div class="grid-cards">
         <section class="card lime earn-demo" aria-label="דוגמה להצעת עבודה">
-          <div class="earn-row"><span class="vbadge"><i>✓</i>הצעת עבודה</span><span class="delta">ניקיון שבועי</span></div>
-          <h3 style="font-size:20px;font-weight:700;margin-top:14px">הדקל 11, אילת</h3>
-          <div class="mini"><div><span>יום ב׳</span><b class="num" dir="ltr">08:00–10:00</b></div><div><span>המחיר שסוכם</span><b class="num">₪220</b></div></div>
+          <div class="earn-row"><span class="vbadge"><i>✓</i>עבודה דחופה ליד</span><span class="delta">1.2 ק״מ</span></div>
+          <h3 style="font-size:20px;font-weight:700;margin-top:14px">דירת נופש · מרכז העיר</h3>
+          <div class="mini"><div><span>היום</span><b class="num">3 שעות</b></div><div><span>הסכום שלך</span><b class="num">₪240</b></div></div>
         </section>
         <section class="card"><div class="card-h"><h3>${ICON.list} ככה נראית עבודה</h3></div>
           <ul class="rows">
-            <li class="rowi"><span class="ic">${ICON.key}</span><span class="mid"><b>הגעתי לבניין</b><span>קוד דלת הכניסה נפתח במקום</span></span></li>
-            <li class="rowi"><span class="ic orange">${ICON.cam}</span><span class="mid"><b>צ׳ק-ליסט ו-4 תמונות</b><span>לובי, מדרגות, מעלית וחדר אשפה</span></span></li>
-            <li class="rowi"><span class="ic lime">${ICON.coins}</span><span class="mid"><b>הוועד מאשר</b><span>ומשלם לך ישירות</span></span></li>
+            <li class="rowi"><span class="ic">${ICON.bell}</span><span class="mid"><b>מקבלים התראה</b><span>לוחצים ״קח עבודה״ והיא שלך</span></span></li>
+            <li class="rowi"><span class="ic">${ICON.key}</span><span class="mid"><b>הגעתי</b><span>קוד הכניסה נפתח במקום</span></span></li>
+            <li class="rowi"><span class="ic orange">${ICON.cam}</span><span class="mid"><b>צ׳ק-ליסט ותמונות</b><span>סלון ורחצה, או לובי ומדרגות</span></span></li>
+            <li class="rowi"><span class="ic lime">${ICON.coins}</span><span class="mid"><b>הלקוח מאשר</b><span>ומשלם לך ישירות</span></span></li>
           </ul></section>
       </div>
     </div>
@@ -1271,10 +1418,10 @@ V.landing = {
     </div>
     <section class="card lime" style="margin-top:12px;text-align:center;padding:30px 22px">
       <h2 style="font-size:24px;letter-spacing:-.3px">מתחילים עכשיו באילת</h2>
-      <p class="muted" style="margin:6px 0 18px">המנקים הראשונים ברשימה הם הראשונים שוועדי הבית רואים.</p>
+      <p class="muted" style="margin:6px 0 18px">המנקים הראשונים שנרשמים מקבלים את העבודות הראשונות.</p>
       <div style="max-width:420px;margin:0 auto">${authBlock('cleaner')}</div>
     </section>
-    <footer class="lp-foot">ועדלי היא פלטפורמה טכנולוגית שמחברת בין ועדי בית ודיירים לבין נותני שירות עצמאיים. ההתקשרות והתשלום הם ישירות ביניהם.<br><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer>
+    <footer class="lp-foot">GetSponga היא פלטפורמה טכנולוגית שמחברת בין בעלי נכסים לבין מנקים עצמאיים באילת. השירות ניתן על ידי המנקים, והתשלום עובר ישירות אליהם.<br><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer>
   </div>`;
   }
 };
@@ -1302,8 +1449,8 @@ V.onboarding = {
     o.role ??= p.desired_role === 'cleaner' ? 'cleaner' : (['committee','cleaner'].includes(localStorage.getItem('ce_role')) ? localStorage.getItem('ce_role') : null);
     if (o.role === 'host') o.role = null;   // vacation-host sign-up is frozen
     o.prices ??= {...(p.prices || {})}; o.payment_info ??= p.payment_info || ''; o.bio ??= p.bio || '';
-    if (!o.pendingClaim) { try { const c = JSON.parse(localStorage.getItem('ce_claim') || 'null'); if (c?.id) { o.pendingClaim = c.id; o.role = 'committee'; Object.assign(o.answers, {address:c.address, city:c.city || 'אילת'}); } } catch {} }
-    if (o.role === 'committee' && !o.found) CHG.kSearch();
+    if (!o.pendingClaim) { try { const c = JSON.parse(localStorage.getItem('ce_claim') || 'null'); if (c?.id) { o.pendingClaim = c.id; o.role = 'committee'; Object.assign(o.answers, {address:c.address, city:c.city || 'אילת', ptype:'building_lobby'}); } } catch {} }
+    if (o.role === 'committee' && o.answers.ptype === 'building_lobby' && !o.found) CHG.kSearch();
   },
   html(){
     const p = S.profile, o = S.ob;
@@ -1316,22 +1463,23 @@ V.onboarding = {
         <li>בודקים את תעודת הזהות ואישור העוסק.</li><li>אחרי האישור, הפרופיל שלך מופיע לוועדי הבית.</li><li>הכניסה הבאה נפתחת ישר למסך העבודות.</li></ul></section>
       <button class="btn ghost" style="margin-top:12px;background:#fff;box-shadow:none" data-act="recheck">בדיקה אם אושרתי</button></main>`;
     if (!o.role) return topbar() + `<main class="shell">
-      <div class="hello"><h1>איך תשתמש/י בוועדלי?</h1><p>אפשר לשנות אחר כך דרך התמיכה.</p></div>
-      <button class="card" style="width:100%;text-align:right;border:0;margin-bottom:12px" data-act="obRole" data-v="committee"><div class="card-h"><h3>${ICON.key} אני בוועד הבית</h3></div><p class="muted">דף שקוף לדיירים: ניקיונות עם תמונות, קבלות והצעות מחיר. חינם.</p></button>
-      <button class="card" style="width:100%;text-align:right;border:0" data-act="obRole" data-v="cleaner"><div class="card-h"><h3>${ICON.broom} אני מנקה עצמאי/ת</h3></div><p class="muted">ניקיון ותחזוקה של בנייני מגורים. ועדי בית פונים אליך, והתשלום ישירות אליך.</p></button></main>`;
+      <div class="hello"><h1>איך תשתמש/י ב-GetSponga?</h1><p>אפשר לשנות אחר כך דרך התמיכה.</p></div>
+      <button class="card" style="width:100%;text-align:right;border:0;margin-bottom:12px" data-act="obRole" data-v="committee"><div class="card-h"><h3>${ICON.key} צריך ניקיון</h3></div><p class="muted">דירת נופש, וילה או לובי בניין. מזמינים, והמנקים הקרובים מקבלים לטלפון.</p></button>
+      <button class="card" style="width:100%;text-align:right;border:0" data-act="obRole" data-v="cleaner"><div class="card-h"><h3>${ICON.broom} אני מנקה עצמאי/ת</h3></div><p class="muted">עבודות ניקיון באילת ישר לטלפון. לוקחים מה שמתאים, והלקוח משלם לך ישירות.</p></button></main>`;
     const basics = `<label class="f"><span>שם מלא</span><input class="inp" data-bind="ob.full_name" value="${esc(o.full_name)}" autocomplete="name" required></label>
       <label class="f"><span>טלפון נייד</span><input class="inp" data-bind="ob.phone" value="${esc(o.phone)}" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-0000000" required></label>`;
     const agree = txt => `<div class="checks"><label><input type="checkbox" data-bind="ob.agree" ${o.agree ? 'checked' : ''}><span>${txt} <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>.</span></label></div>`;
     const back = `<button class="btn ghost sm" data-act="obBack">חזרה</button>`;
     if (o.role === 'committee') return topbar() + `<main class="shell">
-      <div class="hello"><p style="font-weight:600;color:var(--lime-ink)">ועד בית דיגיטלי, חינם</p><h1>פרטי הבניין</h1></div>
+      <div class="hello"><p style="font-weight:600;color:var(--lime-ink)">ההזמנה הראשונה לוקחת דקה</p><h1>הנכס שלך</h1></div>
       <section class="card">${basics}
-        <label class="f"><span>כתובת הבניין</span><input class="inp" data-bind="ob.answers.address" data-change="kSearch" value="${esc(o.answers.address || '')}" placeholder="רחוב ומספר בית" required ${o.claim ? 'disabled' : ''}></label>
-        <div class="grid2"><label class="f"><span>עיר</span><input class="inp" data-bind="ob.answers.city" data-change="kSearch" value="${esc(o.answers.city ?? 'אילת')}" ${o.claim ? 'disabled' : ''}></label>
-        <label class="f"><span>מספר דירות בבניין</span><input class="inp" type="number" min="1" max="2000" inputmode="numeric" data-bind="ob.answers.units" value="${esc(o.answers.units || '')}" ${o.claim ? 'disabled' : ''}></label></div>
-        ${claimBox(o)}
+        <span class="flabel">סוג הנכס</span><div class="choices" style="margin-bottom:14px">${Object.entries(PTYPE).map(([k, l]) => `<button class="choice" aria-pressed="${(o.answers.ptype || 'vacation_apt') === k}" data-act="obPick" data-k="ptype" data-v="${k}">${l}</button>`).join('')}</div>
+        <label class="f"><span>${(o.answers.ptype || 'vacation_apt') === 'building_lobby' ? 'כתובת הבניין' : 'כתובת'}</span><input class="inp" data-bind="ob.answers.address" ${(o.answers.ptype || 'vacation_apt') === 'building_lobby' ? 'data-change="kSearch"' : ''} value="${esc(o.answers.address || '')}" placeholder="רחוב, מספר${(o.answers.ptype || 'vacation_apt') === 'building_lobby' ? '' : ', דירה'}" required ${o.claim ? 'disabled' : ''}></label>
+        <label class="f"><span>שכונה</span><select class="inp" data-bind="ob.answers.zone"><option value="">בחרו שכונה</option>${ZONES.map(([k, n]) => `<option value="${k}" ${o.answers.zone === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        ${(o.answers.ptype || 'vacation_apt') === 'building_lobby' ? `<label class="f"><span>מספר דירות בבניין</span><input class="inp" type="number" min="1" max="2000" inputmode="numeric" data-bind="ob.answers.units" value="${esc(o.answers.units || '')}" ${o.claim ? 'disabled' : ''}></label>
+        ${claimBox(o)}` : ''}
         ${agree('קראתי ואני מסכים/ה ל')}
-        <div class="row" style="flex-wrap:nowrap"><button class="btn ghost sm" data-act="obRole" data-v="">שינוי</button><button class="btn lagoon" style="flex:1" data-act="obSubmit" ${o.sending ? 'disabled' : ''}>${o.sending ? 'פותח…' : 'פתיחת הוועד הדיגיטלי'}</button></div>
+        <div class="row" style="flex-wrap:nowrap"><button class="btn ghost sm" data-act="obRole" data-v="">שינוי</button><button class="btn lagoon" style="flex:1" data-act="obSubmit" ${o.sending ? 'disabled' : ''}>${o.sending ? 'פותח…' : 'סיום והזמנת ניקיון'}</button></div>
       </section></main>`;
     if (o.role === 'host') return topbar() + `<main class="shell">
       <div class="hello"><p style="font-weight:600;color:var(--lime-ink)">חשבון בעל דירה</p><h1>כמה פרטים וסיימנו</h1></div>
@@ -1384,14 +1532,19 @@ V.cleaner = {
     const [tasks, pool, earn, contacts, history, settings, me, issues] = await Promise.all([
       api.cleanerTasks(), api.rpc('open_pool'), api.rpc('cleaner_earnings'), api.rpc('my_contacts'), api.cleanerHistory(), api.settings(), api.me(), api.cleanerIssues()
     ]);
-    const [sched, trustedBy] = await Promise.all([api.rpc('my_schedules').catch(() => []), api.rpc('my_trusted_by').catch(() => [])]);
+    const [sched, trustedBy, jobs] = await Promise.all([api.rpc('my_schedules').catch(() => []), api.rpc('my_trusted_by').catch(() => []), api.rpc('broadcast_jobs').catch(() => [])]);
     S.profile = me;
-    Object.assign(S.data, {tasks, pool, earn, contacts:contacts || [], history, settings, issues, sched:sched || [], trustedBy:trustedBy || []}); S.cfg = settings;
+    Object.assign(S.data, {tasks, pool, earn, contacts:contacts || [], history, settings, issues, sched:sched || [], trustedBy:trustedBy || [], jobs:jobs || []}); S.cfg = settings;
+    if (qs.get('job')) { S.tab.c = 'today'; S.taskId = null; const jid = qs.get('job'); history.replaceState(null, '', location.pathname); setTimeout(() => document.getElementById('job-' + jid)?.scrollIntoView({block:'center'}), 300); }
+    clearInterval(S.jobPoll); if (!DEMO) S.jobPoll = setInterval(async () => {
+      if (S.view !== V.cleaner || document.hidden || S.modal || S.taskId) return;
+      try { const j = await api.rpc('broadcast_jobs'); if (JSON.stringify(j.map(x => x.id)) !== JSON.stringify((S.data.jobs || []).map(x => x.id))) { S.data.jobs = j; paint(); } } catch {}
+    }, 20000);
   },
   html(){
     const d = S.data, t = S.taskId && d.tasks.find(x => x.id === S.taskId);
     const main = t ? this.detail(t) : ({today:this.today, pool:this.pool, earn:this.earn, profile:this.profile})[S.tab.c].call(this);
-    const inbox = d.tasks.filter(isOffer).length + d.contacts.filter(c => c.side === 'host' && c.status === 'pending').length + (d.sched || []).filter(x => x.schedule_status === 'offered').length;
+    const inbox = d.tasks.filter(isOffer).length + d.contacts.filter(c => c.side === 'host' && c.status === 'pending').length + (d.sched || []).filter(x => x.schedule_status === 'offered').length + (d.jobs || []).length;
     return topbar() + `<main class="shell">${main}</main>` + tabs([['today','בית','list', inbox || ''], ['earn','הכנסות','wallet'], ['profile','פרופיל','user']], 'c');
   },
   today(){
@@ -1407,7 +1560,22 @@ V.cleaner = {
       return `<li><button class="rowi" data-act="openTask" data-id="${t.id}">${icon(t.status)}
         <span class="mid"><b>${esc(a.name)}</b><span>${win(t)}${t.backup_cleaner === p.id ? ', כוננות גיבוי' : ''}${t.task_date < td ? ', מאתמול' : ''}</span></span>
         <span class="end" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${payOf(t) ? `<b class="num" style="font-size:16px">${money(payOf(t))}</b>` : ''}${chip(t.status)}</span></button></li>`; };
-    return `
+    const jobs = d.jobs || [];
+    const work = `<section class="card ${p.on_call ? 'lime' : ''}" style="margin-bottom:12px">
+        <div class="row between"><div><h3 style="font-size:18px;font-weight:700">${p.on_call ? 'את/ה בכוננות' : 'לא בכוננות'}</h3>
+          <p class="small ${p.on_call ? '' : 'muted'}">${p.on_call ? 'עבודות קרובות מגיעות אליך ראשון.' : 'הדליקו כדי לקבל ראשונים עבודות בשכונה.'}</p></div>
+          <button class="btn sm ${p.on_call ? 'ghost' : 'lagoon'}" ${p.on_call ? 'style="background:#fff"' : ''} data-act="onCall" data-on="${p.on_call ? '' : 1}">${p.on_call ? 'יציאה מכוננות' : 'זמין/ה עכשיו'}</button></div>
+        <div class="row" style="gap:8px;margin-top:12px;flex-wrap:nowrap"><label class="sr" for="cZone">השכונה שלי</label>${zoneSelect('zone', p.zone || '', 'id="cZone" data-change="zoneSet" style="flex:1"')}
+          ${pushReady() ? '<span class="tag">התראות פעילות</span>' : '<button class="btn sm ghost" style="background:#fff" data-act="pushOn">הפעלת התראות</button>'}</div></section>
+      ${jobs.length ? `<div class="sec-h"><h2>עבודות פתוחות עכשיו</h2><span class="tag gold">${jobs.length}</span></div>
+        ${jobs.map(j => `<section class="card jobc" id="job-${j.id}" style="margin-bottom:10px">
+          <div class="row between"><span class="chip ${j.urgency === 'urgent' ? 'orange' : 'green'}">${j.urgency === 'urgent' ? 'דחוף' : 'מתוכנן'}</span><b class="num" style="font-size:24px">${money(j.cleaner_payout)}</b></div>
+          <h3 style="font-size:18px;font-weight:700;margin:8px 0 2px">${PTYPE[j.property_type] || 'ניקיון'}${j.zone_name ? ' · ' + esc(j.zone_name) : ''}</h3>
+          <p class="muted small">${j.task_date === today() ? 'היום' : fmtShort(j.task_date)}, ${win(j)} · ${j.est_hours} שעות${j.km != null ? ` · ${(+j.km).toFixed(1)} ק״מ ממך` : ''}</p>
+          ${j.note ? `<p class="small" style="margin-top:6px">${esc(j.note)}</p>` : ''}
+          <p class="muted small" style="margin-top:6px">הכתובת המלאה וקוד הכניסה נפתחים אחרי שלוקחים.</p>
+          <button class="btn lagoon" style="margin-top:12px" data-act="takeJob" data-id="${j.id}">קח עבודה</button></section>`).join('')}` : ''}`;
+    return work + `
       ${noPrices ? `<div class="alert orange" style="margin-top:0">עוד לא קבעת מחירון, ולכן אי אפשר לקחת עבודות פתוחות. <button class="linkbtn" data-act="tab" data-key="c" data-id="profile">קביעת מחירון</button></div>` : ''}
       <section class="card">
         <div class="row between"><span class="lbl-s">הכנסות החודש</span><span class="tag">${monthName(td.slice(0,7))}</span></div>
@@ -1465,6 +1633,9 @@ V.cleaner = {
       <div class="row between" style="margin-top:10px"><span class="win">${fmtShort(t.task_date)}, ${win(t)}${payOf(t) ? ` · <span class="num">${money(payOf(t))}</span>` : ''}</span>
       <span class="row" style="gap:6px">${(t.host_id || a.host_id) && S.data.contacts.some(c => c.side === 'host' && c.id === (t.host_id || a.host_id)) ? `<button class="btn sm ghost" data-act="chatWith" data-id="${t.host_id || a.host_id}">צ׳אט עם הוועד</button>` : ''}${a.address ? `<a class="btn sm ghost" href="https://waze.com/ul?q=${encodeURIComponent(a.address + ', אילת')}&navigate=yes" target="_blank" rel="noopener">Waze</a>` : ''}</span></div>
       ${a.notes ? `<p class="small" style="margin-top:8px"><b>הערות:</b> ${esc(a.notes)}</p>` : ''}
+      ${t.est_hours ? `<p class="small" style="margin-top:8px">${PTYPE[ptypeOf(a)]} · כ-${t.est_hours} שעות${t.urgency === 'urgent' ? ' · דחוף' : ''}</p>` : ''}
+      ${t.request_note ? `<p class="small" style="margin-top:6px"><b>הוראות:</b> ${esc(t.request_note)}</p>` : ''}
+      ${t.voice_note_path ? (S.voice?.[t.id] ? `<audio controls src="${esc(S.voice[t.id])}" style="width:100%;margin-top:8px"></audio>` : `<button class="btn sm ghost" style="margin-top:8px" data-act="voicePlay" data-id="${t.id}">🎧 השמעת הקלטה מבעל הנכס</button>`) : ''}
     </div>`;
     if (isOffer(t)) return head + this.offerCard(t);
     const stage = ['pending','requested'].includes(st) ? 1 : st === 'arrived' ? 2 : ['in_progress','needs_fix'].includes(st) ? 3 : 4;
@@ -1473,7 +1644,7 @@ V.cleaner = {
       `<label class="ph-add ${req ? 'req' : ''}">${ICON.cam}<span>${label}</span><input type="file" accept="image/*" capture="environment" data-change="photo" data-id="${t.id}" data-slot="${slot}"></label>`;
     const CK = checksOf(t), SL = slotsOf(t);
     const checked = CK.filter(([k]) => dr.checks[k]).length;
-    const photosOk = SL.every(([k]) => dr.photos[k]);
+    const photosOk = SL.slice(0, 2).every(([k]) => dr.photos[k]);
     const canFinish = photosOk && checked === CK.length;
     return head + `
     ${st === 'needs_fix' ? `<div class="alert orange"><b>התבקש תיקון:</b> ${esc(t.admin_note || '')}<br>תקנו, החליפו את התמונות הרלוונטיות ושלחו שוב.</div>` : ''}
@@ -1496,15 +1667,16 @@ V.cleaner = {
           ${t.damage_notes ? `<p class="small" style="margin-top:8px"><b>בעיות שתועדו:</b> ${esc(t.damage_notes)}</p>` : ''}
           <p class="muted small" style="margin-top:6px">התחלה ב-${fmtTime(t.started_at)}${t.start_lat ? ', מיקום GPS נשמר' : ''}</p>` : ''}
       </li>
-      <li class="${stage > 3 ? 'done' : stage === 3 ? 'cur' : ''}"><h3>צ׳ק-ליסט ו-4 תמונות סיום</h3>
+      <li class="${stage > 3 ? 'done' : stage === 3 ? 'cur' : ''}"><h3>צ׳ק-ליסט ותמונות סיום</h3>
         ${stage === 3 ? `<div class="row between small"><span class="muted">צ׳ק-ליסט</span><b>${checked}/${CK.length}</b></div>
           <div class="progress"><i style="width:${checked / CK.length * 100}%"></i></div>
           <ul class="checks">${CK.map(([k, l]) => `<li><label><input type="checkbox" data-change="check" data-id="${t.id}" data-k="${k}" ${dr.checks[k] ? 'checked' : ''}><span>${l}</span></label></li>`).join('')}</ul>
-          <div class="ph-grid four">${SL.map(([k, l]) => dr.photos[k] && !busy(k)
+          <p class="muted small" style="margin:8px 0 6px">2 תמונות חובה. אפשר להוסיף עוד.</p>
+          <div class="ph-grid four">${SL.map(([k, l], i) => (l = i < 2 ? l + ' · חובה' : l) && dr.photos[k] && !busy(k)
             ? `<div class="ph"><img data-p="${esc(dr.photos[k])}" alt="${l}" data-act="zoom"><span class="lbl">${l}</span><button class="x" data-act="rmPhoto" data-id="${t.id}" data-k="${k}" aria-label="צילום מחדש">↻</button></div>`
             : addTile(k, l, true)).join('')}</div>
           <div class="sticky-cta"><button class="btn green" data-act="finish" data-id="${t.id}" ${canFinish ? '' : 'disabled'}>סיום ושליחה לאישור</button>
-          <p class="hint">${canFinish ? (isBld(t) ? 'התמונות יוצגו לדיירים בדף הבניין.' : 'התמונות יישלחו לאישור.') : `חסרים: ${[!photosOk && `${SL.filter(([k]) => !dr.photos[k]).length} תמונות`, checked < CK.length && `${CK.length - checked} סעיפים בצ׳ק-ליסט`].filter(Boolean).join(' ו-')}`}</p></div>`
+          <p class="hint">${canFinish ? (isBld(t) ? 'התמונות יוצגו לדיירים בדף הבניין.' : 'התמונות יישלחו לאישור.') : `חסרים: ${[!photosOk && `${SL.slice(0, 2).filter(([k]) => !dr.photos[k]).length} תמונות`, checked < CK.length && `${CK.length - checked} סעיפים בצ׳ק-ליסט`].filter(Boolean).join(' ו-')}`}</p></div>`
         : stage === 4 ? `<div class="ph-grid four">${SL.map(([k, l]) => img(t.photos?.[k], l)).join('')}</div>
           <div class="alert ${st === 'approved' ? 'green' : 'info'}">${st === 'approved'
             ? `${t.approved_via === 'trust' ? 'הניקיון אושר אוטומטית: הוועד סומך עליך.' : `הניקיון אושר${t.rating ? ` עם דירוג ${'★'.repeat(t.rating)}` : ''}.`} ${t.paid_at ? 'סומן שהתשלום הועבר.' : payOf(t) ? `התשלום (${money(payOf(t))}) מגיע ישירות מהלקוח.` : ''}`
@@ -1531,7 +1703,7 @@ V.cleaner = {
         <div class="big num" style="margin:6px 0 4px">${money(e.total)}</div>
         <div class="mini"><div><span>סומן ששולם</span><b class="num">${money(e.paid)}</b></div><div><span>עוד לא שולם</span><b class="num">${money(e.unpaid)}</b></div></div>
       </section>
-      <div class="alert info">התשלום מגיע ישירות מהוועד, לפי פרטי התשלום שבפרופיל שלך. ועדלי לא מחזיקה את הכסף ולא לוקחת עמלה. את הקבלה מוציאים לוועד בעצמך.</div>
+      <div class="alert info">התשלום מגיע ישירות מהוועד, לפי פרטי התשלום שבפרופיל שלך. GetSponga לא מחזיקה את הכסף ולא לוקחת עמלה. את הקבלה מוציאים לוועד בעצמך.</div>
       <section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.check} ניקיונות שאושרו</h3></div>
         ${h.length ? `<ul class="rows">${h.map(t => `<li class="rowi"><span class="ic ${t.paid_at ? 'lime' : 'orange'}">${t.paid_at ? ICON.check : ICON.clock}</span>
           <span class="mid"><b>${esc(t.apartment?.name)}</b><span>${fmtShort(t.task_date)}${t.rating ? ` · ${'★'.repeat(t.rating)}` : ''}${t.paid_at ? ' · שולם' : ' · לא שולם עדיין'}</span></span>
@@ -1542,7 +1714,7 @@ V.cleaner = {
     return `<section class="card"><div class="person"><span class="av">${p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : initials(p.full_name)}</span>
         <div class="info"><div class="row between"><h3>${esc(p.full_name)}</h3>${stars(p.rating, p.rating_count)}</div><div class="kv"><span>${esc(p.email || '')}</span>${p.business_type ? `<span>${BIZ[p.business_type]}</span>` : ''}</div></div></div></section>
       <form class="card" style="margin-top:12px" data-submit="profile">
-        <div class="card-h"><h3>${ICON.user} הפרופיל שוועדי הבית רואים</h3></div>
+        <div class="card-h"><h3>${ICON.user} הפרופיל שלי</h3></div>
         <div class="grid2"><label class="f"><span>שם מלא</span><input class="inp" name="full_name" value="${esc(p.full_name || '')}" required></label>
         <label class="f"><span>טלפון</span><input class="inp" name="phone" type="tel" dir="ltr" value="${esc(p.phone || '')}" required></label></div>
         <label class="f"><span>אזור</span><input class="inp" name="area" value="${esc(p.area || '')}" placeholder="למשל: שחמון, מרכז העיר"></label>
@@ -1550,6 +1722,10 @@ V.cleaner = {
         <label class="f"><span>איך מעבירים לך תשלום</span><input class="inp" name="payment_info" value="${esc(p.payment_info || '')}" placeholder="ביט 050-0000000"><small class="muted" style="display:block;margin-top:4px">מוצג רק לוועדי בית שאישרת.</small></label>
         <button class="btn lagoon" type="submit">שמירה</button>
       </form>
+      <form class="card" style="margin-top:12px" data-submit="workPrefs"><div class="card-h"><h3>${ICON.bell} איזה עבודות לשלוח לי</h3></div>
+        <label class="f"><span>השכונה שלי</span>${zoneSelect('zone', p.zone || '')}</label>
+        <ul class="checks">${Object.entries(PTYPE).map(([k, l]) => `<li><label><input type="checkbox" name="wt" value="${k}" ${(p.work_types || Object.keys(PTYPE)).includes(k) ? 'checked' : ''}><span>${l}</span></label></li>`).join('')}</ul>
+        <button class="btn lagoon sm" type="submit">שמירה</button></form>
       <section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.check} הנהלים</h3></div><ul class="perks" style="margin:0"><li>עמידה בחלון הזמנים שסוכם.</li><li>צילום נזקים לפני תחילת העבודה.</li><li>4 תמונות סיום וצ׳ק-ליסט מלא בכל ניקיון.</li></ul></section>
       <div class="row" style="margin-top:12px"><a class="btn ghost sm" style="background:#fff" href="terms.html">תנאי שימוש</a><button class="btn ghost sm" style="background:#fff" data-act="signout">יציאה מהחשבון</button></div>`;
   }
@@ -1662,7 +1838,7 @@ V.host = {
       <section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.check} איך זה עובד</h3></div><ul class="perks" style="margin:0">
         <li>המנקים הם עצמאיים. את/ה בוחר/ת עם מי לעבוד, והם קובעים את המחיר.</li>
         <li>התשלום עובר ממך ישירות למנקה, והוא/היא מוציא/ה לך קבלה.</li>
-        <li>ועדלי מספקת את התוכנה: סנכרון יומן, תיעוד ותמונות.</li></ul></section>
+        <li>GetSponga מספקת את התוכנה: סנכרון יומן, תיעוד ותמונות.</li></ul></section>
       <div class="row" style="margin-top:12px"><a class="btn ghost sm" style="background:#fff" href="terms.html">תנאי שימוש</a><button class="btn ghost sm" style="background:#fff" data-act="signout">יציאה מהחשבון</button></div>`;
   },
   aptForm(a = {}){
@@ -1687,22 +1863,24 @@ V.host = {
 /* ═════════════ house committee (ועד בית) ═════════════ */
 V.committee = {
   async load(){
-    S.tab.k ??= 'bld';
+    S.tab.k ??= FREEZE_RES ? 'order' : 'bld';
     S.kMonth ??= today().slice(0, 7);
     const [h, contacts, dir, settings, me, trust] = await Promise.all([api.committeeData(), api.rpc('my_contacts'), api.rpc('list_cleaners'), api.settings(), api.me(), api.rpc('my_trust').catch(() => [])]);
     S.profile = me;
-    Object.assign(S.data, h, {contacts:(contacts || []).filter(c => c.side === 'cleaner'), dir:dir || [], settings, trust:trust || []}); S.cfg = settings;
+    const [map, avail] = await Promise.all([api.rpc('cleaner_map').catch(() => []), api.rpc('day_availability', {p_days:7}).catch(() => [])]);
+    Object.assign(S.data, h, {bld:h.aps.find(a => a.kind === 'building'), contacts:(contacts || []).filter(c => c.side === 'cleaner'), dir:dir || [], settings, trust:trust || [], map:map || [], avail:avail || []}); S.cfg = settings;
   },
   html(){
     const d = S.data, toApprove = d.tasks.filter(t => t.status === 'submitted').length, open = (d.issues || []).filter(i => i.status === 'open').length;
-    const main = ({bld:this.bld, clean:this.clean, docs:this.docs, issues:this.issuesView, cleaners:V.host.cleaners, acct:this.acct})[S.tab.k].call(this);
-    return topbar() + `<main class="shell">${main}</main>` + tabs([['bld','הבניין','key'], ['clean','ניקיונות','cal', toApprove || ''], ['docs','קבלות','wallet'], ['issues','פניות','list', open || ''], ['acct','חשבון','user']], 'k');
+    if (FREEZE_RES && ['docs','issues'].includes(S.tab.k)) S.tab.k = 'order';
+    const main = ({order:this.order, bld:this.props, clean:this.clean, docs:this.docs, issues:this.issuesView, cleaners:V.host.cleaners, acct:this.acct})[S.tab.k].call(this);
+    return topbar() + `<main class="shell${S.tab.k === 'order' ? ' wide' : ''}">${main}</main>` + tabs([['order','הזמנה','bell'], ['clean','ניקיונות','cal', toApprove || ''], ['bld','נכסים','key'], ...(FREEZE_RES ? [] : [['docs','קבלות','wallet'], ['issues','פניות','list', open || '']]), ['acct','חשבון','user']], 'k');
   },
   last(){ return S.data.tasks.filter(t => ['submitted','approved'].includes(t.status)).sort((a, b) => (b.finished_at || '').localeCompare(a.finished_at || ''))[0]; },
   autoAt(t){ return t.finished_at ? new Date(new Date(t.finished_at).getTime() + 48 * 36e5).toISOString() : null; },
   autoNote(t){ const at = this.autoAt(t); return at ? `יאושר אוטומטית ב-${fmtShort(new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jerusalem'}).format(new Date(at)))} ${fmtTime(at)}, אם לא תיפתח פנייה על ניקיון.` : ''; },
   bld(){
-    const d = S.data, b = d.aps[0];
+    const d = S.data, b = d.bld;
     if (!b) return `<div class="hello"><h1>הוסיפו את הבניין</h1><p>הכתובת תופיע בדף שהדיירים רואים.</p></div>
       <form class="card" data-submit="kBld">
         <label class="f"><span>כתובת הבניין</span><input class="inp" name="address" required placeholder="רחוב ומספר בית"></label>
@@ -1724,24 +1902,24 @@ V.committee = {
     return `<section class="card lime">
         <div class="row" style="gap:6px"><span class="vbadge"><i>✓</i>${sl}</span>${b.committee_verified ? '<span class="tag gold">✓ ועד מאומת</span>' : '<span class="tag">ועד ממתין לאימות טלפוני</span>'}</div>
         <h1 style="font-size:26px;margin:12px 0 2px">${esc(b.address)}${b.city ? ', ' + esc(b.city) : ''}</h1>
-        <p class="muted">${b.units_count ? b.units_count + ' דירות · ' : ''}ועד דיגיטלי</p>
-        <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap">
+        <p class="muted">לובי בניין${b.zone ? ' · ' + zoneName(b.zone) : ''}${b.units_count ? ' · ' + b.units_count + ' דירות' : ''}</p>
+        ${FREEZE_RES ? `<div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="orderFor" data-id="${b.id}">הזמנת ניקיון</button><button class="btn sm ghost" style="background:#fff" data-act="propEdit" data-id="${b.id}">עריכה</button></div>` : `<div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap">
           <a class="btn sm ghost" style="background:#fff" href="./?b=${b.id}${DEMO ? '&demo' : ''}" target="_blank" rel="noopener">הדף הציבורי</a>
-          <button class="btn sm ghost" style="background:#fff" data-act="bldQr" data-id="${b.id}">QR לכניסה</button></div>
+          <button class="btn sm ghost" style="background:#fff" data-act="bldQr" data-id="${b.id}">QR לכניסה</button></div>`}
       </section>
-      ${b.connection_status === 'pending_interest' ? `<div class="alert orange">הבניין מוצג לדיירים כ״ממתין לביקוש״ (${b.interest_count || 0} סימנו עניין). <button class="linkbtn" data-act="kActivate" data-id="${b.id}">להפעיל את הדף המלא</button></div>` : ''}
-      <section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.users} קישורים לשיתוף</h3></div>
+      ${FREEZE_RES ? '' : b.connection_status === 'pending_interest' ? `<div class="alert orange">הבניין מוצג לדיירים כ״ממתין לביקוש״ (${b.interest_count || 0} סימנו עניין). <button class="linkbtn" data-act="kActivate" data-id="${b.id}">להפעיל את הדף המלא</button></div>` : ''}
+      ${FREEZE_RES ? '' : `<section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.users} קישורים לשיתוף</h3></div>
         <p class="muted small">שולחים פעם אחת, ומשם הכול מתעדכן לבד.</p>
         ${resLink ? linkCard('קישור לדיירים', 'מי שנכנס דרכו רואה קבלות והצעות מחיר ויכול לפתוח פנייה. סריקת המדבקה בלובי בלי הקישור מראה רק את הניקיון.', resLink, resShare, 'resident', 'שליחה בקבוצת הבניין') : ''}
         ${supLink ? linkCard('קישור לספקים', 'מנקה, מעליות, גנן: מעלים דרכו קבלות וחשבוניות, והן נכנסות למגירה בלי שתצטרכו לעשות כלום.', supLink, supShare, 'supplier', 'שליחה לספק') : ''}
-      </section>
+      </section>`}
       <section class="card" style="margin-top:12px">
         <div class="card-h"><h3>${ICON.broom} הניקיון האחרון</h3>${t ? (sub ? '<span class="chip orange">ממתין</span>' : '<span class="chip green">אושר</span>') : ''}</div>
         ${t ? `<p style="font-weight:600">${fmtShort(t.task_date)}${t.finished_at ? `, סיום ${fmtTime(t.finished_at)}` : ''} · ${esc(V.host.cname(t.primary_cleaner))}</p>
           <div class="ph-grid four" style="margin-top:10px">${slotsOf(t).map(([k, l]) => img(t.photos?.[k], l)).join('')}</div>
           ${sub ? `<p class="muted small" style="margin-top:10px">${this.autoNote(t)}</p>
             <div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="btn green sm" style="flex:1" data-act="hostApprove" data-id="${t.id}">לאשר כבר עכשיו</button><button class="btn orange sm" data-act="hostFix" data-id="${t.id}">דרוש תיקון</button></div>` : ''}`
-          : '<p class="muted">עוד לא היה ניקיון מתועד. אחרי הניקיון הראשון, התמונות יופיעו כאן ובדף הבניין.</p>'}
+          : '<p class="muted">עוד לא היה ניקיון מתועד. אחרי הניקיון הראשון, התמונות יופיעו כאן.</p>'}
       </section>
       ${b.cleaner_id ? this.schedCard(b) + this.trustCard(b) : ''}
       <section class="card" style="margin-top:12px"><div class="card-h"><h3>${ICON.users} המנקה של הבניין</h3></div>
@@ -1749,6 +1927,83 @@ V.committee = {
           <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">${b.cleaner_id ? `<button class="btn sm ghost" data-act="chatWith" data-id="${b.cleaner_id}" data-name="${esc(V.host.cname(b.cleaner_id))}">${ICON.chat.replace('<svg', '<svg width="18" height="18"')} צ׳אט</button>` : ''}<button class="btn sm lagoon" data-act="kOrder" ${b.cleaner_id ? '' : 'disabled'}>ניקיון חד-פעמי</button><button class="btn sm ghost" data-act="tab" data-key="k" data-id="cleaners">כל המנקים</button></div>`
           : `<p class="muted" style="margin-bottom:10px">בחרו מנקה מהרשימה ושלחו בקשה. אחרי שהמנקה מאשר/ת, אפשר להזמין ניקיונות.</p><button class="btn sm lagoon" data-act="tab" data-key="k" data-id="cleaners">לרשימת המנקים</button>`}
       </section>`;
+  },
+  props(){
+    const d = S.data, others = d.aps.filter(a => a.kind !== 'building');
+    if (!d.aps.length) return `<div class="hello"><h1>הנכס הראשון</h1><p>דירת נופש, וילה או לובי בניין. ממלאים פעם אחת, ומזמינים בלחיצה.</p></div>` + this.propForm(null, true);
+    return `<div class="row between" style="margin-bottom:12px"><h2 style="font-size:22px;font-weight:700">הנכסים שלי</h2><button class="btn sm lagoon" data-act="propNew">הוספת נכס</button></div>
+      ${d.bld ? this.bld() : ''}
+      ${others.map(a => { const sec = d.secrets?.[a.id] || {};
+        return `<section class="card" style="margin-top:12px"><div class="row between" style="align-items:flex-start"><div><span class="tag">${PTYPE[ptypeOf(a)]}</span>
+          <h3 style="font-size:19px;font-weight:700;margin:8px 0 2px">${esc(a.name || a.address)}</h3><p class="muted small">${esc(a.address || '')}${a.zone ? ' · ' + zoneName(a.zone) : ''}</p></div></div>
+          <p class="small" style="margin-top:8px">${sec.entry_code ? `קוד כניסה שמור · נחשף למנקה רק ביום הניקיון` : '<span style="color:var(--orange-ink)">אין עדיין קוד כניסה או הוראות גישה</span>'}</p>
+          <div class="row" style="margin-top:12px;gap:8px"><button class="btn sm" data-act="orderFor" data-id="${a.id}">הזמנת ניקיון</button><button class="btn sm ghost" data-act="propEdit" data-id="${a.id}">עריכה</button></div></section>`; }).join('')}`;
+  },
+  propForm(a, inline){
+    const sec = (a && S.data.secrets?.[a.id]) || {}, pt = a ? ptypeOf(a) : 'vacation_apt';
+    return `${inline ? '<form class="card" data-submit="propSave">' : `<h2>${a ? 'עריכת נכס' : 'הוספת נכס'}</h2><form data-submit="propSave" ${a ? `data-id="${a.id}"` : ''} style="margin-top:12px">`}
+      <div class="seg2" role="radiogroup" aria-label="סוג הנכס">${Object.entries(PTYPE).map(([k, l]) => `<label><input type="radio" name="ptype" value="${k}" ${pt === k ? 'checked' : ''} ${a && (a.kind === 'building') !== (k === 'building_lobby') ? 'disabled' : ''}><span>${l}</span></label>`).join('')}</div>
+      <label class="f"><span>שם קצר (לא חובה)</span><input class="inp" name="name" value="${esc(a?.name && a.name !== a.address ? a.name : '')}" placeholder="למשל: הסוויטה בטיילת"></label>
+      <label class="f"><span>כתובת</span><input class="inp" name="address" required value="${esc(a?.address || '')}" placeholder="רחוב, מספר, דירה"></label>
+      <label class="f"><span>שכונה</span>${zoneSelect('zone', a?.zone || '', 'required')}</label>
+      <label class="f"><span>קוד כניסה / מיקום מפתח</span><input class="inp" name="entry_code" value="${esc(sec.entry_code || '')}" autocomplete="off" placeholder="למשל: 1234#, מפתח בכספת"></label>
+      <label class="f"><span>הוראות קבועות למנקה (לא חובה)</span><textarea class="inp" name="lockbox_notes" placeholder="חניה, איפה חומרי הניקוי, מה לא לגעת">${esc(sec.lockbox_notes || '')}</textarea></label>
+      <p class="muted small" style="margin:-4px 0 12px">הקוד וההוראות נחשפים רק למנקה שלקח את העבודה, וביום הניקיון בלבד.</p>
+      <button class="btn lagoon" type="submit">${a ? 'שמירה' : 'הוספת הנכס'}</button>
+      ${a && !inline ? `<button class="btn ghost sm" type="button" style="margin-top:10px;width:100%" data-act="propDel" data-id="${a.id}">הסרת הנכס</button>` : ''}</form>`;
+  },
+  order(){
+    const d = S.data, me = S.profile, cfg = S.cfg || {}, props = d.aps;
+    const o = S.ord ??= {day:today(), urgency:'urgent', hours:null, time:'', apt:null};
+    if (!props.length) return `<section class="osheet" style="padding:22px"><h1 style="font-size:24px">שלום${me.full_name ? ', ' + esc(me.full_name.split(' ')[0]) : ''}</h1>
+      <p style="opacity:.8;margin:6px 0 16px">כדי להזמין ניקיון, מוסיפים קודם נכס: כתובת, שכונה וקוד כניסה. פעם אחת.</p>
+      <button class="btn lagoon" data-act="propNew">הוספת נכס</button></section>`;
+    if (!props.some(a => a.id === o.apt)) o.apt = props.find(a => a.kind !== 'building')?.id || props[0].id;
+    const a = props.find(x => x.id === o.apt), pt = ptypeOf(a);
+    o.hours ??= pt === 'villa' ? 5 : pt === 'building_lobby' ? 2 : 3;
+    const rate = o.urgency === 'urgent' ? (cfg.rate_urgent ?? 100) : (cfg.rate_scheduled ?? 80), total = Math.round(rate * o.hours);
+    const av = d.avail || [], freeOn = day => av.find(x => x.day === day)?.free ?? 0;
+    const days = Array.from({length:7}, (_, i) => addDays(today(), i));
+    const dayLbl = (x, i) => i === 0 ? 'היום' : i === 1 ? 'מחר' : DOW[new Date(x + 'T12:00:00Z').getUTCDay()];
+    const onCall = (d.map || []).reduce((n, z) => n + (z.on_call || 0), 0), anyAv = (d.map || []).reduce((n, z) => n + (z.available || 0), 0);
+    const live = d.tasks.filter(t => t.broadcast_status && ['broadcasting','assigned'].includes(t.broadcast_status) && !['approved','cancelled','submitted'].includes(t.status) && t.task_date >= today())
+      .sort((x, y) => x.task_date.localeCompare(y.task_date));
+    const hours = Array.from({length:15}, (_, i) => `${String(7 + i).padStart(2, '0')}:00`);
+    const sec = d.secrets?.[a.id] || {};
+    return `<div class="omap-wrap"><div id="omap" class="omap" dir="ltr" role="img" aria-label="מפת אילת עם אזורים שבהם יש מנקים זמינים"></div>
+        <div class="omap-chip"><i></i>${onCall ? `${onCall} מנקים בכוננות כרגע באילת` : anyAv ? `${anyAv} מנקים פעילים באילת` : 'מחפשים מנקים באילת'}</div></div>
+      <section class="osheet">
+        <span class="grab" aria-hidden="true"></span>
+        <div class="row between" style="align-items:flex-end;margin-bottom:12px"><div><p style="opacity:.75;margin:0">שלום${me.full_name ? ', ' + esc(me.full_name.split(' ')[0]) : ''}</p><h1 style="font-size:22px;margin:0">הזמנת ניקיון מהירה</h1></div>
+          ${props.length > 1 ? `<label class="sr" for="oApt">נכס</label><select id="oApt" class="inp odark" style="width:auto;max-width:55%" data-change="ordApt">${props.map(x => `<option value="${x.id}" ${x.id === a.id ? 'selected' : ''}>${esc(x.name || x.address)}</option>`).join('')}</select>` : `<span class="otag">${esc(a.name || a.address)}</span>`}</div>
+        ${live.map(t => this.liveCard(t)).join('')}
+        ${a.zone ? '' : `<div class="olive"><div style="flex:1"><b>לא נבחרה שכונה לנכס</b><small>בלי שכונה ההזמנה נשלחת לכל המנקים בבת אחת, בלי עדיפות לקרובים.</small></div><button class="btn xs" data-act="propEdit" data-id="${a.id}">בחירת שכונה</button></div>`}
+        <h2 class="oh">1. מתי צריך?</h2>
+        <div class="odays" role="radiogroup" aria-label="יום">${days.map((x, i) => { const f = freeOn(x);
+          return `<button role="radio" aria-checked="${o.day === x}" class="oday ${o.day === x ? 'on' : ''}" data-act="ordDay" data-v="${x}"><b>${dayLbl(x, i)}</b><small>${fmtShort(x).split(', ').pop()}</small><i class="dot ${f >= 2 ? 'g' : f === 1 ? 'o' : 'n'}" aria-label="${f >= 2 ? 'זמינות טובה' : f === 1 ? 'עומס' : 'אין זמינות'}"></i></button>`; }).join('')}</div>
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap">
+          <label class="sr" for="oTime">שעה</label><select id="oTime" class="inp odark" data-change="ordTime" style="flex:1">${o.day === today() ? `<option value="" ${!o.time ? 'selected' : ''}>הכי מהר שאפשר</option>` : ''}${hours.map(h => `<option value="${h}" ${o.time === h || (!o.time && o.day !== today() && h === '09:00') ? 'selected' : ''}>${h}</option>`).join('')}</select>
+          <div class="ostep" role="group" aria-label="משך הניקיון"><button data-act="ordHours" data-v="-1" aria-label="פחות שעות">−</button><span><b class="num">${o.hours}</b> שעות</span><button data-act="ordHours" data-v="1" aria-label="יותר שעות">+</button></div></div>
+        <h2 class="oh">2. סוג ההזמנה</h2>
+        <div class="ourg" role="radiogroup" aria-label="סוג ההזמנה">
+          <button role="radio" aria-checked="${o.urgency === 'scheduled'}" class="${o.urgency === 'scheduled' ? 'on' : ''}" data-act="ordUrg" data-v="scheduled">${ICON.cal}<span><b>סבב מתוכנן</b><small>${cfg.rate_scheduled ?? 80} ₪ לשעה</small></span></button>
+          <button role="radio" aria-checked="${o.urgency === 'urgent'}" class="${o.urgency === 'urgent' ? 'on' : ''}" data-act="ordUrg" data-v="urgent">${ICON.bell}<span><b>גיבוי דחוף</b><small>${cfg.rate_urgent ?? 100} ₪ לשעה</small></span></button></div>
+        <details class="onotes" ${o.notesOpen ? 'open' : ''}><summary data-act="ordNotes">3. הוראות למנקה${sec.entry_code ? ' · קוד כניסה שמור' : ''}${o.voiceUrl ? ' · הקלטה מצורפת' : ''}</summary>
+          <label class="f"><span>קוד כניסה / מיקום מפתח (נשמר לנכס)</span><input class="inp odark" id="oCode" value="${esc(o.code ?? sec.entry_code ?? '')}" autocomplete="off"></label>
+          <label class="f"><span>הערה לניקיון הזה (לא חובה)</span><textarea class="inp odark" id="oNote" placeholder="למשל: אורחים נכנסים ב-15:00">${esc(o.note || '')}</textarea></label>
+          <div class="row" style="gap:8px;align-items:center"><button class="btn sm ${o.recording ? 'orange' : 'ghost odghost'}" data-act="ordRec">${o.recording ? '⏹ עצירה' : '🎙 הקלטה קולית'}</button>
+            ${o.voiceUrl ? `<audio controls src="${esc(o.voiceUrl)}" style="height:36px;flex:1;min-width:0"></audio><button class="btn xs ghost odghost" data-act="ordRecDel" aria-label="מחיקת ההקלטה">✕</button>` : '<span class="small" style="opacity:.7">עד דקה, במקום להקליד</span>'}</div></details>
+        <div class="osum"><div><span>${o.hours} שעות × ${rate} ₪</span><b class="num">₪${total}</b></div><small>משלמים ישירות למנקה אחרי הניקיון. ההזמנה נשלחת קודם למנקים בכוננות בשכונה, ואחרי 2 דקות לכל המנקים באילת.</small></div>
+        <div class="slide-wrap ${o.sending ? 'busy' : ''}"><label class="sr" for="oSlide">החלקה לאישור ההזמנה</label>
+          <input id="oSlide" class="slide" type="range" min="0" max="100" value="0" ${o.sending ? 'disabled' : ''}><span class="slide-lbl">${o.sending ? 'שולח למנקים…' : 'החליקו לאישור מהיר ⚡'}</span></div>
+      </section>`;
+  },
+  liveCard(t){
+    const a = t.apartment || S.data.aps.find(x => x.id === t.apartment_id) || {};
+    if (t.broadcast_status === 'broadcasting') return `<div class="olive"><span class="pulse" aria-hidden="true"></span><div style="flex:1"><b>מחפשים מנקה · ${esc(a.name || a.address || '')}</b>
+      <small>${fmtShort(t.task_date)}, ${win(t)} · ${t.broadcast_tier >= 2 ? 'נשלח לכל המנקים באילת' : 'נשלח למנקים בכוננות בשכונה'}</small></div><button class="btn xs ghost odghost" data-act="ordCancel" data-id="${t.id}">ביטול</button></div>`;
+    return `<div class="olive ok"><span class="okic">${ICON.check}</span><div style="flex:1"><b>${esc(V.host.cname(t.primary_cleaner) || 'המנקה')} אישר/ה · ${esc(a.name || a.address || '')}</b>
+      <small>${fmtShort(t.task_date)}, ${win(t)}</small></div><button class="btn xs" data-act="chatWith" data-id="${t.primary_cleaner}">צ׳אט</button></div>`;
   },
   schedCard(b){
     const s = b.schedule, st = b.schedule_status;
@@ -1762,7 +2017,7 @@ V.committee = {
         <button class="btn sm lagoon" style="margin-top:10px" data-act="schedForm">הגדרת ניקיון קבוע</button>`}</section>`;
   },
   schedForm(){
-    const b = S.data.aps[0], s = b.schedule || {days:[0,2,4], flex:false, from:'08:00', to:'10:00'};
+    const b = S.data.bld, s = b.schedule || {days:[0,2,4], flex:false, from:'08:00', to:'10:00'};
     const DN = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
     return `<h2>ניקיון קבוע</h2><p class="muted">${esc(b.address)} · ${esc(V.host.cname(b.cleaner_id))}</p><form data-submit="schedSave" data-b="${b.id}" data-hours="schedHours" style="margin-top:12px">
       <div class="row between" style="margin-bottom:8px"><span class="flabel" style="margin:0">באילו ימים</span><button class="linkbtn" type="button" data-act="schedAll">כל יום</button></div>
@@ -1790,11 +2045,11 @@ V.committee = {
     return '';
   },
   clean(){
-    const d = S.data, td = today(), b = d.aps[0];
+    const d = S.data, td = today(), b = d.bld;
     const up = d.tasks.filter(t => t.task_date >= td && !['approved','cancelled','submitted'].includes(t.status)).sort((a, z) => a.task_date.localeCompare(z.task_date));
     const past = d.tasks.filter(t => ['approved','submitted'].includes(t.status)).sort((a, z) => (z.finished_at || '').localeCompare(a.finished_at || '')).slice(0, 20);
-    return `<div class="row between" style="margin-bottom:12px"><h2 style="font-size:22px;font-weight:700">ניקיונות</h2><button class="btn sm lagoon" data-act="kOrder" ${b?.cleaner_id ? '' : 'disabled'}>הזמנת ניקיון</button></div>
-      ${b && !b.cleaner_id ? '<div class="alert info" style="margin-top:0">כדי להזמין ניקיון, בחרו קודם מנקה לבניין בלשונית ״הבניין״.</div>' : ''}
+    return `<div class="row between" style="margin-bottom:12px"><h2 style="font-size:22px;font-weight:700">ניקיונות</h2><button class="btn sm lagoon" data-act="tab" data-key="k" data-id="order">הזמנה חדשה</button></div>
+
       ${up.length ? `<div class="card"><ul class="rows">${up.map(t => { const [w, c] = V.host.who(t);
         return `<li class="rowi"><span class="ic ${c === 'green' ? 'lime' : c === 'orange' ? 'orange' : ''}">${ICON.cal}</span>
           <span class="mid"><b>${t.task_date === td ? 'היום' : fmtShort(t.task_date)}, ${win(t)}</b><span>${esc(w)}${t.price ? ` · ${money(t.price)}` : ''}</span></span>
@@ -1806,7 +2061,7 @@ V.committee = {
         <span class="end" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${t.approved_via === 'trust' ? '<span class="tag">אושר אוטומטית</span>' : t.approved_via === 'timeout' ? '<span class="tag">אושר אחרי 48 שעות</span>' : ''}${t.status === 'submitted' ? `<button class="btn xs green" data-act="hostApprove" data-id="${t.id}">אישור</button>` : t.paid_at ? '<span class="chip green">שולם</span>' : t.price ? `<button class="btn xs lagoon" data-act="hostPaid" data-id="${t.id}">שילמתי ${money(t.price)}</button>` : ''}</span></li>`).join('')}</ul></div>` : ''}`;
   },
   docs(){
-    const d = S.data, b = d.aps[0];
+    const d = S.data, b = d.bld;
     if (!b) return this.bld();
     const m = S.kMonth, rs = (d.receipts || []).filter(r => (r.receipt_date || '').slice(0, 7) === m);
     const sum = rs.reduce((x, r) => x + (+r.amount || 0), 0);
@@ -1925,7 +2180,7 @@ V.building = {
   html(){
     const P = S.pub || {}, b = P.data;
     const shell = inner => `<div class="lp" style="max-width:560px">
-      <div class="lp-top"><span class="brand"><i aria-hidden="true"></i>ועדלי</span></div>${inner}
+      <div class="lp-top">${brandMark()}</div>${inner}
       <a class="card" href="./?for=cleaner" style="display:block;margin-top:12px;text-align:center;text-decoration:none;color:inherit">
         <b>המנקה או איש התחזוקה של הבניין?</b><br><span class="muted">לחצו כאן לדיווח הגעה וחיבור חינם</span></a>
       <footer class="lp-foot"><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer></div>`;
@@ -2037,7 +2292,7 @@ V.supplier = {
   },
   html(){
     const P = S.sup || {}, i = P.info;
-    const shell = inner => `<div class="lp" style="max-width:520px"><div class="lp-top"><span class="brand"><i aria-hidden="true"></i>ועדלי</span></div>${inner}
+    const shell = inner => `<div class="lp" style="max-width:520px"><div class="lp-top">${brandMark()}</div>${inner}
       <footer class="lp-foot"><a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a></footer></div>`;
     if (P.loading) return shell(`<section class="card" style="text-align:center;padding:40px 20px"><div class="spin" style="margin:0 auto"></div></section>`);
     if (!i) return shell(`<section class="card empty"><h3>הקישור הזה כבר לא פעיל</h3><p>ועד הבית החליף אותו. בקשו מהוועד את הקישור החדש לספקים.</p></section>`);
@@ -2094,8 +2349,8 @@ V.admin = {
     const [profiles, aps, complexes, day, qa, settings, tags, bldMonth] = await Promise.all([
       api.profiles(), api.apartments(), api.complexes(), api.tasksOn(S.adminDate), api.qaTasks(), api.settings(), api.tags(), api.bldMonth()
     ]);
-    const [notices, audit, tokens] = await Promise.all([api.notices().catch(() => []), S.profile?.is_super ? api.audit().catch(() => []) : [], api.allTokens().catch(() => [])]);
-    Object.assign(S.data, {profiles, aps, complexes, day, qa, settings, tags, bldMonth, notices, audit, tokens}); S.cfg = settings;
+    const [notices, audit, tokens, market] = await Promise.all([api.notices().catch(() => []), S.profile?.is_super ? api.audit().catch(() => []) : [], api.allTokens().catch(() => []), api.marketMonth().catch(() => [])]);
+    Object.assign(S.data, {profiles, aps, complexes, day, qa, settings, tags, bldMonth, notices, audit, tokens, market}); S.cfg = settings;
   },
   name(id){ return S.data.profiles.find(p => p.id === id)?.full_name || '—'; },
   html(){
@@ -2184,7 +2439,28 @@ V.admin = {
     const tags = (d.tags || []).filter(t => ids.has(t.building_id)).length, votes = bs.reduce((x, b) => x + (b.interest_count || 0), 0);
     const committees = d.profiles.filter(p => p.role === 'host' && p.onboarding?.kind === 'committee').length;
     const cleaners = d.profiles.filter(p => p.role === 'cleaner' && p.status === 'approved').length, waiting = d.profiles.filter(p => p.status === 'submitted').length;
-    return `<div class="stats">
+    const mk = d.market || [], st = d.settings || {}, took = mk.filter(t => t.assigned_at), done = mk.filter(t => ['approved','submitted'].includes(t.status));
+    const mins = took.map(t => (new Date(t.assigned_at) - new Date(t.broadcast_at)) / 6e4).filter(x => x >= 0).sort((a, b) => a - b), med = mins.length ? Math.round(mins[Math.floor(mins.length / 2)]) : null;
+    const onCall = d.profiles.filter(p => p.role === 'cleaner' && p.status === 'approved' && p.on_call).length;
+    return `<h2 style="font-size:20px;font-weight:800;margin-bottom:10px">GetSponga החודש</h2>
+      <div class="stats">
+        <div class="kpi"><b>${mk.length}</b><span>הזמנות</span></div>
+        <div class="kpi"><b style="color:var(--green)">${took.length}</b><span>נתפסו ע״י מנקה${med != null ? ` · חציון ${med} דק׳` : ''}</span></div>
+        <div class="kpi"><b>${money(done.reduce((x, t) => x + (+t.total_client_price || 0), 0))}</b><span>מחזור עבודות שבוצעו</span></div>
+        <div class="kpi"><b>${money(done.reduce((x, t) => x + (+t.platform_fee || 0), 0))}</b><span>עמלות שנרשמו (עוד לא נגבות)</span></div>
+      </div>
+      <div class="stats">
+        <div class="kpi"><b>${onCall}</b><span>מנקים בכוננות עכשיו</span></div>
+        <div class="kpi"><b>${mk.filter(t => t.broadcast_status === 'broadcasting').length}</b><span>מחכות למנקה</span></div>
+        <div class="kpi"><b style="color:${mk.some(t => t.broadcast_status === 'expired') ? 'var(--orange)' : 'inherit'}">${mk.filter(t => t.broadcast_status === 'expired').length}</b><span>פגו בלי מנקה</span></div>
+        <div class="kpi"><b>${d.profiles.filter(p => p.role === 'host').length}</b><span>בעלי נכסים</span></div>
+      </div>
+      <form class="card" style="margin:12px 0 18px" data-submit="rates"><div class="card-h"><h3>${ICON.coins} מחירים ועמלה</h3></div>
+        <div class="grid2"><label class="f"><span>סבב מתוכנן (₪ לשעה)</span><input class="inp" name="rs" type="number" min="1" value="${st.rate_scheduled ?? 80}"></label><label class="f"><span>גיבוי דחוף (₪ לשעה)</span><input class="inp" name="ru" type="number" min="1" value="${st.rate_urgent ?? 100}"></label></div>
+        <div class="grid2"><label class="f"><span>עמלת פלטפורמה (%)</span><input class="inp" name="fee" type="number" min="0" max="50" value="${st.platform_fee_pct ?? 20}"></label><label class="f"><span>רדיוס שלב 1 (ק״מ)</span><input class="inp" name="km" type="number" min="1" max="20" step="0.5" value="${st.tier1_km ?? 3}"></label></div>
+        <button class="btn sm lagoon" type="submit">שמירה</button><p class="muted small" style="margin-top:8px">חל על הזמנות חדשות. הזמנות קיימות שומרות את המחיר שהוצג.</p></form>
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:10px">בניינים</h2>
+      <div class="stats">
         <div class="kpi"><b style="color:var(--green)">${act}</b><span>בניינים פעילים</span></div>
         <div class="kpi"><b style="color:${pend ? 'var(--orange)' : 'inherit'}">${pend}</b><span>בניינים ממתינים לדיירים</span></div>
         <div class="kpi"><b>${tags}</b><span>מדבקות NFC פעילות</span></div>
@@ -2261,14 +2537,14 @@ V.admin = {
     const ans = o => Object.entries(o || {}).map(([k, v]) => `<span>${esc(Array.isArray(v) ? v.join(', ') : v)}</span>`).join('');
     return `<div class="row between" style="margin-bottom:12px"><h2 style="font-size:22px;font-weight:800">בקשות הצטרפות</h2><span class="muted">${pend.length}</span></div>
       ${pend.length ? pend.map(p => `<div class="card person"><span class="av">${initials(p.full_name)}</span><div class="info">
-        <div class="row between"><h3>${esc(p.full_name)}</h3><span class="tag">${p.desired_role === 'host' ? 'ועד בית' : 'מנקה'}</span></div>
+        <div class="row between"><h3>${esc(p.full_name)}</h3><span class="tag">${p.desired_role === 'host' ? 'בעל/ת נכס' : 'מנקה'}</span></div>
         <div class="kv"><span dir="ltr">${esc(p.phone || '')}</span><span>${esc(p.email || '')}</span>${p.business_type ? `<span>${BIZ[p.business_type]} <b dir="ltr">${esc(p.business_number || '')}</b></span>` : ''}${p.referred_by ? `<span>הופנה ע״י <b>${esc(this.name(p.referred_by))}</b></span>` : ''}</div>
         <div class="kv" style="color:var(--muted)">${ans(p.onboarding)}</div>
         <div class="row" style="margin-top:12px">
           ${p.id_doc_path ? `<button class="btn xs ghost" data-act="kyc" data-p="${esc(p.id_doc_path)}">תעודת זהות</button>` : ''}
           ${p.business_doc_path ? `<button class="btn xs ghost" data-act="kyc" data-p="${esc(p.business_doc_path)}">אישור עוסק</button>` : ''}
           <span style="flex:1"></span>
-          <button class="btn xs green" data-act="review" data-id="${p.id}" data-ok="1">אישור כ${p.desired_role === 'host' ? 'ועד בית' : 'מנקה'}</button>
+          <button class="btn xs green" data-act="review" data-id="${p.id}" data-ok="1">אישור כ${p.desired_role === 'host' ? 'בעל/ת נכס' : 'מנקה'}</button>
           <button class="btn xs ghost" data-act="review" data-id="${p.id}">דחייה</button></div></div></div>`).join('')
         : `<div class="card"><p class="muted">אין בקשות חדשות. שלחו את קישור האתר למנקים ולוועדי בית כדי להתחיל לגייס.</p></div>`}
       ${this.users()}`;
@@ -2404,7 +2680,7 @@ const ACT = {
   obRole(el){ S.ob.role = el.dataset.v || null; S.ob.step = 0; if (el.dataset.v) localStorage.setItem('ce_role', el.dataset.v); scrollTo(0,0); paint(); if (S.ob.role === 'committee') CHG.kSearch(); },
   kPick(el){ const o = S.ob; o.claim = el.dataset.id || null; const b = (o.found || []).find(x => x.id === o.claim);
     if (b) Object.assign(o.answers, {address:b.address, city:b.city || o.answers.city, units:b.units_count || o.answers.units}); paint(); },
-  obPick(el){ const {k, v, multi} = el.dataset; const a = S.ob.answers; if (multi) { a[k] = a[k] || []; a[k] = a[k].includes(v) ? a[k].filter(x => x !== v) : [...a[k], v]; } else a[k] = v; paint(); },
+  obPick(el){ const {k, v, multi} = el.dataset; const a = S.ob.answers; if (multi) { a[k] = a[k] || []; a[k] = a[k].includes(v) ? a[k].filter(x => x !== v) : [...a[k], v]; } else a[k] = v; if (k === 'ptype' && v === 'building_lobby' && !S.ob.found) CHG.kSearch(); paint(); },
   obBiz(el){ S.ob.business_type = el.dataset.v; paint(); },
   obBack(){ S.ob.step--; paint(); },
   obNext(){
@@ -2419,8 +2695,10 @@ const ACT = {
   async obSubmit(){
     const o = S.ob, committee = o.role === 'committee', role = committee ? 'host' : o.role, host = role === 'host';
     const e = validBasics(o); if (e) return toast(e, 'err');
-    if (committee && (o.answers.address || '').trim().length < 3) return toast('נא למלא את כתובת הבניין', 'err');
-    if (committee && !o.claim) {
+    const bldType = (o.answers.ptype || 'vacation_apt') === 'building_lobby';
+    if (committee && (o.answers.address || '').trim().length < 3) return toast('נא למלא כתובת', 'err');
+    if (committee && !o.answers.zone && !(bldType && o.claim)) return toast('בחרו שכונה', 'err');
+    if (committee && bldType && !o.claim) {
       await CHG.kSearch();
       if ((o.found || []).some(x => x.exact)) return toast('הבניין הזה כבר נפתח באתר. בחרו ״זה הבניין שלנו״ כדי שההצבעות והמדבקות יישמרו', 'err');
     }
@@ -2441,10 +2719,10 @@ const ACT = {
         p_prices:prices, p_payment_info:host ? null : o.payment_info.trim(), p_business_type:host ? null : o.business_type, p_business_number:host ? null : o.business_number.trim(), p_id_doc_path:idPath, p_business_doc_path:bizPath});
       localStorage.removeItem('ce_role'); localStorage.removeItem('ce_claim');
       S.profile = await api.me();
-      if (committee && o.claim) await api.rpc('claim_building', {p_building:o.claim});
+      if (committee && bldType && o.claim) { await api.rpc('claim_building', {p_building:o.claim}); if (o.answers.zone) await api.upd('apartments', o.claim, {zone:o.answers.zone, property_type:'building_lobby'}).catch(() => {}); }
       else if (committee) { const a = o.answers.address.trim();
-        await api.ins('apartments', {kind:'building', name:a, address:a, city:(o.answers.city ?? 'אילת').trim() || null, units_count:+o.answers.units || null, host_id:S.profile.id, connection_status:'active'}); }
-    }, committee ? (o.claim ? 'החשבון חובר לבניין. כל ההצבעות והמדבקות נשמרו' : 'הוועד הדיגיטלי נפתח') : host ? 'החשבון נפתח. החודש הראשון חינם' : 'נשלח לאימות');
+        await api.ins('apartments', {kind:bldType ? 'building' : 'vacation', property_type:o.answers.ptype || 'vacation_apt', zone:o.answers.zone, name:a, address:a, city:'אילת', units_count:bldType ? (+o.answers.units || null) : null, host_id:S.profile.id, connection_status:'active'}); }
+    }, committee ? 'החשבון נפתח. עכשיו בוחרים יום ומזמינים' : host ? 'החשבון נפתח. החודש הראשון חינם' : 'נשלח לאימות');
     o.sending = false; route();
   },
 
@@ -2480,8 +2758,8 @@ const ACT = {
   async connResp(el){ const ok = !!el.dataset.ok;
     await run(async () => { await api.rpc('respond_connection', {p_host:el.dataset.id, p_accept:ok}); await refresh(true); }, ok ? 'החיבור אושר' : 'הבקשה נדחתה'); },
   async deposit(){ await run(async () => { await api.rpc('request_deposit_track'); await refresh(true); }, 'הבקשה נשלחה'); },
-  async share(el){ const link = el.dataset.link; const text = 'מצטרפים איתי לוועדלי, עבודה קבועה בניקיון בנייני מגורים באילת: ' + link;
-    if (navigator.share) { try { await navigator.share({title:'ועדלי', text, url:link}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  async share(el){ const link = el.dataset.link; const text = 'מצטרפים איתי ל-GetSponga, עבודה קבועה בניקיון בנייני מגורים באילת: ' + link;
+    if (navigator.share) { try { await navigator.share({title:'GetSponga', text, url:link}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(link); toast('הקישור הועתק'); }
     catch { S.modal = `<h2>הקישור האישי שלך</h2><p class="muted" style="margin-bottom:10px">סמנו והעתיקו את הקישור, ושלחו לחברים.</p><input class="inp" dir="ltr" readonly value="${esc(link)}" onclick="this.select()"><button class="btn lagoon" style="margin-top:12px" data-act="closeModal" data-force="1">סגירה</button>`; paint(); } },
 
@@ -2539,13 +2817,13 @@ const ACT = {
   /* house committee */
   async kCopy(el){ try { await navigator.clipboard.writeText(el.dataset.v); toast('הקישור הועתק'); } catch { prompt('העתיקו את הקישור:', el.dataset.v); } },
   async kRotate(el){
-    const kind = el.dataset.kind, b = S.data.aps[0];
+    const kind = el.dataset.kind, b = S.data.bld;
     if (!DEMO && !confirm(kind === 'resident' ? 'לאפס את קישור הדיירים? הקישור הישן יפסיק לעבוד, ותצטרכו לשלוח את החדש בקבוצת הבניין.' : 'לאפס את קישור הספקים? הקישור הישן יפסיק לעבוד, ותצטרכו לשלוח את החדש לספקים.')) return;
     await run(async () => { await api.rpc('rotate_building_token', {p_building:b.id, p_kind:kind}); await refresh(true); }, 'נוצר קישור חדש. שלחו אותו שוב');
   },
   async kHandled(el){ await run(async () => { await api.issueHandled(el.dataset.id); await refresh(true); }, 'סומן כטופל'); },
   async kZip(el){
-    const m = S.kMonth, b = S.data.aps[0], rs = (S.data.receipts || []).filter(r => (r.receipt_date || '').slice(0, 7) === m);
+    const m = S.kMonth, b = S.data.bld, rs = (S.data.receipts || []).filter(r => (r.receipt_date || '').slice(0, 7) === m);
     if (!rs.length) return;
     el.disabled = true; el.textContent = 'מכין קובץ…';
     await run(async () => {
@@ -2576,7 +2854,7 @@ const ACT = {
   demoCommittee(){ location.href = location.pathname + '?demo&as=committee'; },
   async kActivate(el){ await run(async () => { await api.upd('apartments', el.dataset.id, {connection_status:'active'}); await refresh(true); }, 'הדף המלא פעיל לדיירים'); },
   kOrder(){
-    const b = S.data.aps[0]; if (!b?.cleaner_id) return toast('בחרו קודם מנקה לבניין', 'err');
+    const b = S.data.bld; if (!b?.cleaner_id) return toast('בחרו קודם מנקה לבניין', 'err');
     S.modal = `<h2>הזמנת ניקיון חד-פעמי</h2><p class="muted">${esc(b.address)} · ${esc(V.host.cname(b.cleaner_id))}</p><form data-submit="kOrder" data-b="${b.id}" data-hours="orderHours" style="margin-top:12px">
       <label class="f"><span>תאריך</span><input class="inp" type="date" name="date" min="${today()}" value="${today()}" required></label>
       ${modeSeg('orderHours')}
@@ -2687,7 +2965,69 @@ const ACT = {
   },
   aptForm(el){ const a = el.dataset.id ? S.data.aps.find(x => x.id === el.dataset.id) : {}; S.modal = V.admin.aptForm(a); paint(); }
 };
+let REC = null;
 Object.assign(ACT, {
+  orderFor(el){ S.ord = {...(S.ord || {}), apt:el.dataset.id, hours:null, code:undefined}; S.tab.k = 'order'; S.modal = null; scrollTo(0, 0); paint(); },
+  propNew(){ S.modal = V.committee.propForm(null); paint(); },
+  propEdit(el){ S.modal = V.committee.propForm(S.data.aps.find(a => a.id === el.dataset.id)); paint(); },
+  async propDel(el){
+    if (!DEMO && !confirm('להסיר את הנכס? ההיסטוריה של הניקיונות נשמרת, וניקיונות עתידיים שלא התחילו יבוטלו.')) return;
+    await run(async () => { await api.rpc('delete_apartment', {p_apt:el.dataset.id}); S.modal = null; await refresh(true); }, 'הנכס הוסר');
+  },
+  ordDay(el){ S.ord.day = el.dataset.v; if (S.ord.day !== today() && !S.ord.time) S.ord.time = '09:00'; if (S.ord.day === today() && S.ord.urgency === 'scheduled' && !S.ord.touchedUrg) S.ord.urgency = 'urgent'; paint(); },
+  ordHours(el){ S.ord.hours = Math.min(12, Math.max(1, (S.ord.hours || 3) + +el.dataset.v)); paint(); },
+  ordUrg(el){ S.ord.urgency = el.dataset.v; S.ord.touchedUrg = true; paint(); },
+  ordNotes(el, e){ e?.preventDefault(); S.ord.notesOpen = !S.ord.notesOpen; paint(); },
+  async ordRec(){
+    const o = S.ord;
+    if (REC) { REC.stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('הדפדפן לא תומך בהקלטה', 'err');
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true}), chunks = [];
+      REC = new MediaRecorder(stream); o.recording = true; paint();
+      REC.ondataavailable = ev => ev.data.size && chunks.push(ev.data);
+      REC.onstop = () => { stream.getTracks().forEach(t => t.stop()); clearTimeout(REC?._t); o.voice = new Blob(chunks, {type:REC.mimeType || 'audio/webm'}); o.voiceUrl = URL.createObjectURL(o.voice); o.recording = false; REC = null; paint(); };
+      REC.start(); REC._t = setTimeout(() => REC?.state === 'recording' && REC.stop(), 60000);
+    } catch { o.recording = false; REC = null; toast('אין הרשאה למיקרופון', 'err'); paint(); }
+  },
+  ordRecDel(){ S.ord.voice = null; S.ord.voiceUrl = null; paint(); },
+  async ordCancel(el){
+    if (!DEMO && !confirm('לבטל את ההזמנה?')) return;
+    await run(async () => { await api.rpc('cancel_task', {p_task:el.dataset.id}); await refresh(true); }, 'ההזמנה בוטלה');
+  },
+  async ordBook(){
+    const o = S.ord, a = S.data.aps.find(x => x.id === o.apt); if (!a || o.sending) return;
+    o.note = document.getElementById('oNote')?.value ?? o.note; o.code = document.getElementById('oCode')?.value ?? o.code;
+    o.sending = true; paint();
+    try {
+      const sec = S.data.secrets?.[a.id] || {};
+      if (o.code != null && o.code.trim() !== (sec.entry_code || '')) await api.secret(a.id, {entry_code:o.code.trim() || null, lockbox_notes:sec.lockbox_notes || null});
+      let voice = null;
+      if (o.voice) voice = await api.upload('voice-notes', `${a.id}/${Date.now()}.${(o.voice.type || '').includes('mp4') ? 'm4a' : 'webm'}`, o.voice);
+      await api.rpc('book_cleaning', {p_apt:a.id, p_date:o.day, p_time:o.day === today() && !o.time ? null : (o.time || '09:00'), p_urgency:o.urgency, p_hours:o.hours, p_note:o.note || null, p_voice:DEMO ? null : voice});
+      Object.assign(o, {sending:false, note:'', voice:null, voiceUrl:null, notesOpen:false, code:undefined});
+      await refresh(true);
+      toast('ההזמנה נשלחה למנקים. נעדכן ברגע שמישהו לוקח אותה.');
+      pushOffer();
+    } catch (e) { o.sending = false; paint(); toast(e.message, 'err'); }
+  },
+  async onCall(el){
+    const on = !!el.dataset.on;
+    if (on && !S.profile.zone) return toast('בחרו קודם שכונה', 'err');
+    await run(async () => { await api.rpc('set_on_call', {p_on:on, p_zone:null}); S.profile.on_call = on; await refresh(true); }, on ? 'את/ה בכוננות. עבודות קרובות יגיעו אליך קודם.' : 'יצאת מכוננות');
+    if (on) pushOffer();
+  },
+  async takeJob(el){
+    el.disabled = true;
+    try { await api.rpc('take_job', {p_task:el.dataset.id}); toast('העבודה שלך! הפרטים בכרטיס.'); await refresh(true); }
+    catch (e) { toast(e.message, 'err'); await refresh(true); }
+  },
+  async pushOn(){ await pushEnable(); paint(); },
+  async voicePlay(el){
+    const t = S.data.tasks.find(x => x.id === el.dataset.id);
+    await run(async () => { const {data, error} = DEMO ? {data:{signedUrl:''}} : await sb.storage.from('voice-notes').createSignedUrl(t.voice_note_path, 600); if (error) throw error; (S.voice ??= {})[t.id] = data.signedUrl; paint(); });
+  },
+  async pushYes(){ S.modal = null; await pushEnable(); paint(); },
   chatOpen(){
     const peers = chatPeers();
     if (peers.length === 1) return ACT.chatWith({dataset:{id:peers[0].id, name:peers[0].full_name}});
@@ -2751,6 +3091,9 @@ Object.assign(ACT, {
   async ntcDel(el){ if (!DEMO && !confirm('למחוק את ההודעה? היא תיעלם אצל כולם.')) return; try { await api.noticeDel(el.dataset.id); toast('ההודעה נמחקה'); await refresh(true); } catch (e) { toast(e.message, 'err'); } }
 });
 const CHG = {
+  ordApt(el){ S.ord = {...S.ord, apt:el.value, hours:null, code:undefined}; paint(); },
+  ordTime(el){ S.ord.time = el.value; paint(); },
+  async zoneSet(el){ await run(async () => { await api.rpc('set_work_prefs', {p_zone:el.value || null, p_types:S.profile.work_types || ['vacation_apt','villa','building_lobby']}); S.profile.zone = el.value; await refresh(true); }, 'השכונה נשמרה'); },
   schedMode(el){ const box = document.getElementById(el.form?.dataset.hours || 'schedHours'); if (box) box.hidden = el.value === 'flex'; },
   ntcAud(el){ const v = el.value; document.getElementById('ntcBld').hidden = v === 'user' || v === 'members'; document.getElementById('ntcUser').hidden = v !== 'user'; },
   demoRole(el){ D.cur = el.value; S.tab = {}; S.taskId = null; S.ob = {step:0, answers:{}}; boot(); },
@@ -2797,6 +3140,30 @@ const CHG = {
     await run(async () => { await api.rpc('admin_set_verified', {p_user:p.id, p_verified:el.value === 'paid' ? true : el.value === 'refunded' ? false : p.is_verified, p_deposit_status:el.value}); await refresh(true); }, 'עודכן'); }
 };
 const SUB = {
+  async rates(f){
+    await run(async () => { await api.upd('settings', 1, {rate_scheduled:+f.rs.value, rate_urgent:+f.ru.value, platform_fee_pct:+f.fee.value, tier1_km:+f.km.value, updated_at:nowIso()}); await refresh(true); }, 'המחירים נשמרו');
+  },
+  async propSave(f){
+    const v = Object.fromEntries(new FormData(f)), id = f.dataset.id, pt = v.ptype || 'vacation_apt';
+    if (!v.zone) return toast('בחרו שכונה', 'err');
+    await run(async () => {
+      const row = {name:(v.name || '').trim() || v.address.trim(), address:v.address.trim(), zone:v.zone};
+      let aid = id;
+      if (id) await api.upd('apartments', id, row);
+      else {
+        const ins = await api.ins('apartments', {...row, kind:pt === 'building_lobby' ? 'building' : 'vacation', property_type:pt, city:'אילת', host_id:S.profile.id, connection_status:'active'});
+        aid = (Array.isArray(ins) ? ins[0] : ins)?.id;
+      }
+      if (aid && (v.entry_code || v.lockbox_notes || S.data.secrets?.[aid])) await api.secret(aid, {entry_code:(v.entry_code || '').trim() || null, lockbox_notes:(v.lockbox_notes || '').trim() || null});
+      S.modal = null; if (!id && aid) S.ord = {...(S.ord || {}), apt:aid, hours:null};
+      await refresh(true);
+    }, id ? 'נשמר' : 'הנכס נוסף. אפשר להזמין ניקיון.');
+  },
+  async workPrefs(f){
+    const types = [...f.querySelectorAll('input[name=wt]:checked')].map(i => i.value);
+    if (!types.length) return toast('בחרו לפחות סוג נכס אחד', 'err');
+    await run(async () => { await api.rpc('set_work_prefs', {p_zone:f.zone.value || null, p_types:types}); await refresh(true); }, 'נשמר');
+  },
   async chatSend(f){
     const body = f.body.value.trim(); if (!body || !S.chat?.other) return;
     const me = S.profile, other = S.chat.other, host = me.role === 'host';
@@ -2978,7 +3345,8 @@ function filterUsers(){
   const q = (document.getElementById('uq')?.value || '').trim().toLowerCase(), r = document.getElementById('ur')?.value || '';
   document.querySelectorAll('#userList > .person').forEach(el => { el.hidden = (q && !el.dataset.q.includes(q)) || (r && el.dataset.role !== r); });
 }
-document.addEventListener('input', e => { if (e.target.dataset.filter) return filterUsers(); });
+document.addEventListener('input', e => { if (e.target.dataset.filter) return filterUsers(); if (S.ord && e.target.id === 'oNote') S.ord.note = e.target.value; if (S.ord && e.target.id === 'oCode') S.ord.code = e.target.value; if (e.target.id === 'oSlide' && +e.target.value >= 96 && !S.ord?.sending) { e.target.value = 100; ACT.ordBook(); } });
+document.addEventListener('change', e => { if (e.target.id === 'oSlide' && +e.target.value < 96) e.target.value = 0; });
 document.addEventListener('change', e => { if (e.target.dataset.filter) filterUsers(); });
 document.addEventListener('input', e => { const b = e.target.dataset.bind; if (b) setPath(b, e.target.type === 'checkbox' ? e.target.checked : e.target.value); });
 document.addEventListener('submit', e => { const f = SUB[e.target.dataset.submit]; if (f) { e.preventDefault(); f(e.target); } });
@@ -3062,16 +3430,16 @@ const INST = {
     const ios = !this.ev;
     const el = document.createElement('section');
     el.id = 'instSheet'; el.className = 'inst' + (document.querySelector('.tabs') ? '' : ' low');
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'התקנת ועדלי בטלפון');
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'התקנת GetSponga בטלפון');
     el.innerHTML = `<img src="icons/icon-192.png" alt="">
-      <div style="flex:1"><b>ועדלי בטלפון</b>
-      <p>${ios ? 'לוחצים על כפתור השיתוף בדפדפן ואז על ״הוספה למסך הבית״. ועדלי יופיע כמו אפליקציה.' : 'מתקינים פעם אחת, וועדלי נפתח מהמסך הראשי כמו אפליקציה.'}</p>
+      <div style="flex:1"><b>GetSponga בטלפון</b>
+      <p>${ios ? 'לוחצים על כפתור השיתוף בדפדפן ואז על ״הוספה למסך הבית״. GetSponga יופיע כמו אפליקציה.' : 'מתקינים פעם אחת, וGetSponga נפתח מהמסך הראשי כמו אפליקציה.'}</p>
       <div class="row">${ios ? '' : '<button class="btn sm" data-act="instGo">הורדה לטלפון</button>'}<button class="btn sm ghost" data-act="instLater">${ios ? 'הבנתי' : 'לא עכשיו'}</button></div></div>`;
     document.body.appendChild(el);
   }
 };
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST.ev = e; INST.maybe(); });
-window.addEventListener('appinstalled', () => { INST.ev = null; INST.hide(); toast('ועדלי הותקן בטלפון'); });
+window.addEventListener('appinstalled', () => { INST.ev = null; INST.hide(); toast('GetSponga הותקן בטלפון'); });
 Object.assign(ACT, {
   async instGo(){
     const e = INST.ev; if (!e) return INST.hide();
