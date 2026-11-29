@@ -1,0 +1,3 @@
+-- 015: order first, sign in at the slide. Public availability (counts only) + owner_quick_start after Google sign-in.
+-- Applied via MCP migration "guest_first_order"; functions: cleaner_map_public(), day_availability_public(int),
+-- owner_quick_start(full_name, phone, ptype, address, zone) → apartment id. anon may call the two public ones only.

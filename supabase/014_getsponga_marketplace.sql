@@ -296,3 +296,5 @@ revoke execute on function public.book_cleaning(uuid, date, time, text, numeric,
   public.cleaner_map(), public.day_availability(int), public.set_on_call(boolean, text), public.set_work_prefs(text, text[]) from anon;
 grant execute on function public.book_cleaning(uuid, date, time, text, numeric, text, text), public.broadcast_jobs(), public.take_job(uuid),
   public.cleaner_map(), public.day_availability(int), public.set_on_call(boolean, text), public.set_work_prefs(text, text[]) to authenticated;
+
+-- (applied separately as guest_first_order) cleaner_map_public, day_availability_public, owner_quick_start — see 015_guest_first_order.sql
