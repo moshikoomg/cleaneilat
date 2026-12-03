@@ -1,40 +1,20 @@
 {
-  "name": "GetSponga · ניקיון באילת",
-  "short_name": "GetSponga",
-  "description": "ניקיון לדירות נופש, וילות ולובי בניינים באילת, תוך דקות.",
+  "name": "מפת השלטים הארצית",
+  "short_name": "מפת השלטים",
+  "description": "מפה ארצית של שלטי חוצות, מסכי LED, תחנות אוטובוס ומסכי פנים בישראל.",
   "lang": "he",
   "dir": "rtl",
-  "id": "./",
+  "id": "./?app=shelet",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFFFFF",
-  "theme_color": "#0C3A40",
+  "background_color": "#20242B",
+  "theme_color": "#20242B",
   "icons": [
-    {
-      "src": "icons/gs-icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/gs-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/gs-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icons/gs-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "icons/sh-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/sh-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/sh-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/sh-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

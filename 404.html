@@ -3,16 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GetSponga</title>
+<title>מפת השלטים הארצית</title>
 <script>
-// Static hosting has no server routes: short links (NFC stickers / QR) land here and are sent to the app.
+// Static hosting has no server routes: /sign/<id> short links open the sign on the map.
 (function () {
   var p = location.pathname, base = p.indexOf('/cleaneilat/') === 0 ? '/cleaneilat/' : '/';
-  var rest = p.slice(base.length), m;
-  if ((m = rest.match(/^t\/([A-Za-z0-9_-]{2,40})\/?$/))) location.replace(base + '?t=' + m[1]);
-  else if ((m = rest.match(/^building\/([0-9a-fA-F-]{36})\/?$/))) location.replace(base + '?b=' + m[1]);
-  else if (/^admin\/nfc-writer\/?$/.test(rest)) location.replace(base + '?view=nfc-writer');
-  else location.replace(base);
+  var m = p.slice(base.length).match(/^sign\/([0-9a-fA-F-]{36})\/?$/);
+  location.replace(base + (m ? '?sign=' + m[1] : ''));
 })();
 </script>
 </head>
