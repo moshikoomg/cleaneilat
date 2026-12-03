@@ -140,3 +140,14 @@ create policy "billboard photos upload own folder" on storage.objects for insert
 create table public.billboard_settings (key text primary key, value text, updated_at timestamptz not null default now());
 alter table public.billboard_settings enable row level security;
 create policy billboard_settings_read on public.billboard_settings for select using (true);
+
+-- תיקוני בדיקת האבטחה
+alter view public.billboard_marketers set (security_invoker = true);
+alter function public.bb_distance_m(double precision, double precision, double precision, double precision) set search_path = public;
+create or replace function public.billboard_marketer_names()
+returns table (user_id uuid, display_name text, specialty text)
+language sql stable security definer set search_path = public as $$
+  select h.user_id, h.display_name, h.specialty from billboard_hunters h
+  where exists (select 1 from billboards b where b.owner_user_id = h.user_id and b.ownership_expires_at > now());
+$$;
+grant execute on function public.billboard_marketer_names() to anon, authenticated;

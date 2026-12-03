@@ -224,7 +224,7 @@ const api = {
   },
   async list(){
     if (DEMO) return D.rows;
-    const [{data, error}, mk] = await Promise.all([sb.from('billboards').select('*').limit(5000), sb.from('billboard_marketers').select('*')]);
+    const [{data, error}, mk] = await Promise.all([sb.from('billboards').select('*').limit(5000), sb.rpc('billboard_marketer_names')]);
     if (error) throw error;
     const m = Object.fromEntries((mk.data || []).map(x => [x.user_id, x]));
     return data.map(b => ({...b, marketer: b.ownership_expires_at && new Date(b.ownership_expires_at) > new Date() ? m[b.owner_user_id] || {} : null}));
