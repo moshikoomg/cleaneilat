@@ -226,7 +226,7 @@ button{cursor:pointer;border:0;background:none}
 <script>
 'use strict';
 // Supabase project of this platform only. Empty = preview mode (sample data, sign-in closed).
-const CFG = {url:'', key:''};
+const CFG = {url:'https://yftdbxrovaoaaueexmmc.supabase.co', key:'sb_publishable_UxD8obQbXq9KHHRUo0raZw_YrI9IdrF'};
 const SB_URL = CFG.url, SB_KEY = CFG.key;
 const PHOTO_BASE = SB_URL + '/storage/v1/object/public/billboard-photos/';
 const QS = new URLSearchParams(location.search), PREVIEW = !CFG.url, DEMO = QS.has('demo') || PREVIEW;
@@ -322,7 +322,11 @@ const api = {
   async signIn(){
     if (PREVIEW && !QS.has('demo')) throw new Error('ההרשמה תיפתח בקרוב. כרגע זו גרסת תצוגה עם שלטים לדוגמה.');
     if (DEMO) { D.me = {id:'u-demo', email:'demo@local', name:'משתמש הדגמה'}; return true; }
-    const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.origin + location.pathname}}); if (error) throw error; return false;
+    const {data, error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.origin + location.pathname, skipBrowserRedirect:true}});
+    if (error) throw new Error(/provider/i.test(error.message) ? 'הכניסה עם Google עוד לא הופעלה. נסו שוב בקרוב.' : error.message);
+    // make sure the provider is on before leaving the site
+    try { const r = await fetch(SB_URL + '/auth/v1/settings', {headers:{apikey:SB_KEY}}); const j = await r.json(); if (j.external && !j.external.google) throw new Error('הכניסה עם Google עוד לא הופעלה. נסו שוב בקרוב.'); } catch (e) { if (/Google/.test(e.message)) throw e; }
+    location.assign(data.url); return false;
   },
   async signOut(){ if (DEMO) { D.me = null; return; } await sb.auth.signOut(); }
 };
@@ -433,7 +437,7 @@ function drawPins(){
     m.on('click', () => MAP.fitBounds(L.latLngBounds(g.items.map(b => [b.lat, b.lng])).pad(.4), {maxZoom:16}));
     m.addTo(LAYER);
   }
-  const c = $('#cnt'); if (c) c.textContent = vis.length ? `${vis.length} שלטים במפה` : 'אין שלטים שמתאימים לסינון';
+  const c = $('#cnt'); if (c) c.textContent = vis.length ? `${vis.length} שלטים במפה` : S.items.length ? 'אין שלטים שמתאימים לסינון' : 'עוד אין שלטים במפה. מצאתם שלט? היו הראשונים';
 }
 /* ---------- main UI ---------- */
 function renderUI(){
