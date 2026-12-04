@@ -77,6 +77,15 @@ button{cursor:pointer;border:0;background:none}
 .clu{width:46px;height:46px;border-radius:50%;background:var(--asphalt);color:#fff;border:3px solid #fff;box-shadow:0 3px 10px rgba(20,24,30,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .clu b{font-size:15px;font-weight:700}
 .clu span{display:flex;gap:2px;margin-top:3px}.clu i{width:6px;height:6px;border-radius:2px}
+.kcat{display:flex;align-items:center;gap:8px;font-size:14.5px;margin:14px 0 6px}
+.kcat .dot{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff}.kcat .dot svg{width:14px;height:14px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kinds button{border:2px solid var(--line);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;line-height:1.2;text-align:center;background:#fff;min-height:112px}
+.kinds button img{width:64px;height:64px;object-fit:contain}
+.kinds button[aria-pressed=true]{border-color:var(--asphalt);background:var(--paper)}
+.kinds .kother{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;margin:10px 0 6px}.kinds .kother svg{width:26px;height:26px}
+.kindbadge{position:absolute;top:10px;left:10px;width:64px;height:64px;border-radius:12px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(20,24,30,.25)}
+@media (min-width:560px){.kinds{grid-template-columns:repeat(4,1fr)}}
 .pin.hunt{width:46px;height:62px}
 .pin.hunt .plate{width:44px;height:44px;left:1px;border-radius:11px;border-width:3px}
 .pin.hunt .plate svg{width:26px;height:26px}
@@ -255,6 +264,25 @@ const TYPES = {
   bus_stop:{name:'תחנת אוטובוס', short:'תחנה', hint:'ריהוט רחוב'},
   indoor:{name:'מסך פנים', short:'מסך פנים', hint:'קניון, חדר כושר'}
 };
+const KINDS = [   // exact sign types (illustrations in icons/kinds); cat = map icon / filter category
+  ['s1_01','שלט חוצות קלאסי','billboard'],['s1_07','שלט גשר דרכים','billboard'],['s1_09','שלט V דו-צדדי','billboard'],['s1_10','שלט על גג','billboard'],
+  ['s1_13','שילוט גדר אתר בנייה','billboard'],['s1_14','שלט כיכר / מעגל תנועה','billboard'],['s1_15','שלט תלת-חזיתי מתחלף','billboard'],['s1_17','טוטם פילון ענק','billboard'],
+  ['s1_19','קשת פרסום לאירועים','billboard'],['s2_03','שלט גשר הולכי רגל','billboard'],['s2_14','שילוט תחנת דלק','billboard'],['s2_15','שלט פיגומים ענק','billboard'],
+  ['s2_17','שלט חזית קולנוע','billboard'],['s3_02','שלט אותיות ענק על גג','billboard'],['s3_07','שלט צף בים / מרינה','billboard'],['s3_08','שלט קיר אקוסטי בכביש','billboard'],
+  ['s3_13','שער כניסה ממותג למתחם','billboard'],['s3_14','עיטוף חזית זכוכית','billboard'],['s3_16','שלט חוצות סולארי','billboard'],['s3_18','שילוט צידי במה','billboard'],
+  ['s1_02','עמוד לד 4 כיוונים','led'],['s1_03','מסך לד קיר בניין','led'],['s1_08','טוטם דיגיטלי','led'],['s1_11','מסך לד קמור','led'],['s2_04','מסך לד אנכי ענק','led'],
+  ['s2_09','מסך רכבת קלה','led'],['s2_16','קיוסק מידע דיגיטלי','led'],['s2_19','שלט לד באצטדיון','led'],['s2_20','מסך לד פינתי','led'],['s3_06','עמודון דיגיטלי במעבר חציה','led'],
+  ['s3_17','מסכי מנהרת רכבת','led'],['s3_20','ספסל חכם עם מסך פרסום','led'],
+  ['s1_05','תחנת אוטובוס','bus_stop'],['s1_04','שלט רחוב / מכוון','bus_stop'],['s1_06','שלט סטנד / חמור','bus_stop'],['s1_16','תיבת תאורה מוארת','bus_stop'],['s2_01','עמוד מודעות עגול','bus_stop'],
+  ['s2_05','דגלוני עמוד תאורה','bus_stop'],['s2_07','שלט ספסל רחוב','bus_stop'],['s2_08','שילוט ארון תקשורת','bus_stop'],['s2_12','דגל חוף / טיילת','bus_stop'],['s2_13','שלט מחסום חניון','bus_stop'],
+  ['s2_18','שלט תחנת אופניים','bus_stop'],['s3_03','עמוד תלת-ממדי מסתובב','bus_stop'],['s3_11','שילוט מתקן מחזור','bus_stop'],['s3_12','שלט מדחן חניה','bus_stop'],
+  ['s1_12','כרזת קניון תלויה','indoor'],['s1_18','שלט רציף רכבת','indoor'],['s2_10','פרסום בדרגנוע','indoor'],['s2_11','תיבת תאורה בטרמינל','indoor'],['s3_04','שילוט מעלית שקופה','indoor'],
+  ['s3_05','שלט עגלת סופר','indoor'],['s3_09','סטנד דיגיטלי בלובי','indoor'],['s3_10','קוביית מסכים באולם ספורט','indoor'],['s3_19','עיטוף עמודי מסוף','indoor']
+];
+const KIND = Object.fromEntries(KINDS.map(([k, n, c]) => [k, {name:n, cat:c}]));
+const kindImg = k => `icons/kinds/${k}.webp`;
+const signName = b => b.title || KIND[b.sign_kind]?.name || TYPES[b.icon_type].name;
+const kindName = b => KIND[b.sign_kind]?.name || TYPES[b.icon_type].name;
 const CITIES = [['תל אביב-יפו',32.0853,34.7818],['ירושלים',31.7683,35.2137],['חיפה',32.794,34.9896],['ראשון לציון',31.973,34.7925],['פתח תקווה',32.0871,34.8875],['אשדוד',31.8014,34.6435],['נתניה',32.3215,34.8532],['באר שבע',31.2518,34.7913],['חולון',32.0158,34.7874],['בני ברק',32.0807,34.8338],['רמת גן',32.0684,34.8248],['הרצליה',32.1663,34.8433],['כפר סבא',32.1782,34.9076],['רעננה',32.1848,34.8713],['מודיעין',31.8969,35.0095],['אשקלון',31.6688,34.5743],['רחובות',31.8928,34.8113],['נצרת',32.6996,35.3035],['עפולה',32.6078,35.2897],['אילת',29.5577,34.9519]];
 
 const S = {items:[], user:null, quota:{plan:'free', used:0, limit:3}, f:{city:'', types:{led:true, billboard:true, bus_stop:true, indoor:true}, when:'all'}, hunt:null, card:null, cfg:{}};
@@ -269,11 +297,11 @@ const D = DEMO ? {
   banners:[{id:'bn1', title:'הבאנר שלכם כאן', body:'מגיעים למפרסמים שמחפשים שלטים עכשיו.', link_url:'https://example.com', active:true}],
   settings:{},
   rows:[
-    {id:'d1', icon_type:'led', title:'מסך איילון צפון', city:'תל אביב-יפו', address:'דרך נמיר', lat:32.0905, lng:34.7935, width_m:12, height_m:4, operator_name:'מדיה אורבנית', hours_mode:'range', hours_from:'06:00', hours_to:'23:00', slot_type:'loop', slot_seconds:10, loop_seconds:60, availability:'now', owner_user_id:'u-x', ownership_expires_at:new Date(Date.now()+200*864e5).toISOString(), marketer:{display_name:'רוני', specialty:'מסכים דיגיטליים במרכז'}},
-    {id:'d2', icon_type:'billboard', title:'קיר ענק בגין', city:'תל אביב-יפו', lat:32.0738, lng:34.7914, width_m:20, height_m:8, hours_mode:'24_7', slot_type:'static_monthly', availability:'from', available_from:new Date(Date.now()+5*864e5).toISOString().slice(0,10)},
-    {id:'d3', icon_type:'bus_stop', city:'ירושלים', lat:31.7806, lng:35.2186, hours_mode:'24_7', slot_type:'static_weekly', availability:'now'},
-    {id:'d4', icon_type:'indoor', title:'מסכי גרנד קניון', city:'חיפה', lat:32.7899, lng:35.0077, hours_mode:'range', hours_from:'09:00', hours_to:'22:00', slot_type:'loop', slot_seconds:15, loop_seconds:90, availability:'from', available_from:new Date(Date.now()+40*864e5).toISOString().slice(0,10)},
-    {id:'d5', icon_type:'billboard', city:'אילת', lat:29.5536, lng:34.9548, hours_mode:'24_7', slot_type:'static_monthly', availability:'now'}
+    {id:'d1', icon_type:'led', sign_kind:'s1_03', title:'מסך איילון צפון', city:'תל אביב-יפו', address:'דרך נמיר', lat:32.0905, lng:34.7935, width_m:12, height_m:4, operator_name:'מדיה אורבנית', hours_mode:'range', hours_from:'06:00', hours_to:'23:00', slot_type:'loop', slot_seconds:10, loop_seconds:60, availability:'now', owner_user_id:'u-x', ownership_expires_at:new Date(Date.now()+200*864e5).toISOString(), marketer:{display_name:'רוני', specialty:'מסכים דיגיטליים במרכז'}},
+    {id:'d2', icon_type:'billboard', sign_kind:'s1_01', title:'קיר ענק בגין', city:'תל אביב-יפו', lat:32.0738, lng:34.7914, width_m:20, height_m:8, hours_mode:'24_7', slot_type:'static_monthly', availability:'from', available_from:new Date(Date.now()+5*864e5).toISOString().slice(0,10)},
+    {id:'d3', icon_type:'bus_stop', sign_kind:'s1_05', city:'ירושלים', lat:31.7806, lng:35.2186, hours_mode:'24_7', slot_type:'static_weekly', availability:'now'},
+    {id:'d4', icon_type:'indoor', sign_kind:'s1_12', title:'מסכי גרנד קניון', city:'חיפה', lat:32.7899, lng:35.0077, hours_mode:'range', hours_from:'09:00', hours_to:'22:00', slot_type:'loop', slot_seconds:15, loop_seconds:90, availability:'from', available_from:new Date(Date.now()+40*864e5).toISOString().slice(0,10)},
+    {id:'d5', icon_type:'billboard', sign_kind:'s1_17', city:'אילת', lat:29.5536, lng:34.9548, hours_mode:'24_7', slot_type:'static_monthly', availability:'now'}
   ],
   photos:{}
 } : null;
@@ -525,8 +553,8 @@ function openCard(id){
   const mine = S.user && b.owner_user_id === S.user.id && owned(b), mk = owned(b) ? (b.marketer || {}) : null;
   $('#sheet').innerHTML = `<div class="scrim" data-act="closeCard"></div><section class="sheet" role="dialog" aria-label="פרטי השלט">
     <div class="card-img" style="${b.photo_path ? `background-image:url('${photoUrl(b.photo_path)}')` : ''}"><button class="closex" data-act="closeCard" aria-label="סגירה">${ICO.x}</button>
-      <span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${TYPES[b.icon_type].name}</span></div>
-    <h2>${esc(b.title || TYPES[b.icon_type].name)}</h2>
+      <span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${esc(kindName(b))}</span></div>
+    <h2>${esc(signName(b))}</h2>
     <p class="muted small">${esc([b.address, cityOf(b)].filter(Boolean).join(', ') || 'מיקום על המפה')}</p>
     ${mk ? `<div class="mkt"><span class="av">${esc((mk.display_name || 'מ')[0])}</span><span style="flex:1"><small>המשווק הרשמי של שלט זה</small><b>${mine ? 'את/ה' : esc(mk.display_name || 'משווק רשום')}</b>${mk.specialty ? `<small>${esc(mk.specialty)}</small>` : ''}</span></div>`
          : `<div class="note">לשלט הזה אין כרגע משווק רשמי.</div>`}
@@ -596,14 +624,16 @@ function renderHunt(){
   if (!h) { el.innerHTML = ''; return; }
   if (h.step === 0) {   // type picker
     el.innerHTML = `<div class="scrim" data-act="huntCancel"></div><section class="sheet" role="dialog" aria-label="הוספת שלט">${stepsHead(0)}
-      <h2>איזה שלט מצאת?</h2><p class="muted small">נמקם את האייקון לפי ה-GPS שלך, ואז תגררו אותו למיקום המדויק.</p>
-      <div class="types">${Object.keys(TYPES).map(k => `<button data-act="pickType" data-k="${k}" aria-pressed="${h.icon_type === k}"><span class="sw" style="background:var(--${k})">${GLYPH[k]}</span><span>${TYPES[k].name}<small>${TYPES[k].hint}</small></span></button>`).join('')}</div>
+      <h2>איזה שלט מצאת?</h2><p class="muted small">בחרו את הסוג הכי קרוב. נמקם אותו לפי ה-GPS, ואז תגררו למיקום המדויק.</p>
+      ${['led','billboard','bus_stop','indoor'].map(cat => `<h3 class="kcat"><span class="dot" style="background:var(--${cat})">${GLYPH[cat]}</span>${TYPES[cat].name}</h3>
+        <div class="kinds">${KINDS.filter(k => k[2] === cat).map(([k, n]) => `<button data-act="pickType" data-k="${cat}" data-kind="${k}" aria-pressed="${h.sign_kind === k}"><img src="${kindImg(k)}" alt="" loading="lazy" width="72" height="72"><span>${n}</span></button>`).join('')}
+        <button data-act="pickType" data-k="${cat}" data-kind=""><span class="kother" style="background:var(--${cat})">${GLYPH[cat]}</span><span>סוג אחר</span></button></div>`).join('')}
     </section>`;
     return;
   }
   if (h.step === 1) {   // drag the pin
     el.innerHTML = `<section class="sheet" role="dialog" aria-label="מיקום השלט" style="max-height:44vh">${stepsHead(0)}
-      <h2>גררו את ${TYPES[h.icon_type].short} למיקום המדויק</h2>
+      <h2>גררו את ${h.sign_kind ? KIND[h.sign_kind].name : TYPES[h.icon_type].short} למיקום המדויק</h2>
       <p class="muted small">כולל צד הכביש והצומת. אפשר גם להקיש על המפה.</p>
       <div class="coords" id="coords"></div><div id="dup"></div>
       <button class="btn" id="next1" data-act="huntNext" disabled>זה המיקום, המשך</button></section>`;
@@ -678,7 +708,7 @@ async function claim(){
   h.saving = true; renderHunt();
   try {
     const path = await api.upload(h.photoBlob);
-    const p = {icon_type:h.icon_type, lat:+h.lat.toFixed(7), lng:+h.lng.toFixed(7), photo_path:path, title:h.title || '', city:h.city || '', address:h.address || '',
+    const p = {icon_type:h.icon_type, sign_kind:h.sign_kind || '', lat:+h.lat.toFixed(7), lng:+h.lng.toFixed(7), photo_path:path, title:h.title || '', city:h.city || '', address:h.address || '',
       width_m:h.width_m || '', height_m:h.height_m || '', operator_name:h.operator_name || '', operator_phone:h.operator_phone || '',
       hours_mode:h.hours_mode, hours_from:h.hours_mode === 'range' ? h.hours_from : '', hours_to:h.hours_mode === 'range' ? h.hours_to : '',
       slot_type:h.slot_type, slot_seconds:h.slot_type === 'loop' ? String(h.slot_seconds) : '', loop_seconds:h.slot_type === 'loop' ? String(h.loop_seconds) : '',
@@ -739,9 +769,9 @@ function renderPage(){
     ${mk ? `<section class="mktbig"><span class="av">${esc((mk.display_name || 'מ')[0])}</span><span style="flex:1"><small>המשווק הרשמי של שלט זה</small><b>${mine ? 'את/ה' : esc(mk.display_name || 'משווק רשום')}</b>${mk.specialty ? `<small>${esc(mk.specialty)}</small>` : ''}</span>${mine ? '' : `<button class="btn signal" data-act="form" data-kind="contact">פנייה</button>`}</section>`
          : `<section class="pcard"><b>לשלט הזה אין כרגע משווק רשמי.</b><p class="small muted">מכירים את השלט ורוצים לשווק אותו? אפשר לתפוס אותו לשנה.</p><button class="btn signal" data-act="claimExisting" data-id="${b.id}">תפוס את השלט לשנה</button></section>`}
     <div class="hero" style="margin-top:12px">
-      <div class="pphoto">${b.photo_path ? `<img src="${photoUrl(b.photo_path)}" alt="תמונת השלט">` : ''}<span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${t.name}</span></div>
+      <div class="pphoto">${b.photo_path ? `<img src="${photoUrl(b.photo_path)}" alt="תמונת השלט">` : ''}<span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${esc(kindName(b))}</span>${b.sign_kind ? `<img class="kindbadge" src="${kindImg(b.sign_kind)}" alt="">` : ''}</div>
       <div style="display:grid;gap:12px">
-        <div><h1 class="ptitle">${esc(b.title || t.name)}</h1><p class="muted">${esc([b.address, cityOf(b)].filter(Boolean).join(', ') || 'מיקום על המפה')}</p></div>
+        <div><h1 class="ptitle">${esc(signName(b))}</h1><p class="muted">${esc([b.address, cityOf(b)].filter(Boolean).join(', ') || 'מיקום על המפה')}</p></div>
         <div class="mini" id="mini" aria-label="מיקום השלט"></div>
       </div>
     </div>
@@ -749,7 +779,7 @@ function renderPage(){
       <div class="minibtns">${mine ? `<button data-act="editMine">עדכון זמינות ושעות</button><button data-act="account" data-tab="leads">לפניות שלי</button><span class="small muted" style="align-self:center">בעלות עד ${fmtDate(b.ownership_expires_at)}</span>` : ''}
       ${admin ? `<button data-act="admHide" data-id="${b.id}">${b.hidden ? 'החזרה למפה' : 'הסתרת השלט'}</button>${owned(b) ? `<button data-act="admRelease" data-id="${b.id}">שחרור הבעלות</button>` : ''}` : ''}</div></section>` : ''}
     <section class="pcard" style="margin-top:12px"><h3>פרטי השלט</h3><dl class="sum" style="margin:0">
-      <div><dt>סוג</dt><dd>${t.name}</dd></div>
+      <div><dt>סוג</dt><dd>${esc(kindName(b))}${b.sign_kind ? ` <span class="muted small">(${t.short})</span>` : ''}</dd></div>
       <div><dt>זמינות</dt><dd>${availTxt(b)}</dd></div>
       <div><dt>שעות פעילות / חשיפה</dt><dd>${hoursTxt(b)}</dd></div>
       <div><dt>סלוט / הצגה</dt><dd>${slotTxt(b)}</dd></div>
@@ -821,7 +851,7 @@ function renderAccount(){
   const A = S.acct, q = S.quota, mine = S.items.filter(isMine), nNew = (S.leads || []).filter(l => l.status === 'new').length;
   const tabs = [['signs','השלטים שלי'],['leads','פניות' + (nNew ? `<span class="n">${nNew}</span>` : '')],['profile','פרופיל'],['plan', q.limit === null ? 'PRO' : 'מסלול']].concat(q.admin ? [['admin','ניהול']] : []);
   let body = '';
-  if (A.tab === 'signs') body = mine.length ? `<ul class="list">${mine.map(b => `<li><div class="row"><b>${esc(b.title || TYPES[b.icon_type].short)}${cityOf(b) ? ', ' + esc(cityOf(b)) : ''}</b><span class="chip">${TYPES[b.icon_type].short}</span></div>
+  if (A.tab === 'signs') body = mine.length ? `<ul class="list">${mine.map(b => `<li><div class="row"><b>${esc(signName(b))}${cityOf(b) ? ', ' + esc(cityOf(b)) : ''}</b><span class="chip">${TYPES[b.icon_type].short}</span></div>
       <small>בעלות עד ${fmtDate(b.ownership_expires_at)} · ${b.views || 0} צפיות · ${b.leads || 0} פניות</small><div class="minibtns"><button data-act="openPage" data-id="${b.id}">לעמוד השלט</button></div></li>`).join('')}</ul>`
       : '<p class="muted small" style="margin-top:8px">עוד לא תפסת שלטים. מצאת שלט ברחוב? לחצו על "מצאתי שלט!".</p>';
   if (A.tab === 'leads') body = (S.leads || []).length ? `<ul class="list">${S.leads.map(l => { const b = S.items.find(x => x.id === l.billboard_id); const ph = String(l.phone || '').replace(/^0/, '972');
@@ -955,7 +985,7 @@ const ACT = {
   hunt: startHunt,
   huntCancel(){ S.hunt = null; leaveMapMode(); $('#sheet').innerHTML = ''; LAYER.eachLayer(m => m.setOpacity(1)); drawPins(); },
   pickType(el){
-    const h = S.hunt; h.icon_type = el.dataset.k; h.step = 1; h.slot_type = (h.icon_type === 'led' || h.icon_type === 'indoor') ? 'loop' : 'static_monthly';
+    const h = S.hunt; h.icon_type = el.dataset.k; h.sign_kind = el.dataset.kind || ''; h.step = 1; h.slot_type = (h.icon_type === 'led' || h.icon_type === 'indoor') ? 'loop' : 'static_monthly';
     if (h.icon_type === 'led' || h.icon_type === 'indoor') h.hours_mode = 'range';
     const c = MAP.getCenter(); h.lat = c.lat; h.lng = c.lng; h.gps = null;
     renderHunt(); enterMapMode(); renderHunt(); huntMoved();

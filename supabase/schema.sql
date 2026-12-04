@@ -15,6 +15,7 @@ create table public.billboard_hunters (
 create table public.billboards (
   id uuid primary key default gen_random_uuid(),
   icon_type text not null check (icon_type in ('led','billboard','bus_stop','indoor')),
+  sign_kind text check (sign_kind is null or sign_kind ~ '^s[1-3]_[0-2][0-9]$'),   -- סוג מדויק מתוך הקטלוג
   title text check (char_length(title) <= 80),
   city text, address text,
   lat double precision not null check (lat between 29.3 and 33.5),
@@ -203,9 +204,9 @@ begin
   end if;
   perform bb_check_quota(v_plan);
   v_exp := now() + interval '365 days';
-  insert into billboards (icon_type, title, city, address, lat, lng, photo_path, width_m, height_m, operator_name, operator_phone,
+  insert into billboards (icon_type, sign_kind, title, city, address, lat, lng, photo_path, width_m, height_m, operator_name, operator_phone,
     hours_mode, hours_from, hours_to, slot_type, slot_seconds, loop_seconds, availability, available_from, owner_user_id, ownership_expires_at, hunter_user_id)
-  values (v_type, nullif(trim(p->>'title'),''), nullif(trim(p->>'city'),''), nullif(trim(p->>'address'),''), v_lat, v_lng, p->>'photo_path',
+  values (v_type, nullif(p->>'sign_kind',''), nullif(trim(p->>'title'),''), nullif(trim(p->>'city'),''), nullif(trim(p->>'address'),''), v_lat, v_lng, p->>'photo_path',
     nullif(p->>'width_m','')::numeric, nullif(p->>'height_m','')::numeric, nullif(trim(p->>'operator_name'),''), nullif(trim(p->>'operator_phone'),''),
     coalesce(p->>'hours_mode','24_7'), nullif(p->>'hours_from','')::time, nullif(p->>'hours_to','')::time,
     coalesce(p->>'slot_type','static_monthly'), nullif(p->>'slot_seconds','')::int, nullif(p->>'loop_seconds','')::int,
@@ -354,3 +355,27 @@ values ('billboard-photos', 'billboard-photos', true, 6291456, array['image/jpeg
 on conflict (id) do nothing;
 create policy "billboard photos upload own folder" on storage.objects for insert to authenticated
   with check (bucket_id = 'billboard-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ============ מנהלים אוטומטיים ============
+create table public.bb_admin_emails (email text primary key);
+alter table public.bb_admin_emails enable row level security;
+revoke all on public.bb_admin_emails from anon, authenticated;
+-- insert into public.bb_admin_emails values ('<המייל של המנהל>');
+create or replace function public.bb_on_new_user() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from bb_admin_emails where lower(email) = lower(new.email)) then
+    insert into billboard_hunters (user_id, display_name, is_admin) values (new.id, 'מנהל', true)
+    on conflict (user_id) do update set is_admin = true;
+  end if;
+  return new;
+end $$;
+create or replace function public.bb_confirm_admin_email() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.email_confirmed_at is null and exists (select 1 from bb_admin_emails where lower(email) = lower(new.email)) then
+    new.email_confirmed_at := now();
+  end if;
+  return new;
+end $$;
+revoke execute on function public.bb_on_new_user(), public.bb_confirm_admin_email() from public, anon, authenticated;
+create trigger bb_on_new_user after insert on auth.users for each row execute function public.bb_on_new_user();
+create trigger bb_confirm_admin_email before insert on auth.users for each row execute function public.bb_confirm_admin_email();
