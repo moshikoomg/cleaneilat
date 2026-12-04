@@ -322,11 +322,12 @@ const api = {
   async signIn(){
     if (PREVIEW && !QS.has('demo')) throw new Error('ההרשמה תיפתח בקרוב. כרגע זו גרסת תצוגה עם שלטים לדוגמה.');
     if (DEMO) { D.me = {id:'u-demo', email:'demo@local', name:'משתמש הדגמה'}; return true; }
+    return new Promise(res => { AUTH.resolve = res; AUTH.busy = true; AUTH.mode = 'in'; renderAuth(); });
+  },
+  async google(){
     const {data, error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.origin + location.pathname, skipBrowserRedirect:true}});
-    if (error) throw new Error(/provider/i.test(error.message) ? 'הכניסה עם Google עוד לא הופעלה. נסו שוב בקרוב.' : error.message);
-    // make sure the provider is on before leaving the site
-    try { const r = await fetch(SB_URL + '/auth/v1/settings', {headers:{apikey:SB_KEY}}); const j = await r.json(); if (j.external && !j.external.google) throw new Error('הכניסה עם Google עוד לא הופעלה. נסו שוב בקרוב.'); } catch (e) { if (/Google/.test(e.message)) throw e; }
-    location.assign(data.url); return false;
+    if (error) throw new Error(error.message);
+    location.assign(data.url);
   },
   async signOut(){ if (DEMO) { D.me = null; return; } await sb.auth.signOut(); }
 };
@@ -639,8 +640,8 @@ function renderHunt(){
     <div class="opts"><button data-act="set" data-k="availability" data-v="now" aria-pressed="${h.availability === 'now'}">פנוי מיד</button><button data-act="set" data-k="availability" data-v="from" aria-pressed="${h.availability === 'from'}">פנוי מתאריך</button></div>
     ${h.availability === 'from' ? `<label class="f"><span>פנוי מתאריך</span><input type="date" data-field="available_from" min="${todayStr()}" value="${esc(h.available_from)}"></label>` : ''}
     ${!S.user ? `<label class="f"><span>השם שלך כמשווק</span><input data-field="display_name" value="${esc(h.display_name || '')}" maxlength="40" placeholder="יופיע כ'המשווק הרשמי'"></label>` : ''}
-    <div class="note">${S.user ? (S.quota.limit === null ? 'מסלול PRO: אין הגבלה על מספר השלטים.' : `מסלול חינמי: ${S.quota.used} מתוך 3 שלטים בבעלותך.`) : 'כדי לתפוס את השלט צריך להתחבר עם Google. נשמור את מה שמילאת.'} מרגע האישור הבעלות השיווקית שלך ל-365 יום.</div>
-    <button class="btn signal" data-act="claim" ${h.saving ? 'disabled' : ''}>${h.saving ? '<span class="spin"></span> שומר…' : S.user ? 'תפיסת השלט לשנה' : 'כניסה עם Google ותפיסת השלט'}</button>
+    <div class="note">${S.user ? (S.quota.limit === null ? 'מסלול PRO: אין הגבלה על מספר השלטים.' : `מסלול חינמי: ${S.quota.used} מתוך 3 שלטים בבעלותך.`) : 'כדי לתפוס את השלט צריך להתחבר. נשמור את מה שמילאת.'} מרגע האישור הבעלות השיווקית שלך ל-365 יום.</div>
+    <button class="btn signal" data-act="claim" ${h.saving ? 'disabled' : ''}>${h.saving ? '<span class="spin"></span> שומר…' : S.user ? 'תפיסת השלט לשנה' : 'כניסה ותפיסת השלט'}</button>
     <p class="disc">האתר משמש כאינדקס מידע ציבורי בלבד ואינו הבעלים הפיזי של השלט.</p></section>`;
 }
 async function compress(file){
@@ -673,7 +674,7 @@ async function restoreDraft(){
 }
 async function claim(){
   const h = S.hunt, err = validStep3(h); if (err) { toast(err, 'err'); return; }
-  if (!S.user) { await saveDraft(); try { const done = await api.signIn(); if (done) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); await restoreDraft(); } } catch (e) { toast(e.message, 'err'); } return; }
+  if (!S.user) { await saveDraft(); try { const done = await api.signIn(); if (done) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); await restoreDraft(); } else { sessionStorage.removeItem(DRAFT_KEY); renderHunt(); } } catch (e) { toast(e.message, 'err'); } return; }
   h.saving = true; renderHunt();
   try {
     const path = await api.upload(h.photoBlob);
@@ -787,6 +788,27 @@ function editMineSheet(){
     <button class="btn" data-act="saveMine">שמירה</button><button class="btn ghost" data-act="closeCard">ביטול</button></section>`;
 }
 
+/* ---------- sign-in: email + password (Google appears once it is enabled) ---------- */
+const AUTH = {mode:'in', busy:false, resolve:null, google:false};
+async function renderAuth(){
+  if (!AUTH.checked) { AUTH.checked = true; try { const r = await fetch(SB_URL + '/auth/v1/settings', {headers:{apikey:SB_KEY}}); AUTH.google = !!(await r.json()).external?.google; } catch {} }
+  const up = AUTH.mode === 'up';
+  $('#sheet').innerHTML = `<div class="scrim" data-act="authCancel" style="z-index:48"></div><section class="sheet" style="z-index:49" role="dialog" aria-label="כניסה">
+    <button class="closex" data-act="authCancel" aria-label="סגירה" style="position:static;float:left">${ICO.x}</button>
+    <h2>${up ? 'הרשמה' : 'כניסה'}</h2>
+    <div class="tabs" role="tablist"><button role="tab" data-act="authMode" data-k="in" aria-pressed="${!up}">יש לי חשבון</button><button role="tab" data-act="authMode" data-k="up" aria-pressed="${up}">חשבון חדש</button></div>
+    ${AUTH.google ? '<button class="btn ghost" data-act="authGoogle">כניסה עם Google</button>' : ''}
+    <form data-submit="auth" novalidate>
+      ${up ? '<label class="f"><span>השם שלך</span><input name="name" maxlength="40" autocomplete="name"></label>' : ''}
+      <label class="f"><span>מייל</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label class="f"><span>סיסמה${up ? ' (לפחות 6 תווים)' : ''}</span><input name="password" type="password" required minlength="6" autocomplete="${up ? 'new-password' : 'current-password'}" dir="ltr"></label>
+      <button class="btn signal" type="submit" ${AUTH.sending ? 'disabled' : ''}>${AUTH.sending ? 'רגע…' : up ? 'יצירת חשבון' : 'כניסה'}</button>
+    </form></section>`;
+  setTimeout(() => $('form[data-submit=auth] input')?.focus(), 50);
+}
+function authDone(ok){ const r = AUTH.resolve; AUTH.resolve = null; AUTH.busy = false; AUTH.sending = false; $('#sheet').innerHTML = ''; if (r) r(ok); }
+const authErr = m => /Invalid login/i.test(m) ? 'מייל או סיסמה שגויים' : /not confirmed/i.test(m) ? 'צריך לאשר את המייל לפני הכניסה' : /already registered|already exists/i.test(m) ? 'כבר יש חשבון עם המייל הזה. עברו ל"יש לי חשבון"' : /at least 6|password/i.test(m) ? 'הסיסמה צריכה להיות לפחות 6 תווים' : /sending|smtp|email address .*not authorized|rate limit/i.test(m) ? 'ההרשמה במייל עוד לא פתוחה לכולם. נסו שוב בקרוב' : /valid email|invalid.*email/i.test(m) ? 'כתובת המייל לא תקינה' : m;
+
 /* ---------- account: my signs, leads, profile, PRO, admin ---------- */
 async function openAccount(tab){
   S.acct = {tab:tab || S.acct?.tab || 'signs'};
@@ -891,6 +913,9 @@ function closeCard(){ S.card = null; if (!S.hunt) $('#sheet').innerHTML = ''; }
 
 /* ---------- events ---------- */
 const ACT = {
+  authMode(el){ AUTH.mode = el.dataset.k; renderAuth(); },
+  authCancel(){ authDone(false); },
+  async authGoogle(){ try { await api.google(); } catch (e) { toast(e.message, 'err'); } },
   async signin(){ try { if (await api.signIn()) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); } } catch (e) { toast(e.message, 'err'); } },
   account(el){ openAccount(el?.dataset?.tab); },
   async acctTab(el){ S.acct.tab = el.dataset.k; if (el.dataset.k === 'admin') await loadAdmin(); renderAccount(); },
@@ -966,6 +991,22 @@ document.addEventListener('input', e => {
   if (el.id === 'q') { clearTimeout(GEO.t); GEO.t = setTimeout(() => geoSearch(el.value, $('#sug')), 300); }
 });
 const SUB = {
+  async auth(f){
+    const v = Object.fromEntries(new FormData(f)), email = String(v.email || '').trim(), pw = String(v.password || '');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('כתובת המייל לא תקינה', 'err'); return; }
+    if (pw.length < 6) { toast('הסיסמה צריכה להיות לפחות 6 תווים', 'err'); return; }
+    AUTH.sending = true; renderAuth();
+    try {
+      if (AUTH.mode === 'up') {
+        const {data, error} = await sb.auth.signUp({email, password:pw, options:{data:{full_name:String(v.name || '').trim() || undefined}, emailRedirectTo:location.origin + location.pathname}});
+        if (error) throw error;
+        if (!data.session) { const r = await sb.auth.signInWithPassword({email, password:pw}); if (r.error) throw r.error; }
+      } else {
+        const {error} = await sb.auth.signInWithPassword({email, password:pw}); if (error) throw error;
+      }
+      S.user = await api.user(); S.quota = await api.quota(); renderUI(); toast('נכנסת בהצלחה'); authDone(true);
+    } catch (e) { AUTH.sending = false; renderAuth(); toast(authErr(e.message || ''), 'err'); }
+  },
   async lead(f){
     const b = S.items.find(x => x.id === S.page.id), v = Object.fromEntries(new FormData(f));
     if (String(v.name || '').trim().length < 2) { toast('צריך שם', 'err'); return; }
@@ -994,7 +1035,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#sh
   renderUI();
   if (S.user) await restoreDraft();
   const sid = QS.get('sign'); if (sid) { const b = S.items.find(x => x.id === sid); if (b) { MAP.setView([b.lat, b.lng], 16); openPage(b.id); } else toast('השלט לא נמצא', 'err'); }
-  if (sb) sb.auth.onAuthStateChange(async (ev) => { if (ev === 'SIGNED_IN' && !S.user) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); await restoreDraft(); } });
+  if (sb) sb.auth.onAuthStateChange(async (ev) => { if (ev === 'SIGNED_IN' && !S.user && !AUTH.busy) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); await restoreDraft(); } });
   if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
