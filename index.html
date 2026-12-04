@@ -84,7 +84,7 @@ button{cursor:pointer;border:0;background:none}
 .kinds button img{width:64px;height:64px;object-fit:contain}
 .kinds button[aria-pressed=true]{border-color:var(--asphalt);background:var(--paper)}
 .kinds .kother{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;margin:10px 0 6px}.kinds .kother svg{width:26px;height:26px}
-.kindbadge{position:absolute;top:10px;left:10px;width:64px;height:64px;border-radius:12px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(20,24,30,.25)}
+.pphoto img.kindbadge{position:absolute;top:10px;left:10px;width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(20,24,30,.25)}
 @media (min-width:560px){.kinds{grid-template-columns:repeat(4,1fr)}}
 .pin.hunt{width:46px;height:62px}
 .pin.hunt .plate{width:44px;height:44px;left:1px;border-radius:11px;border-width:3px}
@@ -184,6 +184,7 @@ button{cursor:pointer;border:0;background:none}
 .mktbig .btn{width:auto;margin:0;min-height:44px;padding:0 14px;font-size:14px}
 .pphoto{border-radius:16px;overflow:hidden;background:#DDE0E4;aspect-ratio:16/10;position:relative}
 .pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.pphoto img.kindph{object-fit:contain;padding:12%;background:#fff}
 .pphoto .tag{position:absolute;bottom:10px;right:10px;color:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600;display:flex;gap:5px;align-items:center}
 .pphoto .tag svg{width:15px;height:15px}
 .mini{height:200px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
@@ -223,6 +224,42 @@ button{cursor:pointer;border:0;background:none}
 .swatches button{width:36px;height:36px;border-radius:10px;border:3px solid transparent}
 .swatches button[aria-pressed=true]{border-color:var(--asphalt)}
 .spec{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.st{display:inline-block;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:600}
+.st.pub{background:#EEF0F2;color:#4A515C}.st.ok{background:#E2F5E9;color:#0D6B34}.st.rev{background:#FFF0D6;color:#8A5300}.st.hid{background:#F7E0DC;color:#8C2414}
+.sttop{margin:-2px 0 6px}
+.mkt.ver,.mktbig.ver{border-color:var(--ok)}.mkt.ver .av,.mktbig.ver .av{background:var(--ok);color:#fff}
+.mktbig.ver{background:#0E5A31}
+.pubnote{background:#F2F3F5}.partnerline{margin-top:8px;font-weight:600;color:var(--asphalt);background:#FFF6D6;border-radius:10px;padding:6px 10px}
+.roles .minibtns{margin-top:10px}.roles .btn.sm{min-height:40px}
+.reportbtn{color:#8C2414}
+.phhid{position:absolute;inset:0;display:grid;place-items:center;color:#4A515C;font-size:13px;font-weight:600}
+.pin.ver::after{content:"✓";position:absolute;top:-6px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.helpbtn{bottom:calc(150px + var(--safe-b));font-weight:800;font-size:20px}
+.nearwarn{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nearwarn img{width:56px;height:56px;border-radius:8px;object-fit:cover}.nearwarn span:first-of-type{flex:1;min-width:150px}
+.ack{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;line-height:1.4;background:var(--paper);border-radius:12px;padding:10px 12px}
+.ack input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--asphalt)}
+.cam{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center}
+.cam video{width:100%;height:100%;object-fit:cover}
+.camtip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);inset-inline:0;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000}
+.camx{top:calc(env(safe-area-inset-top,0px) + 12px)}
+.shutter{position:absolute;bottom:calc(28px + var(--safe-b));left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid rgba(255,255,255,.45);background-clip:padding-box}
+.shutter:active{transform:translateX(-50%) scale(.94)}.shutter[disabled]{opacity:.4}
+.help{position:fixed;inset:0;z-index:80;background:rgba(20,24,30,.55);display:grid;place-items:center;padding:20px}
+.helpbox{position:relative;background:#fff;border-radius:22px;padding:18px;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hscene svg{width:100%;height:auto;display:block}
+.hdots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.hdots button{width:10px;height:10px;border-radius:5px;background:#D3D7DC}.hdots button[aria-pressed=true]{width:26px;background:var(--asphalt)}
+.hnext{position:absolute;bottom:12px;left:14px;width:44px;height:44px;border-radius:50%;background:var(--signal);border:3px solid var(--asphalt);display:grid;place-items:center;font-weight:800;font-size:18px}
+.hnext svg{width:20px;height:20px}
+.hfinger{animation:hf 2.6s ease-in-out infinite}
+@keyframes hf{0%{transform:translate(200px,40px)}35%,55%{transform:translate(76px,62px)}45%{transform:translate(76px,62px) scale(.8)}100%{transform:translate(200px,40px)}}
+.hcard{animation:hc 2.6s ease-in-out infinite}@keyframes hc{0%,45%{transform:translateY(70px);opacity:0}60%,92%{transform:translateY(0);opacity:1}100%{transform:translateY(70px);opacity:0}}
+.hp1{animation:hp 2.6s ease-in-out infinite;transform-origin:73px 60px}@keyframes hp{40%,50%{transform:scale(1)}45%{transform:scale(1.18)}}
+.hflash{opacity:0;animation:hfl 2.4s infinite}@keyframes hfl{0%,30%{opacity:0}33%{opacity:.9}45%,100%{opacity:0}}
+.hpin2{animation:hpn 2.4s ease-in-out infinite}@keyframes hpn{0%,40%{transform:translate(0,-60px);opacity:0}55%{transform:translate(0,0);opacity:1}70%{transform:translate(30px,0)}85%,100%{transform:translate(10px,0);opacity:1}}
+.hcheck{animation:hck 2.4s ease-in-out infinite;transform-origin:70px 118px}@keyframes hck{0%,20%{transform:scale(0)}35%,100%{transform:scale(1)}}
+.hmail{animation:hm 2.4s ease-in-out infinite}@keyframes hm{0%,40%{transform:translate(0,0);opacity:0}50%{opacity:1}100%{transform:translate(-110px,-40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hfinger,.hcard,.hp1,.hflash,.hpin2,.hcheck,.hmail{animation:none}.hcard{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:760px){.cta{justify-content:center}.top{max-width:640px}.sheet{bottom:14px;border-radius:20px;inset-inline:14px}}
 </style>
@@ -285,7 +322,7 @@ const signName = b => b.title || KIND[b.sign_kind]?.name || TYPES[b.icon_type].n
 const kindName = b => KIND[b.sign_kind]?.name || TYPES[b.icon_type].name;
 const CITIES = [['תל אביב-יפו',32.0853,34.7818],['ירושלים',31.7683,35.2137],['חיפה',32.794,34.9896],['ראשון לציון',31.973,34.7925],['פתח תקווה',32.0871,34.8875],['אשדוד',31.8014,34.6435],['נתניה',32.3215,34.8532],['באר שבע',31.2518,34.7913],['חולון',32.0158,34.7874],['בני ברק',32.0807,34.8338],['רמת גן',32.0684,34.8248],['הרצליה',32.1663,34.8433],['כפר סבא',32.1782,34.9076],['רעננה',32.1848,34.8713],['מודיעין',31.8969,35.0095],['אשקלון',31.6688,34.5743],['רחובות',31.8928,34.8113],['נצרת',32.6996,35.3035],['עפולה',32.6078,35.2897],['אילת',29.5577,34.9519]];
 
-const S = {items:[], user:null, quota:{plan:'free', used:0, limit:3}, f:{city:'', types:{led:true, billboard:true, bus_stop:true, indoor:true}, when:'all'}, hunt:null, card:null, cfg:{}};
+const S = {items:[], user:null, quota:{plan:'free', used:0, limit:3}, f:{city:'', types:{led:true, billboard:true, bus_stop:true, indoor:true}, when:'all', ver:false}, hunt:null, card:null, cfg:{}};
 let MAP, LAYER, HUNT_MK, HUNT_RING, NEAR_LAYER, BASE_LIGHT, BASE_SAT;
 
 /* ---------- data layer ---------- */
@@ -294,13 +331,14 @@ const D = DEMO ? {
   me: PREVIEW && !QS.has('demo') ? null : QS.get('as') === 'guest' ? null : QS.get('as') === 'admin' ? {id:'u-admin', email:'admin@local', name:'מנהל הדגמה'} : {id:'u-demo', email:'demo@local', name:'משתמש הדגמה'},
   plan:'free', seq:1, leads:[], admin:QS.get('as') === 'admin',
   profile:{display_name:'', specialty:'', phone:''},
+  reports:[],
   banners:[{id:'bn1', title:'הבאנר שלכם כאן', body:'מגיעים למפרסמים שמחפשים שלטים עכשיו.', link_url:'https://example.com', active:true}],
   settings:{},
   rows:[
-    {id:'d1', icon_type:'led', sign_kind:'s1_03', title:'מסך איילון צפון', city:'תל אביב-יפו', address:'דרך נמיר', lat:32.0905, lng:34.7935, width_m:12, height_m:4, operator_name:'מדיה אורבנית', hours_mode:'range', hours_from:'06:00', hours_to:'23:00', slot_type:'loop', slot_seconds:10, loop_seconds:60, availability:'now', owner_user_id:'u-x', ownership_expires_at:new Date(Date.now()+200*864e5).toISOString(), marketer:{display_name:'רוני', specialty:'מסכים דיגיטליים במרכז'}},
+    {id:'d1', icon_type:'led', sign_kind:'s1_03', franchisee_user_id:'u-f', franchisee_name:'מדיה אורבנית בע"מ', franchisee_verified_at:new Date(Date.now()-30*864e5).toISOString(), title:'מסך איילון צפון', city:'תל אביב-יפו', address:'דרך נמיר', lat:32.0905, lng:34.7935, width_m:12, height_m:4, operator_name:'מדיה אורבנית', hours_mode:'range', hours_from:'06:00', hours_to:'23:00', slot_type:'loop', slot_seconds:10, loop_seconds:60, availability:'now', partner_user_id:'u-x', partner_expires_at:new Date(Date.now()+200*864e5).toISOString(), marketer:{display_name:'רוני', specialty:'מסכים דיגיטליים במרכז'}},
     {id:'d2', icon_type:'billboard', sign_kind:'s1_01', title:'קיר ענק בגין', city:'תל אביב-יפו', lat:32.0738, lng:34.7914, width_m:20, height_m:8, hours_mode:'24_7', slot_type:'static_monthly', availability:'from', available_from:new Date(Date.now()+5*864e5).toISOString().slice(0,10)},
     {id:'d3', icon_type:'bus_stop', sign_kind:'s1_05', city:'ירושלים', lat:31.7806, lng:35.2186, hours_mode:'24_7', slot_type:'static_weekly', availability:'now'},
-    {id:'d4', icon_type:'indoor', sign_kind:'s1_12', title:'מסכי גרנד קניון', city:'חיפה', lat:32.7899, lng:35.0077, hours_mode:'range', hours_from:'09:00', hours_to:'22:00', slot_type:'loop', slot_seconds:15, loop_seconds:90, availability:'from', available_from:new Date(Date.now()+40*864e5).toISOString().slice(0,10)},
+    {id:'d4', icon_type:'indoor', sign_kind:'s1_12', review_status:'under_review', title:'מסכי גרנד קניון', city:'חיפה', lat:32.7899, lng:35.0077, hours_mode:'range', hours_from:'09:00', hours_to:'22:00', slot_type:'loop', slot_seconds:15, loop_seconds:90, availability:'from', available_from:new Date(Date.now()+40*864e5).toISOString().slice(0,10)},
     {id:'d5', icon_type:'billboard', sign_kind:'s1_17', city:'אילת', lat:29.5536, lng:34.9548, hours_mode:'24_7', slot_type:'static_monthly', availability:'now'}
   ],
   photos:{}
@@ -313,18 +351,18 @@ const api = {
     return {id:u.id, email:u.email, name:u.user_metadata?.full_name || u.user_metadata?.name || (u.email || '').split('@')[0]};
   },
   async list(){
-    if (DEMO) return D.rows.filter(b => !b.hidden || b.owner_user_id === D.me?.id || D.admin);
+    if (DEMO) return D.rows.filter(b => !b.hidden || b.partner_user_id === D.me?.id || D.admin);
     const [{data, error}, mk] = await Promise.all([sb.from('billboards').select('*').limit(5000), sb.rpc('billboard_marketer_names')]);
     if (error) throw error;
     const m = Object.fromEntries((mk.data || []).map(x => [x.user_id, x]));
-    return data.map(b => ({...b, marketer: b.ownership_expires_at && new Date(b.ownership_expires_at) > new Date() ? m[b.owner_user_id] || {} : null}));
+    return data.map(b => ({...b, marketer: b.partner_expires_at && new Date(b.partner_expires_at) > new Date() ? m[b.partner_user_id] || {} : null}));
   },
-  async nearby(type, lat, lng){
-    if (DEMO) return D.rows.filter(b => b.icon_type === type && dist(lat, lng, b.lat, b.lng) <= 20).map(b => ({id:b.id, distance_m:dist(lat, lng, b.lat, b.lng)}));
-    const {data, error} = await sb.rpc('billboard_nearby', {p_type:type, p_lat:lat, p_lng:lng, p_radius:20}); if (error) throw error; return data || [];
+  async nearby(type, lat, lng, radius = 20){
+    if (DEMO) return D.rows.filter(b => b.icon_type === type && dist(lat, lng, b.lat, b.lng) <= radius).map(b => ({id:b.id, distance_m:dist(lat, lng, b.lat, b.lng)})).sort((a, b) => a.distance_m - b.distance_m);
+    const {data, error} = await sb.rpc('billboard_nearby', {p_type:type, p_lat:lat, p_lng:lng, p_radius:radius}); if (error) throw error; return data || [];
   },
   async quota(){
-    if (DEMO) { const used = D.rows.filter(b => b.owner_user_id === D.me?.id && owned(b)).length; return {plan:D.plan, used, limit:D.plan === 'pro' ? null : 3, admin:!!D.admin && !!D.me}; }
+    if (DEMO) { const used = D.rows.filter(b => b.partner_user_id === D.me?.id && owned(b)).length; return {plan:D.plan, used, limit:D.plan === 'pro' ? null : 3, admin:!!D.admin && !!D.me}; }
     const {data} = await sb.rpc('billboard_quota'); return data || {plan:'free', used:0, limit:3, admin:false};
   },
   async upload(blob){
@@ -334,12 +372,13 @@ const api = {
   },
   async claim(p){
     if (DEMO) {
-      if (!D.me) throw new Error('צריך להתחבר כדי לתפוס שלט');
+      if (!D.me) throw new Error('צריך להתחבר כדי ליצור כרטיס');
       if ((await api.nearby(p.icon_type, p.lat, p.lng)).length) throw new Error('כבר קיים שלט מהסוג הזה ברדיוס 20 מטר מהנקודה');
-      const q = await api.quota(); if (q.limit !== null && q.used >= q.limit) throw new Error('במסלול החינמי אפשר להחזיק עד 3 שלטים. לשלט נוסף צריך לשדרג ל-PRO');
-      const row = {...p, id:'n' + D.seq++, owner_user_id:D.me.id, ownership_expires_at:new Date(Date.now() + 365 * 864e5).toISOString(), marketer:{display_name:D.profile.display_name || p.display_name, specialty:D.profile.specialty}};
+      const q = await api.quota(); if (q.limit !== null && q.used >= q.limit) throw new Error('במסלול החינמי אפשר להחזיק עד 3 שיוכים פעילים. לשיוך נוסף צריך לשדרג ל-PRO');
+      const row = {...p, id:'n' + D.seq++, partner_user_id:D.me.id, partner_expires_at:new Date(Date.now() + 365 * 864e5).toISOString(), marketer:{display_name:D.profile.display_name || p.display_name, specialty:D.profile.specialty}};
       for (const k of ['width_m','height_m','slot_seconds','loop_seconds']) row[k] = row[k] === '' || row[k] == null ? null : +row[k];
-      D.rows.push(row); return {id:row.id, ownership_expires_at:row.ownership_expires_at};
+      if (p.gps_lat !== '' && p.gps_lat != null) row.pin_gps_distance_m = dist(p.lat, p.lng, +p.gps_lat, +p.gps_lng); row.hunter_user_id = D.me.id;
+      D.rows.push(row); return {id:row.id, partner_expires_at:row.partner_expires_at};
     }
     const {data, error} = await sb.rpc('claim_billboard', {p}); if (error) throw new Error(error.message); return data;
   },
@@ -361,7 +400,8 @@ const api = {
 };
 // ---- stages 2–3: sign page, inquiries, marketer tools, admin ----
 const rpc = async (fn, args) => { const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data; };
-const isMine = b => S.user && b.owner_user_id === S.user.id && owned(b);
+const isPartner = b => !!(S.user && b.partner_user_id === S.user.id && owned(b));
+const isMine = b => isPartner(b) || !!(S.user && b.franchisee_user_id === S.user.id && verified(b));
 Object.assign(api, {
   async view(id){ if (DEMO) { const b = D.rows.find(x => x.id === id); if (b) b.views = (b.views || 0) + 1; return; } try { await rpc('billboard_view', {p_id:id}); } catch {} },
   async lead(p){
@@ -370,46 +410,71 @@ Object.assign(api, {
       const phone = String(p.phone || '').replace(/[^0-9+]/g, ''); if (phone.length < 9) throw new Error('צריך מספר טלפון תקין');
       if (String(p.name || '').trim().length < 2) throw new Error('צריך שם');
       if (p.wanted_from && p.wanted_to && p.wanted_to < p.wanted_from) throw new Error('תאריך הסיום לפני תאריך ההתחלה');
-      if (D.leads.some(l => l.phone === phone && l.billboard_id === b.id && Date.now() - Date.parse(l.created_at) < 6e5)) throw new Error('כבר שלחת פנייה לשלט הזה עכשיו. המשווק יחזור אליך');
-      const l = {...p, id:'l' + D.seq++, phone, owner_user_id:owned(b) ? b.owner_user_id : null, status:'new', created_at:new Date().toISOString()};
+      if (D.leads.some(l => l.phone === phone && l.billboard_id === b.id && Date.now() - Date.parse(l.created_at) < 6e5)) throw new Error('כבר שלחת פנייה לשלט הזה עכשיו. יחזרו אליך');
+      const route = routeOf(b), l = {...p, id:'l' + D.seq++, phone, recipient_user_id:route === 'franchisee' ? b.franchisee_user_id : route === 'partner' ? b.partner_user_id : null, partner_user_id:owned(b) ? b.partner_user_id : null, routed_to:route, status:'new', created_at:new Date().toISOString()};
       D.leads.unshift(l); b.leads = (b.leads || 0) + 1; return l.id;
     }
     return rpc('submit_lead', {p});
   },
-  async myLeads(){ if (DEMO) return D.leads.filter(l => l.owner_user_id === S.user?.id);
+  async myLeads(){ if (DEMO) return D.leads.filter(l => l.recipient_user_id === S.user?.id);
     const {data, error} = await sb.from('billboard_leads').select('*').order('created_at', {ascending:false}).limit(300); if (error) throw error; return data; },
-  async leadStatus(id, st){ if (DEMO) { const l = D.leads.find(x => x.id === id); if (!l || l.owner_user_id !== S.user?.id) throw new Error('הפנייה לא נמצאה'); l.status = st; return; } return rpc('update_lead_status', {p_id:id, p_status:st}); },
+  async leadStatus(id, st){ if (DEMO) { const l = D.leads.find(x => x.id === id); if (!l || l.recipient_user_id !== S.user?.id) throw new Error('הפנייה לא נמצאה'); l.status = st; return; } return rpc('update_lead_status', {p_id:id, p_status:st}); },
   async updateMine(id, p){
-    if (DEMO) { const b = D.rows.find(x => x.id === id); if (!b || !isMine(b)) throw new Error('אפשר לעדכן רק שלט שבבעלותך'); Object.assign(b, p); for (const k of ['slot_seconds','loop_seconds']) if (k in p) b[k] = p[k] === '' ? null : +p[k]; return; }
+    if (DEMO) { const b = D.rows.find(x => x.id === id); if (!b || !isMine(b)) throw new Error('אפשר לעדכן רק כרטיס שמשויך אליך'); Object.assign(b, p); for (const k of ['slot_seconds','loop_seconds']) if (k in p) b[k] = p[k] === '' ? null : +p[k]; return; }
     return rpc('update_my_billboard', {p_id:id, p});
   },
   async claimExisting(id, name){
-    if (DEMO) { const b = D.rows.find(x => x.id === id); if (!S.user) throw new Error('צריך להתחבר כדי לתפוס שלט'); if (owned(b)) throw new Error('לשלט הזה כבר יש משווק רשמי');
-      const q = await api.quota(); if (q.limit !== null && q.used >= q.limit) throw new Error('במסלול החינמי אפשר להחזיק עד 3 שלטים. לשלט נוסף צריך לשדרג ל-PRO');
-      b.owner_user_id = S.user.id; b.ownership_expires_at = new Date(Date.now() + 365 * 864e5).toISOString(); b.marketer = {display_name:D.profile.display_name || name || S.user.name, specialty:D.profile.specialty}; return {id, ownership_expires_at:b.ownership_expires_at}; }
+    if (DEMO) { const b = D.rows.find(x => x.id === id); if (!S.user) throw new Error('צריך להתחבר כדי ליצור כרטיס'); if (owned(b)) throw new Error('לכרטיס הזה כבר יש שותף פעיל');
+      const q = await api.quota(); if (q.limit !== null && q.used >= q.limit) throw new Error('במסלול החינמי אפשר להחזיק עד 3 שיוכים פעילים. לשיוך נוסף צריך לשדרג ל-PRO');
+      b.partner_user_id = S.user.id; b.partner_expires_at = new Date(Date.now() + 365 * 864e5).toISOString(); b.marketer = {display_name:D.profile.display_name || name || S.user.name, specialty:D.profile.specialty}; return {id, partner_expires_at:b.partner_expires_at}; }
     return rpc('claim_existing', {p_id:id, p_name:name || null});
   },
   async profile(){ if (DEMO) return D.profile; const {data} = await sb.from('billboard_hunters').select('display_name,specialty,phone,plan').maybeSingle(); return data || {display_name:'', specialty:'', phone:''}; },
   async saveProfile(p){
-    if (DEMO) { Object.assign(D.profile, p); D.rows.filter(b => b.owner_user_id === S.user?.id).forEach(b => b.marketer = {display_name:p.display_name, specialty:p.specialty}); return; }
+    if (DEMO) { Object.assign(D.profile, p); D.rows.filter(b => b.partner_user_id === S.user?.id).forEach(b => b.marketer = {display_name:p.display_name, specialty:p.specialty}); return; }
     return rpc('save_my_profile', {p});
   },
   async banner(city){ if (DEMO) return D.banners.filter(b => b.active)[0] || null;
     const {data} = await sb.from('billboard_banners').select('*').eq('active', true).limit(20); const list = data || []; return list.find(b => b.city && b.city === city) || list.find(b => !b.city) || null; },
+  async report(p){
+    if (DEMO) {
+      const b = D.rows.find(x => x.id === p.billboard_id); if (!b) throw new Error('השלט לא נמצא');
+      if (p.kind === 'franchisee_claim' && !S.user) throw new Error('כדי לבקש אימות זכיין צריך להתחבר');
+      if (String(p.name || '').trim().length < 2) throw new Error('צריך שם');
+      if (p.kind === 'franchisee_claim' && !String(p.company || '').trim()) throw new Error('צריך שם חברה');
+      D.reports.unshift({...p, id:'r' + D.seq++, reporter_user_id:S.user?.id || null, status:'open', created_at:new Date().toISOString()});
+      if (p.kind === 'privacy') b.photo_hidden = true; if (p.kind === 'removal') b.review_status = 'under_review'; return;
+    }
+    return rpc('submit_report', {p});
+  },
+  async uploadDoc(file){
+    const path = `${S.user.id}/doc-${Date.now()}.${(file.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+    if (DEMO) { D.photos[path] = URL.createObjectURL(file); return path; }
+    const {error} = await sb.storage.from('billboard-docs').upload(path, file, {contentType:file.type || 'application/pdf'}); if (error) throw error; return path;
+  },
   admin:{
-    async overview(){ if (DEMO) { const hs = {}; D.rows.forEach(b => { if (b.owner_user_id && owned(b)) hs[b.owner_user_id] = (hs[b.owner_user_id] || 0) + 1; });
-        return {signs:D.rows.length, owned:D.rows.filter(owned).length, hidden:D.rows.filter(b => b.hidden).length, hunters:Object.keys(hs).length, pro:D.plan === 'pro' ? 1 : 0, leads:D.leads.length, leads_week:D.leads.length, views:D.rows.reduce((a, b) => a + (b.views || 0), 0),
+    async reports(){ if (DEMO) return D.reports; return rpc('admin_reports'); },
+    async resolve(id, ok, note){
+      if (DEMO) { const r = D.reports.find(x => x.id === id), b = D.rows.find(x => x.id === r.billboard_id); r.status = ok ? 'approved' : 'rejected';
+        if (r.kind === 'franchisee_claim' && ok) Object.assign(b, {franchisee_user_id:r.reporter_user_id, franchisee_name:r.company || r.name, franchisee_verified_at:new Date().toISOString()});
+        else if (r.kind === 'removal') Object.assign(b, {hidden:ok, review_status:'ok'}); else if (r.kind === 'privacy' && !ok) b.photo_hidden = false; return; }
+      return rpc('admin_resolve_report', {p_id:id, p_approve:ok, p_note:note || null});
+    },
+    async docUrl(path){ if (DEMO) return D.photos[path] || '#'; const {data} = await sb.storage.from('billboard-docs').createSignedUrl(path, 600); return data?.signedUrl || '#'; },
+    async overview(){ if (DEMO) { const hs = {}; D.rows.forEach(b => { if (b.partner_user_id && owned(b)) hs[b.partner_user_id] = (hs[b.partner_user_id] || 0) + 1; });
+        return {signs:D.rows.length, owned:D.rows.filter(owned).length, verified:D.rows.filter(verified).length, reports_open:D.reports.filter(r => r.status === 'open').length, far_pins:D.rows.filter(b => b.pin_gps_distance_m > 150).length, hidden:D.rows.filter(b => b.hidden).length, hunters:Object.keys(hs).length, pro:D.plan === 'pro' ? 1 : 0, leads:D.leads.length, leads_week:D.leads.length, views:D.rows.reduce((a, b) => a + (b.views || 0), 0),
           users:Object.entries(hs).map(([id, n]) => ({user_id:id, display_name:id === 'u-demo' ? 'משתמש הדגמה' : 'רוני', plan:id === 'u-demo' ? D.plan : 'free', signs:n}))}; }
       return rpc('admin_overview'); },
     async setPlan(u, plan){ if (DEMO) { if (u === 'u-demo') D.plan = plan; return; } return rpc('admin_set_plan', {p_user:u, p_plan:plan}); },
     async hide(id, h){ if (DEMO) { D.rows.find(b => b.id === id).hidden = h; return; } return rpc('admin_hide_billboard', {p_id:id, p_hidden:h}); },
-    async release(id){ if (DEMO) { Object.assign(D.rows.find(b => b.id === id), {owner_user_id:null, ownership_expires_at:null, marketer:null}); return; } return rpc('admin_release_billboard', {p_id:id}); },
+    async release(id){ if (DEMO) { Object.assign(D.rows.find(b => b.id === id), {partner_user_id:null, partner_expires_at:null, marketer:null}); return; } return rpc('admin_release_billboard', {p_id:id}); },
     async banners(){ if (DEMO) return D.banners; return rpc('admin_banners'); },
     async saveBanner(p){ if (DEMO) { if (p.link_url && !/^https:\/\//.test(p.link_url)) throw new Error('הקישור צריך להתחיל ב-https://'); if (p.id) Object.assign(D.banners.find(b => b.id === p.id), p); else D.banners.unshift({...p, id:'bn' + D.seq++}); return; } return rpc('admin_save_banner', {p}); },
-    async leads(){ if (DEMO) return D.leads.filter(l => !l.owner_user_id); return rpc('admin_leads'); },
+    async leads(){ if (DEMO) return D.leads.filter(l => !l.recipient_user_id); return rpc('admin_leads'); },
     async setSetting(k, v){ if (DEMO) { D.settings[k] = v; return; } return rpc('admin_set_setting', {p_key:k, p_value:v}); }
   }
 });
+const signPhoto = b => b.photo_hidden && !S.quota.admin ? '' : photoUrl(b.photo_path);
 const photoUrl = p => !p ? '' : DEMO && D.photos[p] ? D.photos[p] : PHOTO_BASE + p;
 
 /* ---------- helpers ---------- */
@@ -425,14 +490,19 @@ const availTxt = b => freeFrom(b) <= todayStr() ? '<span class="free">פנוי �
 const hoursTxt = b => b.hours_mode === '24_7' ? '<bdi dir="ltr">24/7</bdi>' : `<bdi dir="ltr">${(b.hours_from || '').slice(0, 5)}–${(b.hours_to || '').slice(0, 5)}</bdi>`;
 const slotTxt = b => b.slot_type === 'loop' ? `ספוט ${b.slot_seconds} שנ׳ בלופ של ${b.loop_seconds >= 60 && b.loop_seconds % 60 === 0 ? (b.loop_seconds === 60 ? 'דקה' : b.loop_seconds / 60 + ' דק׳') : b.loop_seconds + ' שנ׳'}` : b.slot_type === 'static_weekly' ? 'סטטי, שבועי' : 'סטטי, חודשי';
 const sizeTxt = b => b.width_m && b.height_m ? `<bdi dir="ltr">${+b.width_m}×${+b.height_m}</bdi> מ׳` : b.width_m ? `רוחב ${+b.width_m} מ׳` : '—';
-const owned = b => b.ownership_expires_at && new Date(b.ownership_expires_at) > new Date();
+const owned = b => !!(b.partner_expires_at && new Date(b.partner_expires_at) > new Date());   // active commission-partner link (not ownership)
+const verified = b => !!(b.franchisee_verified_at && b.franchisee_user_id);
+const routeOf = b => verified(b) ? 'franchisee' : owned(b) ? 'partner' : 'admin';
+const ROUTE_TXT = {franchisee:'הפנייה תגיע לזכיין המאומת של השלט.', partner:'הפנייה תגיע לשותף שיצר את כרטיס השלט.', admin:'הפנייה תגיע למנהל האתר.'};
+const statusTag = b => b.hidden ? '<span class="st hid">מוסתר</span>' : b.review_status === 'under_review' ? '<span class="st rev">בבדיקה</span>' : verified(b) ? '<span class="st ok">✓ זכיין מאומת</span>' : '<span class="st pub">רשומה ציבורית · ממתינה לאימות זכיין</span>';
+const partnerLine = b => `שיוך עמלות שותף / יוצר כרטיס הנכס (תקף עד ${fmtDate(b.partner_expires_at)})`;
 function pinHtml(type, extra){ return `<div class="pin t-${type} ${extra || ''}"><span class="plate">${GLYPH[type]}</span><i class="post"></i><i class="foot"></i></div>`; }
 function pinIcon(type, extra, big){ return L.divIcon({className:'', html:pinHtml(type, extra), iconSize:big ? [46, 62] : [38, 50], iconAnchor:big ? [23, 59] : [19, 47]}); }
 function cityOf(b){ if (b.city) return b.city; let best = null, bd = 1e9; for (const c of CITIES) { const d = dist(b.lat, b.lng, c[1], c[2]); if (d < bd) { bd = d; best = c[0]; } } return bd < 12000 ? best : ''; }
 function matchCity(b, name){ if (!name) return true; const c = CITIES.find(x => x[0] === name); return (b.city || '').includes(name.split('-')[0]) || (c && dist(b.lat, b.lng, c[1], c[2]) < 9000); }
 function visible(){
   const f = S.f, t = todayStr(), lim = f.when === 'now' ? t : f.when === 'week' ? addDays(t, 7) : f.when === 'month' ? endNextMonth() : null;
-  return S.items.filter(b => f.types[b.icon_type] && matchCity(b, f.city) && (!lim || freeFrom(b) <= lim));
+  return S.items.filter(b => f.types[b.icon_type] && matchCity(b, f.city) && (!lim || freeFrom(b) <= lim) && (!f.ver || verified(b)));
 }
 
 /* ---------- map ---------- */
@@ -457,7 +527,7 @@ function drawPins(){
   }
   for (const g of groups) {
     if (g.items.length === 1) {
-      const b = g.items[0], m = L.marker([b.lat, b.lng], {icon:pinIcon(b.icon_type), title:TYPES[b.icon_type].short, keyboard:true, riseOnHover:true});
+      const b = g.items[0], m = L.marker([b.lat, b.lng], {icon:pinIcon(b.icon_type, verified(b) ? 'ver' : ''), title:TYPES[b.icon_type].short + (verified(b) ? ' · זכיין מאומת' : ''), keyboard:true, riseOnHover:true});
       m.on('click', () => openCard(b.id)); m.addTo(LAYER); continue;
     }
     const n = g.items.length, la = g.items.reduce((s, b) => s + b.lat, 0) / n, lo = g.items.reduce((s, b) => s + b.lng, 0) / n;
@@ -483,12 +553,14 @@ function renderUI(){
     <div class="filters" role="toolbar" aria-label="סינון">
       <label class="fchip">עיר:<select data-change="city" aria-label="עיר או אזור"><option value="">כל הארץ</option>${CITIES.map(c => `<option ${f.city === c[0] ? 'selected' : ''}>${c[0]}</option>`).join('')}</select></label>
       ${Object.keys(TYPES).map(k => `<button class="fchip" data-act="ftype" data-k="${k}" aria-pressed="${f.types[k]}"><span class="dot" style="background:var(--${k})">${GLYPH[k]}</span>${TYPES[k].short}</button>`).join('')}
+      <button class="fchip" data-act="fver" aria-pressed="${f.ver}"><span class="dot" style="background:var(--ok)">✓</span>מאומתים</button>
       <div class="seg" role="group" aria-label="זמינות">${[['all','הכול'],['now','פנוי עכשיו'],['week','השבוע'],['month','חודש הבא']].map(([k, l]) => `<button data-act="fwhen" data-k="${k}" aria-pressed="${f.when === k}">${l}</button>`).join('')}</div>
     </div>
     <span class="count" id="cnt"></span>
   </header>
   <button class="locbtn" data-act="locate" aria-label="המיקום שלי">${ICO.gps}</button>
-  <div class="cta"><button data-act="hunt"><span class="ic">${ICO.flag}</span><span><b>מצאתי שלט!</b><small>+ תפוס אותו לשנה</small></span></button></div>`;
+  <button class="locbtn helpbtn" data-act="help" aria-label="עזרה">?</button>
+  <div class="cta"><button data-act="hunt"><span class="ic">${ICO.flag}</span><span><b>מצאתי שלט!</b><small>+ שיוך עמלות לשנה</small></span></button></div>`;
   drawPins();
 }
 
@@ -548,33 +620,41 @@ async function reverseGeo(la, lo){
 }
 
 /* ---------- sign card (on pin tap) ---------- */
+const DISCLAIMER = 'אינדקס פומבי של נכסי פרסום. המידע נאסף על ידי משתמשים, אינו מטעם בעל השלט, והאתר אינו הבעלים הפיזי של השלט.';
+function rolesBlock(b, big){
+  const mk = b.marketer || {};
+  const ver = verified(b) ? `<div class="${big ? 'mktbig' : 'mkt'} ver"><span class="av">✓</span><span style="flex:1"><small>זכיין מאומת</small><b>${esc(b.franchisee_name || 'זכיין מאומת')}</b><small>הפרטים אומתו מול מסמכים.</small></span></div>` : '';
+  const pub = verified(b) ? '' : `<div class="note pubnote">רשומה ציבורית. בעל השלט עדיין לא אימת את הפרטים.</div>`;
+  const partner = isPartner(b) ? `<p class="small partnerline">${partnerLine(b)}</p>` : (mk.display_name ? `<p class="small muted">יוצר הכרטיס: ${esc(mk.display_name)}${mk.specialty ? ' · ' + esc(mk.specialty) : ''}</p>` : '');
+  return ver + pub + partner;
+}
 function openCard(id){
   const b = S.items.find(x => x.id === id); if (!b) return; S.card = id;
-  const mine = S.user && b.owner_user_id === S.user.id && owned(b), mk = owned(b) ? (b.marketer || {}) : null;
+  const ph = signPhoto(b);
   $('#sheet').innerHTML = `<div class="scrim" data-act="closeCard"></div><section class="sheet" role="dialog" aria-label="פרטי השלט">
-    <div class="card-img" style="${b.photo_path ? `background-image:url('${photoUrl(b.photo_path)}')` : ''}"><button class="closex" data-act="closeCard" aria-label="סגירה">${ICO.x}</button>
+    <div class="card-img" style="${ph ? `background-image:url('${ph}')` : ''}">${b.photo_hidden ? '<span class="phhid">התמונה הוסתרה לבדיקת פרטיות</span>' : ''}<button class="closex" data-act="closeCard" aria-label="סגירה">${ICO.x}</button>
       <span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${esc(kindName(b))}</span></div>
+    <div class="sttop">${statusTag(b)}</div>
     <h2>${esc(signName(b))}</h2>
     <p class="muted small">${esc([b.address, cityOf(b)].filter(Boolean).join(', ') || 'מיקום על המפה')}</p>
-    ${mk ? `<div class="mkt"><span class="av">${esc((mk.display_name || 'מ')[0])}</span><span style="flex:1"><small>המשווק הרשמי של שלט זה</small><b>${mine ? 'את/ה' : esc(mk.display_name || 'משווק רשום')}</b>${mk.specialty ? `<small>${esc(mk.specialty)}</small>` : ''}</span></div>`
-         : `<div class="note">לשלט הזה אין כרגע משווק רשמי.</div>`}
+    ${rolesBlock(b)}
     <dl class="sum">
       <div><dt>זמינות</dt><dd>${availTxt(b)}</dd></div>
       <div><dt>שעות פעילות</dt><dd>${hoursTxt(b)}</dd></div>
       <div><dt>סלוט</dt><dd>${slotTxt(b)}</dd></div>
       <div><dt>מידות משוערות</dt><dd>${sizeTxt(b)}</dd></div>
-      ${b.operator_name ? `<div><dt>חברת השילוט</dt><dd>${esc(b.operator_name)}</dd></div>` : ''}
-      ${mine ? `<div><dt>הבעלות שלך עד</dt><dd>${fmtDate(b.ownership_expires_at)}</dd></div>` : ''}
+      ${b.operator_name ? `<div><dt>חברת השילוט (לפי השלט)</dt><dd>${esc(b.operator_name)}</dd></div>` : ''}
     </dl>
     <button class="btn" data-act="openPage" data-id="${b.id}">לעמוד השלט</button>
-    <p class="disc">האתר משמש כאינדקס מידע ציבורי בלבד ואינו הבעלים הפיזי של השלט.</p>
+    <button class="btn ghost reportbtn" data-act="report" data-id="${b.id}">זה השלט שלי / דווח על טעות</button>
+    <p class="disc">${DISCLAIMER}</p>
   </section>`;
 }
 
 /* ---------- hunt flow ---------- */
 const STEP_TITLES = ['איפה השלט?', 'צילום ופרטים', 'זמנים וזמינות'];
 function startHunt(){
-  if (S.user && S.quota.limit !== null && S.quota.used >= S.quota.limit) { toast('במסלול החינמי אפשר להחזיק עד 3 שלטים. לשלט נוסף צריך לשדרג ל-PRO', 'err'); return; }
+  if (S.user && S.quota.limit !== null && S.quota.used >= S.quota.limit) { toast('במסלול החינמי אפשר להחזיק עד 3 שיוכים פעילים. לשיוך נוסף צריך לשדרג ל-PRO', 'err'); return; }
   S.hunt = {step:0, icon_type:null, lat:null, lng:null, dup:[], hours_mode:'24_7', hours_from:'06:00', hours_to:'23:00', slot_type:'static_monthly', slot_seconds:'10', loop_seconds:'60', availability:'now', available_from:'', display_name:S.user?.name || ''};
   closeCard(); renderHunt();
 }
@@ -601,7 +681,7 @@ function huntMoved(){
   const h = S.hunt, p = HUNT_MK.getLatLng(); h.lat = p.lat; h.lng = p.lng; HUNT_RING.setLatLng(p); h.checking = true; coordsUi(h.lat, h.lng); dupUi();
   clearTimeout(dupT); dupT = setTimeout(async () => {
     const la = h.lat, lo = h.lng;
-    try { const d = await api.nearby(h.icon_type, la, lo); if (S.hunt !== h || la !== h.lat) return; h.dup = d; } catch { h.dup = []; }
+    try { const d = await api.nearby(h.icon_type, la, lo, 60); if (S.hunt !== h || la !== h.lat) return; h.dup = d.filter(x => x.distance_m <= 20); h.near = d.filter(x => x.distance_m > 20); } catch { h.dup = []; h.near = []; }
     h.checking = false; dupUi();
     const g = await reverseGeo(la, lo); if (S.hunt !== h || la !== h.lat) return;
     if (g) { h.city = g.city; h.address = g.address; h.place = [g.address, g.city].filter(Boolean).join(', '); coordsUi(la, lo); }
@@ -611,8 +691,10 @@ function dupUi(){
   const h = S.hunt, box = $('#dup'), btn = $('#next1'); if (!box) return;
   NEAR_LAYER.clearLayers();
   for (const b of S.items.filter(b => b.icon_type === h.icon_type && dist(h.lat, h.lng, b.lat, b.lng) < 120)) L.marker([b.lat, b.lng], {icon:pinIcon(b.icon_type, 'busy'), interactive:false}).addTo(NEAR_LAYER);
-  box.innerHTML = h.dup.length ? `<div class="warn">כבר קיים ${TYPES[h.icon_type].short} ברדיוס 20 מטר מהנקודה (${Math.round(h.dup[0].distance_m)} מ׳). אם זה שלט אחר, גררו את הסיכה למיקום המדויק שלו.</div>` : '';
-  if (btn) btn.disabled = !!h.dup.length || h.checking;
+  const nb = !h.dup.length && h.near?.length && !h.nearOk ? S.items.find(x => x.id === h.near[0].id) : null;
+  box.innerHTML = h.dup.length ? `<div class="warn">כבר קיים ${TYPES[h.icon_type].short} ברדיוס 20 מטר מהנקודה (${Math.round(h.dup[0].distance_m)} מ׳). אם זה שלט אחר, גררו את הסיכה למיקום המדויק שלו.</div>`
+    : nb ? `<div class="warn nearwarn">${signPhoto(nb) ? `<img src="${signPhoto(nb)}" alt="">` : ''}<span>יש ${esc(kindName(nb))} דומה במרחק ${Math.round(h.near[0].distance_m)} מ׳. זה אותו שלט?</span><span class="minibtns"><button data-act="nearSame" data-id="${nb.id}">כן, אותו שלט</button><button data-act="nearOther">לא, שלט אחר</button></span></div>` : '';
+  if (btn) btn.disabled = !!h.dup.length || h.checking || !!nb;
 }
 function locate(cb){
   if (!navigator.geolocation) { cb(null); return; }
@@ -647,8 +729,9 @@ function renderHunt(){
   if (h.step === 2) {   // photo + details
     el.innerHTML = `<div class="scrim"></div><section class="sheet" role="dialog" aria-label="צילום ופרטים">${stepsHead(1)}
       <h2>צילום ופרטים</h2>
-      <label class="photo" aria-label="צילום השלט">${h.photoUrl ? `<img src="${h.photoUrl}" alt="תמונת השלט">` : `<span>${ICO.cam}צלמו את השלט מהשטח</span>`}<input type="file" accept="image/*" capture="environment" data-change="photo"></label>
-      ${h.photoUrl ? '<p class="small muted" style="margin-top:4px">הקישו על התמונה כדי לצלם שוב.</p>' : ''}
+      <button class="photo" data-act="camOpen" aria-label="צילום חי של השלט">${h.photoUrl ? `<img src="${h.photoUrl}" alt="תמונת השלט">` : `<span>${ICO.cam}צילום חי של השלט</span>`}</button>
+      <p class="small muted" style="margin-top:4px">${h.photoUrl ? 'הקישו על התמונה כדי לצלם שוב. ' : ''}אפשר רק צילום חי מהשטח, לא מהגלריה.</p>
+      ${h.shotDist > 150 ? `<p class="warn">הצילום נעשה ${Math.round(h.shotDist)} מ' מהסיכה. ודאו שהסיכה מסמנת את השלט עצמו. הכרטיס יסומן לבדיקה.</p>` : ''}
       <label class="f"><span>שם לשלט (לא חובה)</span><input data-field="title" value="${esc(h.title || '')}" placeholder="למשל: מסך צומת עזריאלי" maxlength="80"></label>
       <div class="grid2"><label class="f"><span>רוחב משוער (מ׳)</span><input data-field="width_m" inputmode="decimal" value="${esc(h.width_m || '')}" placeholder="12"></label>
         <label class="f"><span>גובה משוער (מ׳)</span><input data-field="height_m" inputmode="decimal" value="${esc(h.height_m || '')}" placeholder="4"></label></div>
@@ -669,10 +752,11 @@ function renderHunt(){
     <h3>זמינות כרגע</h3>
     <div class="opts"><button data-act="set" data-k="availability" data-v="now" aria-pressed="${h.availability === 'now'}">פנוי מיד</button><button data-act="set" data-k="availability" data-v="from" aria-pressed="${h.availability === 'from'}">פנוי מתאריך</button></div>
     ${h.availability === 'from' ? `<label class="f"><span>פנוי מתאריך</span><input type="date" data-field="available_from" min="${todayStr()}" value="${esc(h.available_from)}"></label>` : ''}
-    ${!S.user ? `<label class="f"><span>השם שלך כמשווק</span><input data-field="display_name" value="${esc(h.display_name || '')}" maxlength="40" placeholder="יופיע כ'המשווק הרשמי'"></label>` : ''}
-    <div class="note">${S.user ? (S.quota.limit === null ? 'מסלול PRO: אין הגבלה על מספר השלטים.' : `מסלול חינמי: ${S.quota.used} מתוך 3 שלטים בבעלותך.`) : 'כדי לתפוס את השלט צריך להתחבר. נשמור את מה שמילאת.'} מרגע האישור הבעלות השיווקית שלך ל-365 יום.</div>
-    <button class="btn signal" data-act="claim" ${h.saving ? 'disabled' : ''}>${h.saving ? '<span class="spin"></span> שומר…' : S.user ? 'תפיסת השלט לשנה' : 'כניסה ותפיסת השלט'}</button>
-    <p class="disc">האתר משמש כאינדקס מידע ציבורי בלבד ואינו הבעלים הפיזי של השלט.</p></section>`;
+    ${!S.user ? `<label class="f"><span>השם שלך (יופיע כיוצר הכרטיס)</span><input data-field="display_name" value="${esc(h.display_name || '')}" maxlength="40"></label>` : ''}
+    <div class="note"><b>מה תקבל/י:</b> שיוך עמלות כשותף ל-365 יום. זו לא בעלות על השלט. ${S.user ? (S.quota.limit === null ? 'מסלול PRO: בלי הגבלת שיוכים.' : `מסלול חינמי: ${S.quota.used} מתוך 3 שיוכים פעילים.`) : 'כדי ליצור את הכרטיס צריך להתחבר. נשמור את מה שמילאת.'}</div>
+    <label class="ack"><input type="checkbox" data-change="ack" ${h.ack ? 'checked' : ''}><span>אני יודע/ת שאינני בעל/ת השלט, ושאסור לי להציג את עצמי כנציג/ה של בעל השלט או של חברת השילוט.</span></label>
+    <button class="btn signal" data-act="claim" ${h.saving || !h.ack ? 'disabled' : ''}>${h.saving ? '<span class="spin"></span> שומר…' : S.user ? 'יצירת הכרטיס' : 'כניסה ויצירת הכרטיס'}</button>
+    <p class="disc">${DISCLAIMER}</p></section>`;
 }
 async function compress(file){
   const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); });
@@ -699,11 +783,12 @@ async function restoreDraft(){
   sessionStorage.removeItem(DRAFT_KEY);
   if (h.photoData) { h.photoBlob = await (await fetch(h.photoData)).blob(); h.photoUrl = URL.createObjectURL(h.photoBlob); delete h.photoData; }
   h.step = h.photoBlob ? 3 : 2; h.saving = false; S.hunt = h; renderHunt();
-  toast(h.photoBlob ? 'התחברת. אפשר לסיים את תפיסת השלט.' : 'התחברת. צריך לצלם שוב את השלט.');
+  toast(h.photoBlob ? 'התחברת. אפשר לסיים את יצירת הכרטיס.' : 'התחברת. צריך לצלם שוב את השלט.');
   return true;
 }
 async function claim(){
   const h = S.hunt, err = validStep3(h); if (err) { toast(err, 'err'); return; }
+  if (!h.ack) { toast('צריך לאשר את ההצהרה', 'err'); return; }
   if (!S.user) { await saveDraft(); try { const done = await api.signIn(); if (done) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); await restoreDraft(); } else { sessionStorage.removeItem(DRAFT_KEY); renderHunt(); } } catch (e) { toast(e.message, 'err'); } return; }
   h.saving = true; renderHunt();
   try {
@@ -712,11 +797,12 @@ async function claim(){
       width_m:h.width_m || '', height_m:h.height_m || '', operator_name:h.operator_name || '', operator_phone:h.operator_phone || '',
       hours_mode:h.hours_mode, hours_from:h.hours_mode === 'range' ? h.hours_from : '', hours_to:h.hours_mode === 'range' ? h.hours_to : '',
       slot_type:h.slot_type, slot_seconds:h.slot_type === 'loop' ? String(h.slot_seconds) : '', loop_seconds:h.slot_type === 'loop' ? String(h.loop_seconds) : '',
-      availability:h.availability, available_from:h.availability === 'from' ? h.available_from : '', display_name:h.display_name || S.user.name || ''};
+      availability:h.availability, available_from:h.availability === 'from' ? h.available_from : '', display_name:h.display_name || S.user.name || '',
+      ack:true, gps_lat:h.shotGps?.[0] ?? '', gps_lng:h.shotGps?.[1] ?? '', gps_accuracy:h.shotGps?.[2] ?? '', photo_taken_at:h.shotAt || ''};
     const r = await api.claim(p);
     S.hunt = null; leaveMapMode(); $('#sheet').innerHTML = '';
     S.items = await api.list(); S.quota = await api.quota(); renderUI();
-    toast(`השלט שלך עד ${fmtDate(r.ownership_expires_at)}. בהצלחה בשיווק!`);
+    toast(`הכרטיס נוצר. שיוך העמלות שלך תקף עד ${fmtDate(r.partner_expires_at)}.`);
     openPage(r.id, true);
   } catch (e) { h.saving = false; renderHunt(); toast(e.message || 'השמירה נכשלה', 'err'); }
 }
@@ -742,8 +828,8 @@ function closePage(){
 function leadForm(b, kind){
   const slot = kind === 'slot_request', f = S.page.form || {};
   return `<form class="pcard" data-submit="lead" data-kind="${kind}" novalidate>
-    <h3>${slot ? 'בקשת שיבוץ / הצעה לזמנים פנויים' : 'פנייה למשווק'}</h3>
-    <p class="small muted">${owned(b) ? 'הפרטים יגיעו ישירות למשווק הרשמי של השלט.' : 'לשלט אין כרגע משווק רשמי. הפנייה תגיע למנהל האתר.'}</p>
+    <h3>${slot ? 'בקשת שיבוץ / הצעה לזמנים פנויים' : 'פנייה לגבי השלט'}</h3>
+    <p class="small muted">${ROUTE_TXT[routeOf(b)]}</p>
     <div class="grid2"><label class="f"><span>שם</span><input name="name" required maxlength="60" autocomplete="name" value="${esc(f.name || '')}"></label>
       <label class="f"><span>טלפון</span><input name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" value="${esc(f.phone || '')}"></label></div>
     <div class="grid2"><label class="f"><span>עסק / חברה</span><input name="company" maxlength="80" autocomplete="organization" value="${esc(f.company || '')}"></label>
@@ -762,22 +848,25 @@ function sponsorBox(){
 }
 function renderPage(){
   const P = S.page; if (!P) return; const b = S.items.find(x => x.id === P.id); if (!b) { closePage(); return; }
-  const mine = isMine(b), mk = owned(b) ? (b.marketer || {}) : null, admin = S.quota.admin, t = TYPES[b.icon_type];
+  const mine = isMine(b), admin = S.quota.admin, t = TYPES[b.icon_type], ph = signPhoto(b);
   const el = $('#page'); el.classList.remove('hidden');
   el.innerHTML = `<div class="wrap">
-    <div class="pbar"><button data-act="closePage" aria-label="חזרה למפה">${ICO.back} למפה</button><span class="sp"></span><button data-act="share">שיתוף</button></div>
-    ${mk ? `<section class="mktbig"><span class="av">${esc((mk.display_name || 'מ')[0])}</span><span style="flex:1"><small>המשווק הרשמי של שלט זה</small><b>${mine ? 'את/ה' : esc(mk.display_name || 'משווק רשום')}</b>${mk.specialty ? `<small>${esc(mk.specialty)}</small>` : ''}</span>${mine ? '' : `<button class="btn signal" data-act="form" data-kind="contact">פנייה</button>`}</section>`
-         : `<section class="pcard"><b>לשלט הזה אין כרגע משווק רשמי.</b><p class="small muted">מכירים את השלט ורוצים לשווק אותו? אפשר לתפוס אותו לשנה.</p><button class="btn signal" data-act="claimExisting" data-id="${b.id}">תפוס את השלט לשנה</button></section>`}
+    <div class="pbar"><button data-act="closePage" aria-label="חזרה למפה">${ICO.back} למפה</button><span class="sp"></span><button data-act="report" data-id="${b.id}">דיווח</button><button data-act="share">שיתוף</button></div>
+    <div class="sttop">${statusTag(b)}</div>
+    <section class="pcard roles">${rolesBlock(b, true)}
+      <div class="minibtns">${isMine(b) ? '' : `<button class="btn signal sm" data-act="form" data-kind="contact">פנייה לגבי השלט</button>`}${owned(b) ? '' : `<button class="btn ghost sm" data-act="claimExisting" data-id="${b.id}">קבלת שיוך עמלות לשנה</button>`}<button class="btn ghost sm reportbtn" data-act="report" data-id="${b.id}">זה השלט שלי / דווח על טעות</button></div>
+      <p class="small muted" style="margin-top:6px">${ROUTE_TXT[routeOf(b)]}</p></section>
     <div class="hero" style="margin-top:12px">
-      <div class="pphoto">${b.photo_path ? `<img src="${photoUrl(b.photo_path)}" alt="תמונת השלט">` : ''}<span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${esc(kindName(b))}</span>${b.sign_kind ? `<img class="kindbadge" src="${kindImg(b.sign_kind)}" alt="">` : ''}</div>
+      <div class="pphoto">${ph ? `<img src="${ph}" alt="תמונת השלט">` : b.photo_hidden ? '<span class="phhid">התמונה הוסתרה לבדיקת פרטיות</span>' : ''}<span class="tag" style="background:var(--${b.icon_type})">${GLYPH[b.icon_type]}${esc(kindName(b))}</span>${b.sign_kind ? (ph ? `<img class="kindbadge" src="${kindImg(b.sign_kind)}" alt="">` : `<img class="kindph" src="${kindImg(b.sign_kind)}" alt="">`) : ''}</div>
       <div style="display:grid;gap:12px">
         <div><h1 class="ptitle">${esc(signName(b))}</h1><p class="muted">${esc([b.address, cityOf(b)].filter(Boolean).join(', ') || 'מיקום על המפה')}</p></div>
         <div class="mini" id="mini" aria-label="מיקום השלט"></div>
       </div>
     </div>
     ${mine || admin ? `<section class="pcard" style="margin-top:12px"><h3>${mine ? 'הנתונים שלך לשלט הזה' : 'נתוני השלט'}</h3><div class="stats"><div class="stat"><b>${b.views || 0}</b><span>צפיות בעמוד</span></div><div class="stat"><b>${b.leads || 0}</b><span>פניות ולידים</span></div></div>
-      <div class="minibtns">${mine ? `<button data-act="editMine">עדכון זמינות ושעות</button><button data-act="account" data-tab="leads">לפניות שלי</button><span class="small muted" style="align-self:center">בעלות עד ${fmtDate(b.ownership_expires_at)}</span>` : ''}
-      ${admin ? `<button data-act="admHide" data-id="${b.id}">${b.hidden ? 'החזרה למפה' : 'הסתרת השלט'}</button>${owned(b) ? `<button data-act="admRelease" data-id="${b.id}">שחרור הבעלות</button>` : ''}` : ''}</div></section>` : ''}
+      <div class="minibtns">${mine ? `<button data-act="editMine">עדכון זמינות ושעות</button><button data-act="account" data-tab="leads">לפניות שלי</button>${isPartner(b) ? `<span class="small muted" style="align-self:center">${partnerLine(b)}</span>` : ''}` : ''}
+      ${admin ? `<button data-act="admHide" data-id="${b.id}">${b.hidden ? 'החזרה למפה' : 'הסתרת השלט'}</button>${owned(b) ? `<button data-act="admRelease" data-id="${b.id}">שחרור שיוך השותף</button>` : ''}` : ''}</div>
+      ${admin && b.pin_gps_distance_m > 150 ? `<p class="warn">הסיכה רחוקה ${Math.round(b.pin_gps_distance_m)} מ' ממקום הצילום. כדאי לבדוק.</p>` : ''}</section>` : ''}
     <section class="pcard" style="margin-top:12px"><h3>פרטי השלט</h3><dl class="sum" style="margin:0">
       <div><dt>סוג</dt><dd>${esc(kindName(b))}${b.sign_kind ? ` <span class="muted small">(${t.short})</span>` : ''}</dd></div>
       <div><dt>זמינות</dt><dd>${availTxt(b)}</dd></div>
@@ -791,10 +880,10 @@ function renderPage(){
       <button class="btn signal" data-act="form" data-kind="slot_request">בקש שיבוץ / הצעה לזמנים פנויים</button>
     </section>
     <div class="reqgrid" style="margin-top:12px" id="req">
-      <div>${P.sent ? `<div class="okbox"><b>הפנייה נשלחה.</b><br>${P.sent === 'owner' ? 'המשווק הרשמי קיבל את הפרטים ויחזור אליך.' : 'מנהל האתר קיבל את הפרטים ויחזור אליך.'}</div>` : P.formKind ? leadForm(b, P.formKind) : `<div class="pcard"><b>רוצים לפרסם על השלט הזה?</b><p class="small muted">שלחו בקשת שיבוץ עם התאריכים שמעניינים אתכם, או פנו למשווק.</p></div>`}</div>
+      <div>${P.sent ? `<div class="okbox"><b>הפנייה נשלחה.</b><br>${{franchisee:'הזכיין המאומת קיבל את הפרטים ויחזור אליך.', partner:'השותף שיצר את כרטיס השלט קיבל את הפרטים ויחזור אליך.', admin:'מנהל האתר קיבל את הפרטים ויחזור אליך.'}[P.sent] || ''}</div>` : P.formKind ? leadForm(b, P.formKind) : `<div class="pcard"><b>רוצים לפרסם על השלט הזה?</b><p class="small muted">שלחו בקשת שיבוץ עם התאריכים שמעניינים אתכם. ${ROUTE_TXT[routeOf(b)]}</p></div>`}</div>
       ${sponsorBox()}
     </div>
-    <p class="disc" style="margin-top:16px">האתר משמש כאינדקס מידע ציבורי בלבד ואינו הבעלים הפיזי של השלט.</p>
+    <p class="disc" style="margin-top:16px">${DISCLAIMER}</p>
   </div>`;
   setTimeout(() => {
     if (MINI) { MINI.remove(); MINI = null; }
@@ -817,6 +906,77 @@ function editMineSheet(){
     ${e.slot_type === 'loop' ? `<div class="grid2"><label class="f"><span>ספוט (שניות)</span><input inputmode="numeric" data-efield="slot_seconds" value="${e.slot_seconds}"></label><label class="f"><span>לופ (שניות)</span><input inputmode="numeric" data-efield="loop_seconds" value="${e.loop_seconds}"></label></div>` : ''}
     <button class="btn" data-act="saveMine">שמירה</button><button class="btn ghost" data-act="closeCard">ביטול</button></section>`;
 }
+
+/* ---------- live camera (no gallery): photo + GPS at the moment of the shot ---------- */
+let CAM = null;
+async function camOpen(){
+  const el = document.createElement('div'); el.id = 'cam'; el.className = 'cam'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'מצלמה');
+  el.innerHTML = `<video playsinline muted autoplay></video><div class="camtip">כוונו את המצלמה לשלט</div><button class="closex camx" data-act="camClose" aria-label="סגירה">${ICO.x}</button><button class="shutter" data-act="camShot" aria-label="צילום" disabled></button>`;
+  document.body.appendChild(el);
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('nocam');
+    CAM = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}, audio:false});
+    const v = el.querySelector('video'); v.srcObject = CAM; await v.play().catch(() => {});
+    el.querySelector('.shutter').disabled = false;
+    locate(p => { if (p && S.hunt) S.hunt.camGps = p; });   // warm up GPS while framing
+  } catch (e) { camClose(); toast('צריך לאפשר גישה למצלמה. הוספת שלט אפשרית רק עם צילום חי מהשטח.', 'err'); }
+}
+function camClose(){ if (CAM) CAM.getTracks().forEach(t => t.stop()); CAM = null; $('#cam')?.remove(); }
+async function camShot(){
+  const v = $('#cam video'); if (!v || !v.videoWidth) return;
+  const k = Math.min(1, 1600 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+  c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)); const h = S.hunt; camClose(); if (!h || !blob) return;
+  h.photoBlob = blob; h.photoUrl = URL.createObjectURL(blob); h.shotAt = new Date().toISOString(); h.shotGps = h.camGps || null; renderHunt();
+  locate(p => { if (!p || S.hunt !== h) return; h.shotGps = p; h.shotDist = dist(h.lat, h.lng, p[0], p[1]); if (h.step === 2) renderHunt(); });
+  if (h.shotGps) h.shotDist = dist(h.lat, h.lng, h.shotGps[0], h.shotGps[1]);
+}
+
+/* ---------- "this is my sign / report a mistake" ---------- */
+const REPORT_KINDS = [['franchisee_claim','אני הזכיין / בעל השלט'],['error','יש טעות בפרטים'],['removal','בקשה להסיר מהאינדקס'],['privacy','התמונה מזהה אדם או רכב']];
+function reportSheet(id, kind){
+  const b = S.items.find(x => x.id === id); if (!b) return; S.rep = {id, kind:kind || S.rep?.kind || 'franchisee_claim'};
+  const k = S.rep.kind, claim = k === 'franchisee_claim';
+  $('#sheet').innerHTML = `<div class="scrim" data-act="closeCard" style="z-index:46"></div><section class="sheet" style="z-index:47" role="dialog" aria-label="דיווח על השלט">
+    <button class="closex" data-act="closeCard" aria-label="סגירה" style="position:static;float:left">${ICO.x}</button>
+    <h2>זה השלט שלי / דווח על טעות</h2><p class="small muted">${esc(signName(b))}${cityOf(b) ? ', ' + esc(cityOf(b)) : ''}</p>
+    <div class="opts" style="margin-top:10px">${REPORT_KINDS.map(([v, l]) => `<button data-act="repKind" data-k="${v}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>
+    <p class="small" style="margin-top:8px">${({franchisee_claim:'צרפו מסמך שמראה שהשלט שלכם (חוזה עם הרשות, רישיון שילוט או חשבונית). אחרי בדיקה ידנית תוצג על השלט התגית "זכיין מאומת" והפניות יגיעו אליכם.', error:'ספרו מה לא נכון. נבדוק ונתקן.', removal:'השלט יסומן "בבדיקה" עד שנבדוק את הבקשה. האתר הוא אינדקס פומבי של נכסי פרסום שנראים מהרחוב.', privacy:'התמונה תוסתר מיד, עד שנבדוק.'})[k]}</p>
+    ${claim && !S.user ? `<div class="note">כדי לבקש אימות זכיין צריך להתחבר. <button class="linkbtn" data-act="signin">כניסה</button></div>` : `<form data-submit="report" novalidate>
+      <div class="grid2"><label class="f"><span>שם</span><input name="name" required maxlength="60" autocomplete="name"></label><label class="f"><span>טלפון</span><input name="phone" type="tel" maxlength="20" autocomplete="tel"></label></div>
+      ${claim ? `<label class="f"><span>שם החברה</span><input name="company" required maxlength="80" autocomplete="organization"></label>` : ''}
+      <label class="f"><span>מייל (לא חובה)</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <label class="f"><span>${claim ? 'הערות (לא חובה)' : 'פרטים'}</span><textarea name="message" maxlength="1500"></textarea></label>
+      ${claim ? `<label class="f"><span>מסמך (תמונה או PDF)</span><input name="doc" type="file" accept="image/*,application/pdf" style="padding-top:10px"></label>` : ''}
+      <button class="btn signal" type="submit" ${S.rep.sending ? 'disabled' : ''}>${S.rep.sending ? 'שולח…' : 'שליחה'}</button></form>`}
+  </section>`;
+}
+
+/* ---------- wordless help for first-timers ---------- */
+const HELP_SCENES = [
+  `<svg viewBox="0 0 240 180" class="hs"><rect x="10" y="10" width="220" height="160" rx="16" fill="#E8EAEC"/><path d="M10 120 L230 70" stroke="#fff" stroke-width="14"/><path d="M90 10 L120 170" stroke="#fff" stroke-width="10"/>
+    <g class="hp1"><rect x="58" y="44" width="30" height="30" rx="8" fill="var(--led)" stroke="#fff" stroke-width="3"/><rect x="71" y="74" width="4" height="12" fill="#20242B"/></g>
+    <g><rect x="150" y="80" width="30" height="30" rx="8" fill="var(--billboard)" stroke="#fff" stroke-width="3"/><rect x="163" y="110" width="4" height="12" fill="#20242B"/></g>
+    <g class="hcard"><rect x="20" y="118" width="200" height="56" rx="12" fill="#fff"/><rect x="34" y="130" width="40" height="32" rx="6" fill="#DDE0E4"/><rect x="84" y="134" width="90" height="8" rx="4" fill="#20242B"/><rect x="84" y="150" width="60" height="7" rx="3.5" fill="#B8BEC6"/></g>
+    <g class="hfinger"><circle cx="0" cy="0" r="11" fill="#FFC20E" stroke="#20242B" stroke-width="3"/></g></svg>`,
+  `<svg viewBox="0 0 240 180" class="hs"><rect x="10" y="10" width="220" height="160" rx="16" fill="#E8EAEC"/>
+    <g class="hcam"><rect x="60" y="40" width="120" height="84" rx="12" fill="#20242B"/><circle cx="120" cy="82" r="24" fill="#5D6470"/><circle cx="120" cy="82" r="13" fill="#9AA0A8"/><rect class="hflash" x="60" y="40" width="120" height="84" rx="12" fill="#fff"/></g>
+    <g class="hpin2"><rect x="105" y="128" width="30" height="30" rx="8" fill="var(--bus_stop)" stroke="#fff" stroke-width="3"/><rect x="118" y="158" width="4" height="10" fill="#20242B"/></g>
+    <rect x="30" y="140" width="56" height="22" rx="8" fill="#FFC20E" stroke="#20242B" stroke-width="3"/></svg>`,
+  `<svg viewBox="0 0 240 180" class="hs"><rect x="10" y="10" width="220" height="160" rx="16" fill="#E8EAEC"/>
+    <rect x="40" y="28" width="160" height="124" rx="14" fill="#fff"/><rect x="56" y="44" width="128" height="50" rx="8" fill="#DDE0E4"/>
+    <g class="hcheck"><circle cx="70" cy="118" r="14" fill="#139A4D"/><path d="M63 118 l5 5 l10 -11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="92" y="110" width="80" height="8" rx="4" fill="#20242B"/><rect x="92" y="124" width="50" height="7" rx="3.5" fill="#B8BEC6"/>
+    <g class="hmail"><rect x="150" y="60" width="44" height="30" rx="5" fill="#FFC20E" stroke="#20242B" stroke-width="3"/><path d="M150 62 l22 16 l22 -16" stroke="#20242B" stroke-width="3" fill="none"/></g></svg>`
+];
+function helpOpen(i = 0){
+  S.help = i; let el = $('#help'); if (!el) { el = document.createElement('div'); el.id = 'help'; el.className = 'help'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'עזרה'); document.body.appendChild(el); }
+  el.innerHTML = `<div class="helpbox"><button class="closex" data-act="helpClose" aria-label="סגירה">${ICO.x}</button>
+    <div class="hscene" aria-hidden="true">${HELP_SCENES[i]}</div>
+    <div class="hdots">${HELP_SCENES.map((_, j) => `<button data-act="helpGo" data-i="${j}" aria-label="${j + 1}" aria-pressed="${j === i}"></button>`).join('')}</div>
+    <button class="hnext" data-act="${i < HELP_SCENES.length - 1 ? 'helpGo' : 'helpClose'}" data-i="${i + 1}" aria-label="${i < HELP_SCENES.length - 1 ? 'הבא' : 'סיום'}">${i < HELP_SCENES.length - 1 ? ICO.back.replace('m9 6 6 6-6 6', 'm15 6-6 6 6 6') : '✓'}</button></div>`;
+}
+function helpClose(){ $('#help')?.remove(); S.help = null; try { localStorage.setItem('bb_help_seen', '1'); } catch {} }
 
 /* ---------- sign-in: email + password (Google appears once it is enabled) ---------- */
 const AUTH = {mode:'in', busy:false, resolve:null, google:false};
@@ -846,14 +1006,14 @@ async function openAccount(tab){
   if (S.quota.admin && S.acct.tab === 'admin') await loadAdmin();
   renderAccount();
 }
-async function loadAdmin(){ try { [S.adm, S.admBanners, S.admLeads] = await Promise.all([api.admin.overview(), api.admin.banners(), api.admin.leads()]); } catch (e) { toast(e.message, 'err'); } }
+async function loadAdmin(){ try { [S.adm, S.admBanners, S.admLeads, S.admReports] = await Promise.all([api.admin.overview(), api.admin.banners(), api.admin.leads(), api.admin.reports()]); } catch (e) { toast(e.message, 'err'); } }
 function renderAccount(){
   const A = S.acct, q = S.quota, mine = S.items.filter(isMine), nNew = (S.leads || []).filter(l => l.status === 'new').length;
-  const tabs = [['signs','השלטים שלי'],['leads','פניות' + (nNew ? `<span class="n">${nNew}</span>` : '')],['profile','פרופיל'],['plan', q.limit === null ? 'PRO' : 'מסלול']].concat(q.admin ? [['admin','ניהול']] : []);
+  const tabs = [['signs','הכרטיסים שלי'],['leads','פניות' + (nNew ? `<span class="n">${nNew}</span>` : '')],['profile','פרופיל'],['plan', q.limit === null ? 'PRO' : 'מסלול']].concat(q.admin ? [['admin','ניהול']] : []);
   let body = '';
   if (A.tab === 'signs') body = mine.length ? `<ul class="list">${mine.map(b => `<li><div class="row"><b>${esc(signName(b))}${cityOf(b) ? ', ' + esc(cityOf(b)) : ''}</b><span class="chip">${TYPES[b.icon_type].short}</span></div>
-      <small>בעלות עד ${fmtDate(b.ownership_expires_at)} · ${b.views || 0} צפיות · ${b.leads || 0} פניות</small><div class="minibtns"><button data-act="openPage" data-id="${b.id}">לעמוד השלט</button></div></li>`).join('')}</ul>`
-      : '<p class="muted small" style="margin-top:8px">עוד לא תפסת שלטים. מצאת שלט ברחוב? לחצו על "מצאתי שלט!".</p>';
+      <small>${isPartner(b) ? partnerLine(b) : 'זכיין מאומת'} · ${b.views || 0} צפיות · ${b.leads || 0} פניות</small><div class="minibtns"><button data-act="openPage" data-id="${b.id}">לעמוד השלט</button></div></li>`).join('')}</ul>`
+      : '<p class="muted small" style="margin-top:8px">עוד לא יצרת כרטיסים. מצאת שלט ברחוב? לחצו על "מצאתי שלט!".</p>';
   if (A.tab === 'leads') body = (S.leads || []).length ? `<ul class="list">${S.leads.map(l => { const b = S.items.find(x => x.id === l.billboard_id); const ph = String(l.phone || '').replace(/^0/, '972');
       return `<li><div class="row"><b>${esc(l.name)}${l.company ? ' · ' + esc(l.company) : ''}</b><span class="chip ${l.status === 'new' ? 'new' : ''}">${l.status === 'new' ? 'חדש' : 'טופל'}</span></div>
       <small>${l.kind === 'slot_request' ? 'בקשת שיבוץ' : 'פנייה'} · ${esc(b ? (b.title || TYPES[b.icon_type].short) : 'שלט')} · ${fmtDate(l.created_at)}${l.wanted_from ? ` · ${fmtDate(l.wanted_from)}${l.wanted_to ? '–' + fmtDate(l.wanted_to) : ''}` : ''}</small>
@@ -861,15 +1021,19 @@ function renderAccount(){
       <div class="minibtns"><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><a href="https://wa.me/${esc(ph)}" target="_blank" rel="noopener">וואטסאפ</a>${l.email ? `<a href="mailto:${esc(l.email)}">מייל</a>` : ''}${l.status === 'new' ? `<button data-act="leadDone" data-id="${l.id}">סימון כטופל</button>` : ''}</div></li>`; }).join('')}</ul>`
       : '<p class="muted small" style="margin-top:8px">עוד אין פניות. פניות של מפרסמים לשלטים שלך יופיעו כאן.</p>';
   if (A.tab === 'profile') { const p = S.prof || {}; body = `<form data-submit="profile" novalidate>
-      <label class="f"><span>השם שמוצג כמשווק</span><input name="display_name" maxlength="40" value="${esc(p.display_name || S.user.name || '')}"></label>
+      <label class="f"><span>השם שמוצג כיוצר הכרטיס</span><input name="display_name" maxlength="40" value="${esc(p.display_name || S.user.name || '')}"></label>
       <label class="f"><span>התמחות</span><input name="specialty" maxlength="80" placeholder="למשל: מסכים דיגיטליים במרכז" value="${esc(p.specialty || '')}"></label>
       <label class="f"><span>טלפון (לא מוצג לציבור)</span><input name="phone" type="tel" maxlength="20" value="${esc(p.phone || '')}"></label>
       <button class="btn" type="submit">שמירת הפרופיל</button></form>`; }
-  if (A.tab === 'plan') body = q.limit === null ? '<div class="probox"><b>מסלול PRO פעיל</b><p class="small">אין הגבלה על מספר השלטים שבבעלותך.</p></div>'
-      : `<div class="note">מסלול חינמי: ${q.used} מתוך 3 שלטים.</div><div class="probox"><b>PRO: בלי הגבלת שלטים</b><p class="small">לצייד שמשווק הרבה שלטים. התשלום בכרטיס אשראי ייפתח בקרוב; בינתיים אפשר לבקש שדרוג ידני.</p><a class="btn signal" href="terms.html#contact" style="text-decoration:none">יצירת קשר לשדרוג</a></div>`;
-  if (A.tab === 'admin') { const o = S.adm || {}; body = `<div class="stats" style="margin-top:8px">${[['signs','שלטים'],['owned','עם משווק'],['hunters','ציידים'],['pro','PRO'],['leads','פניות'],['views','צפיות']].map(([k, l]) => `<div class="stat"><b>${o[k] ?? 0}</b><span>${l}</span></div>`).join('')}</div>
+  if (A.tab === 'plan') body = q.limit === null ? '<div class="probox"><b>מסלול PRO פעיל</b><p class="small">אין הגבלה על מספר שיוכי העמלות.</p></div>'
+      : `<div class="note">מסלול חינמי: ${q.used} מתוך 3 שיוכים פעילים.</div><div class="probox"><b>PRO: בלי הגבלת שיוכים</b><p class="small">למי שממפה ומשווק הרבה שלטים. התשלום בכרטיס אשראי ייפתח בקרוב; בינתיים אפשר לבקש שדרוג ידני.</p><a class="btn signal" href="terms.html#contact" style="text-decoration:none">יצירת קשר לשדרוג</a></div>`;
+  if (A.tab === 'admin') { const o = S.adm || {}; body = `<div class="stats" style="margin-top:8px">${[['signs','כרטיסים'],['verified','זכיינים מאומתים'],['reports_open','דיווחים פתוחים'],['far_pins','סיכה רחוקה מהצילום'],['hunters','משתמשים'],['leads','פניות']].map(([k, l]) => `<div class="stat"><b>${o[k] ?? 0}</b><span>${l}</span></div>`).join('')}</div>
       <h3>משתמשים</h3><ul class="list">${(o.users || []).map(u => `<li><div class="row"><b>${esc(u.display_name || 'ללא שם')}</b><span class="chip">${u.plan === 'pro' ? 'PRO' : 'חינמי'} · ${u.signs} שלטים</span></div><div class="minibtns"><button data-act="admPlan" data-u="${u.user_id}" data-p="${u.plan === 'pro' ? 'free' : 'pro'}">${u.plan === 'pro' ? 'החזרה לחינמי' : 'שדרוג ל-PRO'}</button></div></li>`).join('') || '<li class="small muted">אין משתמשים עדיין</li>'}</ul>
-      <h3>פניות לשלטים בלי משווק</h3><ul class="list">${(S.admLeads || []).map(l => `<li><b>${esc(l.name)}</b> <small>${esc(l.phone)} · ${fmtDate(l.created_at)}</small>${l.message ? `<p class="small">${esc(l.message)}</p>` : ''}</li>`).join('') || '<li class="small muted">אין</li>'}</ul>
+      <h3>דיווחים ובקשות אימות</h3><ul class="list" id="admReports">${(S.admReports || []).map(r => { const b = S.items.find(x => x.id === r.billboard_id);
+        return `<li><div class="row"><b>${({franchisee_claim:'בקשת אימות זכיין', error:'טעות בפרטים', removal:'בקשת הסרה', privacy:'פרטיות בתמונה'})[r.kind]}</b><span class="chip ${r.status === 'open' ? 'new' : ''}">${({open:'פתוח', approved:'אושר', rejected:'נדחה'})[r.status]}</span></div>
+        <small>${esc(b ? signName(b) : 'שלט')} · ${esc(r.name)}${r.company ? ' · ' + esc(r.company) : ''}${r.phone ? ' · ' + esc(r.phone) : ''} · ${fmtDate(r.created_at)}</small>${r.message ? `<p class="small">${esc(r.message)}</p>` : ''}
+        <div class="minibtns">${b ? `<button data-act="openPage" data-id="${b.id}">לעמוד השלט</button>` : ''}${r.doc_path ? `<button data-act="admDoc" data-path="${esc(r.doc_path)}">מסמך</button>` : ''}${r.status === 'open' ? `<button data-act="admResolve" data-id="${r.id}" data-ok="1">${({franchisee_claim:'אישור זכיין', error:'טופל', removal:'הסרה מהאינדקס', privacy:'השארת התמונה מוסתרת'})[r.kind]}</button><button data-act="admResolve" data-id="${r.id}" data-ok="0">${r.kind === 'privacy' ? 'החזרת התמונה' : 'דחייה'}</button>` : ''}</div></li>`; }).join('') || '<li class="small muted">אין דיווחים</li>'}</ul>
+      <h3>פניות לשלטים בלי זכיין או שותף</h3><ul class="list">${(S.admLeads || []).map(l => `<li><b>${esc(l.name)}</b> <small>${esc(l.phone)} · ${fmtDate(l.created_at)}</small>${l.message ? `<p class="small">${esc(l.message)}</p>` : ''}</li>`).join('') || '<li class="small muted">אין</li>'}</ul>
       <h3>באנר ממומן</h3><form data-submit="banner" novalidate><input type="hidden" name="id" value="${esc(S.admBanners?.[0]?.id || '')}">
         <label class="f"><span>כותרת</span><input name="title" maxlength="60" required value="${esc(S.admBanners?.[0]?.title || '')}"></label>
         <label class="f"><span>טקסט</span><input name="body" maxlength="160" value="${esc(S.admBanners?.[0]?.body || '')}"></label>
@@ -943,6 +1107,16 @@ function closeCard(){ S.card = null; if (!S.hunt) $('#sheet').innerHTML = ''; }
 
 /* ---------- events ---------- */
 const ACT = {
+  fver(){ S.f.ver = !S.f.ver; renderUI(); },
+  camOpen(){ camOpen(); }, camClose(){ camClose(); }, camShot(){ camShot(); },
+  ack(el){ S.hunt.ack = el.checked; const b = $('[data-act=claim]'); if (b) b.disabled = !el.checked || S.hunt.saving; },
+  nearSame(el){ const id = el.dataset.id; ACT.huntCancel(); openPage(id, true); toast('השלט כבר נמצא במפה. אפשר לקבל עליו שיוך אם אין לו שותף.'); },
+  nearOther(){ S.hunt.nearOk = true; dupUi(); },
+  report(el){ reportSheet(el.dataset.id); },
+  repKind(el){ reportSheet(S.rep.id, el.dataset.k); },
+  async admResolve(el){ try { await api.admin.resolve(el.dataset.id, el.dataset.ok === '1'); S.items = await api.list(); await loadAdmin(); renderAccount(); drawPins(); toast('הדיווח טופל'); } catch (e) { toast(e.message, 'err'); } },
+  async admDoc(el){ const u = await api.admin.docUrl(el.dataset.path); window.open(u, '_blank', 'noopener'); },
+  help(){ helpOpen(0); }, helpGo(el){ helpOpen(+el.dataset.i); }, helpClose(){ helpClose(); },
   authMode(el){ AUTH.mode = el.dataset.k; renderAuth(); },
   authCancel(){ authDone(false); },
   async authGoogle(){ try { await api.google(); } catch (e) { toast(e.message, 'err'); } },
@@ -956,7 +1130,7 @@ const ACT = {
   formClose(){ S.page.formKind = null; renderPage(); },
   async claimExisting(el){
     if (!S.user) { try { if (!(await api.signIn())) return; S.user = await api.user(); S.quota = await api.quota(); renderUI(); } catch (e) { toast(e.message, 'err'); return; } }
-    try { const r = await api.claimExisting(el.dataset.id, S.user.name); S.items = await api.list(); S.quota = await api.quota(); renderUI(); renderPage(); toast(`השלט שלך עד ${fmtDate(r.ownership_expires_at)}`); } catch (e) { toast(e.message, 'err'); }
+    try { const r = await api.claimExisting(el.dataset.id, S.user.name); S.items = await api.list(); S.quota = await api.quota(); renderUI(); renderPage(); toast(`שיוך העמלות שלך תקף עד ${fmtDate(r.partner_expires_at)}`); } catch (e) { toast(e.message, 'err'); }
   },
   editMine(){ S.edit = null; editMineSheet(); },
   eset(el){ S.edit[el.dataset.k] = el.dataset.v; editMineSheet(); },
@@ -967,7 +1141,7 @@ const ACT = {
     try { await api.updateMine(e.id, p); S.items = await api.list(); $('#sheet').innerHTML = ''; renderPage(); drawPins(); toast('השלט עודכן'); } catch (x) { toast(x.message, 'err'); }
   },
   async admHide(el){ const b = S.items.find(x => x.id === el.dataset.id); try { await api.admin.hide(b.id, !b.hidden); S.items = await api.list(); renderPage(); drawPins(); toast(b.hidden ? 'השלט הוסתר מהמפה' : 'השלט חזר למפה'); } catch (e) { toast(e.message, 'err'); } },
-  async admRelease(el){ try { await api.admin.release(el.dataset.id); S.items = await api.list(); renderPage(); toast('הבעלות שוחררה. אפשר לתפוס את השלט מחדש.'); } catch (e) { toast(e.message, 'err'); } },
+  async admRelease(el){ try { await api.admin.release(el.dataset.id); S.items = await api.list(); renderPage(); toast('שיוך השותף שוחרר. אפשר לקבל שיוך חדש.'); } catch (e) { toast(e.message, 'err'); } },
   async admPlan(el){ try { await api.admin.setPlan(el.dataset.u, el.dataset.p); S.quota = await api.quota(); await loadAdmin(); renderAccount(); renderUI(); toast('המסלול עודכן'); } catch (e) { toast(e.message, 'err'); } },
   async leadDone(el){ try { await api.leadStatus(el.dataset.id, 'handled'); S.leads = await api.myLeads(); renderAccount(); } catch (e) { toast(e.message, 'err'); } },
   studio: studioOpen,
@@ -1006,6 +1180,7 @@ const ACT = {
 };
 const CHG = {
   city(el){ S.f.city = el.value; const c = CITIES.find(x => x[0] === el.value); if (c) MAP.setView([c[1], c[2]], 13); else fitIsrael(); drawPins(); },
+  ack(el){ S.hunt.ack = el.checked; const b = $('[data-act=claim]'); if (b) b.disabled = !el.checked || S.hunt.saving; },
   async stImg(el){ const f = el.files?.[0]; if (!f) return; const im = new Image(); im.onload = () => { S.st.img = im; renderStudio(); }; im.src = URL.createObjectURL(f); },
   async photo(el){ const f = el.files?.[0]; if (!f) return; try { const b = await compress(f); S.hunt.photoBlob = b; S.hunt.photoUrl = URL.createObjectURL(b); renderHunt(); } catch { toast('לא הצלחנו לקרוא את התמונה', 'err'); } }
 };
@@ -1021,6 +1196,20 @@ document.addEventListener('input', e => {
   if (el.id === 'q') { clearTimeout(GEO.t); GEO.t = setTimeout(() => geoSearch(el.value, $('#sug')), 300); }
 });
 const SUB = {
+  async report(f){
+    const v = Object.fromEntries(new FormData(f)), R = S.rep; delete v.doc;
+    if (String(v.name || '').trim().length < 2) { toast('צריך שם', 'err'); return; }
+    if (R.kind === 'franchisee_claim' && !String(v.company || '').trim()) { toast('צריך שם חברה', 'err'); return; }
+    const file = f.querySelector('input[name=doc]')?.files?.[0];
+    if (R.kind === 'franchisee_claim' && !file) { toast('צריך לצרף מסמך', 'err'); return; }
+    R.sending = true; f.querySelector('button[type=submit]').disabled = true;
+    try {
+      if (file) { if (file.size > 10 * 1024 * 1024) throw new Error('המסמך גדול מ-10MB'); v.doc_path = await api.uploadDoc(file); }
+      await api.report({...v, billboard_id:R.id, kind:R.kind}); R.sending = false; S.items = await api.list(); drawPins();
+      $('#sheet').innerHTML = ''; if (S.page) renderPage();
+      toast({franchisee_claim:'הבקשה התקבלה. נבדוק את המסמך ונעדכן.', error:'תודה, נבדוק ונתקן.', removal:'הבקשה התקבלה. השלט מסומן "בבדיקה".', privacy:'התמונה הוסתרה עד לבדיקה.'}[R.kind]);
+    } catch (e) { R.sending = false; f.querySelector('button[type=submit]').disabled = false; toast(e.message, 'err'); }
+  },
   async auth(f){
     const v = Object.fromEntries(new FormData(f)), email = String(v.email || '').trim(), pw = String(v.password || '');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('כתובת המייל לא תקינה', 'err'); return; }
@@ -1043,7 +1232,7 @@ const SUB = {
     if (String(v.phone || '').replace(/\D/g, '').length < 9) { toast('צריך מספר טלפון תקין', 'err'); return; }
     if (f.dataset.kind === 'slot_request' && !v.wanted_from) { toast('בחרו מאיזה תאריך', 'err'); return; }
     S.page.sending = true; renderPage();
-    try { await api.lead({...v, billboard_id:b.id, kind:f.dataset.kind}); S.page.sent = owned(b) ? 'owner' : 'admin'; S.page.formKind = null; S.page.form = null; if (!DEMO) b.leads = (b.leads || 0) + 1; }
+    try { await api.lead({...v, billboard_id:b.id, kind:f.dataset.kind}); S.page.sent = routeOf(b); S.page.formKind = null; S.page.form = null; if (!DEMO) b.leads = (b.leads || 0) + 1; }
     catch (e) { toast(e.message, 'err'); }
     S.page.sending = false; renderPage();
   },
@@ -1053,7 +1242,7 @@ const SUB = {
 };
 document.addEventListener('submit', e => { const f = e.target.closest('[data-submit]'); if (f && SUB[f.dataset.submit]) { e.preventDefault(); SUB[f.dataset.submit](f); } });
 window.addEventListener('popstate', () => { const id = new URLSearchParams(location.search).get('sign'); if (id) openPage(id); else if (S.page) closePage(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#sheet').innerHTML) closeCard(); else if (S.page) closePage(); else if (S.hunt) ACT.huntCancel(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#cam')) camClose(); else if ($('#help')) helpClose(); else if ($('#sheet').innerHTML) closeCard(); else if (S.page) closePage(); else if (S.hunt) ACT.huntCancel(); } });
 
 /* ---------- boot ---------- */
 (async function boot(){
@@ -1066,6 +1255,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#sh
   if (S.user) await restoreDraft();
   const sid = QS.get('sign'); if (sid) { const b = S.items.find(x => x.id === sid); if (b) { MAP.setView([b.lat, b.lng], 16); openPage(b.id); } else toast('השלט לא נמצא', 'err'); }
   if (sb) sb.auth.onAuthStateChange(async (ev) => { if (ev === 'SIGNED_IN' && !S.user && !AUTH.busy) { S.user = await api.user(); S.quota = await api.quota(); renderUI(); await restoreDraft(); } });
+  try { if (!localStorage.getItem('bb_help_seen') && !QS.has('sign') && !QS.has('nohelp')) setTimeout(() => { if (!S.hunt && !S.page) helpOpen(0); }, 900); } catch {}
   if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>

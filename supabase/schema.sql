@@ -379,3 +379,266 @@ end $$;
 revoke execute on function public.bb_on_new_user(), public.bb_confirm_admin_email() from public, anon, authenticated;
 create trigger bb_on_new_user after insert on auth.users for each row execute function public.bb_on_new_user();
 create trigger bb_confirm_admin_email before insert on auth.users for each row execute function public.bb_confirm_admin_email();
+-- ============ v2 (דצמבר 2026): ביטול "בעלות". שלושה תפקידים: יוצר הכרטיס (hunter), שותף עמלות (partner), זכיין מאומת (franchisee).
+alter table public.billboards rename column owner_user_id to partner_user_id;
+alter table public.billboards rename column ownership_expires_at to partner_expires_at;
+alter table public.billboards
+  add column franchisee_user_id uuid references auth.users(id) on delete set null,
+  add column franchisee_name text check (char_length(franchisee_name) <= 80),
+  add column franchisee_verified_at timestamptz,
+  add column review_status text not null default 'ok' check (review_status in ('ok','under_review')),
+  add column photo_hidden boolean not null default false,
+  add column gps_lat double precision, add column gps_lng double precision, add column gps_accuracy real,
+  add column pin_gps_distance_m real, add column photo_taken_at timestamptz;
+alter index if exists billboards_owner rename to billboards_partner;
+alter table public.billboard_leads rename column owner_user_id to recipient_user_id;
+alter table public.billboard_leads add column partner_user_id uuid references auth.users(id) on delete set null,
+  add column routed_to text not null default 'partner' check (routed_to in ('franchisee','partner','admin'));
+
+create table public.billboard_reports (
+  id uuid primary key default gen_random_uuid(),
+  billboard_id uuid not null references public.billboards(id) on delete cascade,
+  reporter_user_id uuid references auth.users(id) on delete set null,
+  kind text not null check (kind in ('franchisee_claim','error','removal','privacy')),
+  name text not null check (char_length(name) between 2 and 60),
+  phone text check (char_length(phone) <= 20),
+  email text check (char_length(email) <= 120),
+  company text check (char_length(company) <= 80),
+  message text check (char_length(message) <= 1500),
+  doc_path text,
+  status text not null default 'open' check (status in ('open','approved','rejected')),
+  admin_note text,
+  created_at timestamptz not null default now(),
+  handled_at timestamptz
+);
+alter table public.billboard_reports enable row level security;
+create policy reports_read_own on public.billboard_reports for select using (reporter_user_id = auth.uid());
+revoke insert, update, delete on public.billboard_reports from anon, authenticated;
+
+alter policy leads_read_owner on public.billboard_leads rename to leads_read_recipient;
+alter policy billboards_read on public.billboards using (not hidden or partner_user_id = auth.uid() or franchisee_user_id = auth.uid());
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('billboard-docs', 'billboard-docs', false, 10485760, array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict (id) do nothing;
+create policy "billboard docs upload own folder" on storage.objects for insert to authenticated
+  with check (bucket_id = 'billboard-docs' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "billboard docs admin read" on storage.objects for select to authenticated
+  using (bucket_id = 'billboard-docs' and public.bb_is_admin());
+-- פונקציות מעודכנות לשמות החדשים
+create or replace function public.bb_check_quota(p_plan text) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if p_plan <> 'pro' and (select count(*) from billboards where partner_user_id = auth.uid() and partner_expires_at > now()) >= 3 then
+    raise exception 'במסלול החינמי אפשר להחזיק עד 3 שיוכים פעילים. לשיוך נוסף צריך לשדרג ל-PRO';
+  end if;
+end $$;
+
+create or replace function public.billboard_nearby(p_type text, p_lat double precision, p_lng double precision, p_radius int default 20)
+returns table (id uuid, distance_m double precision, owned boolean)
+language sql stable security definer set search_path = public as $$
+  select b.id, bb_distance_m(p_lat, p_lng, b.lat, b.lng), coalesce(b.partner_expires_at > now(), false)
+  from billboards b
+  where b.icon_type = p_type
+    and b.lat between p_lat - 0.002 and p_lat + 0.002
+    and b.lng between p_lng - 0.0024 and p_lng + 0.0024
+    and bb_distance_m(p_lat, p_lng, b.lat, b.lng) <= least(greatest(p_radius, 1), 200)
+  order by 2;
+$$;
+
+create or replace function public.billboard_marketer_names()
+returns table (user_id uuid, display_name text, specialty text)
+language sql stable security definer set search_path = public as $$
+  select h.user_id, h.display_name, h.specialty from billboard_hunters h
+  where exists (select 1 from billboards b where (b.partner_user_id = h.user_id and b.partner_expires_at > now()) or b.franchisee_user_id = h.user_id or b.hunter_user_id = h.user_id);
+$$;
+
+create or replace function public.billboard_quota()
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_plan text; v_used int; v_admin boolean;
+begin
+  if auth.uid() is null then return jsonb_build_object('plan','free','used',0,'limit',3,'admin',false); end if;
+  select plan, is_admin into v_plan, v_admin from billboard_hunters where user_id = auth.uid();
+  select count(*) into v_used from billboards where partner_user_id = auth.uid() and partner_expires_at > now();
+  return jsonb_build_object('plan', coalesce(v_plan,'free'), 'used', v_used, 'limit', case when v_plan = 'pro' then null else 3 end, 'admin', coalesce(v_admin,false));
+end $$;
+
+-- פנייה: לזכיין מאומת, אחרת לשותף פעיל, אחרת למנהל. השותף נרשם לצורך עמלה.
+create or replace function public.submit_lead(p jsonb) returns uuid language plpgsql security definer set search_path = public as $$
+declare v_b billboards; v_id uuid; v_phone text := regexp_replace(coalesce(p->>'phone',''), '[^0-9+]', '', 'g');
+  v_partner uuid; v_to uuid; v_route text;
+begin
+  select * into v_b from billboards where id = (p->>'billboard_id')::uuid and not hidden;
+  if v_b.id is null then raise exception 'השלט לא נמצא'; end if;
+  if char_length(v_phone) < 9 then raise exception 'צריך מספר טלפון תקין'; end if;
+  if char_length(trim(coalesce(p->>'name',''))) < 2 then raise exception 'צריך שם'; end if;
+  if (select count(*) from billboard_leads where phone = v_phone and created_at > now() - interval '1 day') >= 8 then
+    raise exception 'נשלחו יותר מדי פניות מהמספר הזה היום. נסו שוב מחר';
+  end if;
+  if exists (select 1 from billboard_leads where phone = v_phone and billboard_id = v_b.id and created_at > now() - interval '10 minutes') then
+    raise exception 'כבר שלחת פנייה לשלט הזה עכשיו. יחזרו אליך';
+  end if;
+  v_partner := case when v_b.partner_expires_at > now() then v_b.partner_user_id end;
+  if v_b.franchisee_verified_at is not null and v_b.franchisee_user_id is not null then v_to := v_b.franchisee_user_id; v_route := 'franchisee';
+  elsif v_partner is not null then v_to := v_partner; v_route := 'partner';
+  else v_to := null; v_route := 'admin'; end if;
+  insert into billboard_leads (billboard_id, recipient_user_id, partner_user_id, routed_to, sender_user_id, kind, name, phone, email, company, message, wanted_from, wanted_to)
+  values (v_b.id, v_to, v_partner, v_route, auth.uid(), coalesce(p->>'kind','contact'), trim(p->>'name'), v_phone, nullif(trim(p->>'email'),''), nullif(trim(p->>'company'),''),
+    nullif(trim(p->>'message'),''), nullif(p->>'wanted_from','')::date, nullif(p->>'wanted_to','')::date)
+  returning id into v_id;
+  update billboards set leads = leads + 1 where id = v_b.id;
+  return v_id;
+end $$;
+
+create or replace function public.claim_billboard(p jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid := auth.uid(); v_plan text; v_id uuid; v_exp timestamptz; v_dist real;
+  v_type text := p->>'icon_type'; v_lat double precision := (p->>'lat')::double precision; v_lng double precision := (p->>'lng')::double precision;
+  v_glat double precision := nullif(p->>'gps_lat','')::double precision; v_glng double precision := nullif(p->>'gps_lng','')::double precision;
+begin
+  if v_uid is null then raise exception 'צריך להתחבר כדי ליצור כרטיס'; end if;
+  if v_type is null or v_lat is null or v_lng is null then raise exception 'חסר סוג שלט או מיקום'; end if;
+  if coalesce((p->>'ack')::boolean, false) is not true then raise exception 'צריך לאשר את ההצהרה לפני השמירה'; end if;
+  if coalesce(trim(p->>'photo_path'), '') = '' then raise exception 'צריך צילום חי של השלט מהשטח'; end if;
+  if (p->>'photo_path') not like v_uid::text || '/%' then raise exception 'התמונה לא שייכת לחשבון שלך'; end if;
+  if (select count(*) from billboards where hunter_user_id = v_uid and created_at > now() - interval '1 day') >= 10 then
+    raise exception 'אפשר ליצור עד 10 כרטיסים ביום. נסו שוב מחר';
+  end if;
+  v_plan := bb_ensure_hunter(p->>'display_name');
+  perform pg_advisory_xact_lock(hashtext('bb:' || v_type || ':' || round(v_lat::numeric, 3) || ':' || round(v_lng::numeric, 3)));
+  if exists (select 1 from billboard_nearby(v_type, v_lat, v_lng, 20)) then
+    raise exception 'כבר קיים שלט מהסוג הזה ברדיוס 20 מטר מהנקודה';
+  end if;
+  perform bb_check_quota(v_plan);
+  if v_glat is not null and v_glng is not null then v_dist := bb_distance_m(v_lat, v_lng, v_glat, v_glng); end if;
+  v_exp := now() + interval '365 days';
+  insert into billboards (icon_type, sign_kind, title, city, address, lat, lng, photo_path, width_m, height_m, operator_name, operator_phone,
+    hours_mode, hours_from, hours_to, slot_type, slot_seconds, loop_seconds, availability, available_from, partner_user_id, partner_expires_at, hunter_user_id,
+    gps_lat, gps_lng, gps_accuracy, pin_gps_distance_m, photo_taken_at)
+  values (v_type, nullif(p->>'sign_kind',''), nullif(trim(p->>'title'),''), nullif(trim(p->>'city'),''), nullif(trim(p->>'address'),''), v_lat, v_lng, p->>'photo_path',
+    nullif(p->>'width_m','')::numeric, nullif(p->>'height_m','')::numeric, nullif(trim(p->>'operator_name'),''), nullif(trim(p->>'operator_phone'),''),
+    coalesce(p->>'hours_mode','24_7'), nullif(p->>'hours_from','')::time, nullif(p->>'hours_to','')::time,
+    coalesce(p->>'slot_type','static_monthly'), nullif(p->>'slot_seconds','')::int, nullif(p->>'loop_seconds','')::int,
+    coalesce(p->>'availability','now'), nullif(p->>'available_from','')::date, v_uid, v_exp, v_uid,
+    v_glat, v_glng, nullif(p->>'gps_accuracy','')::real, v_dist, nullif(p->>'photo_taken_at','')::timestamptz)
+  returning id into v_id;
+  return jsonb_build_object('id', v_id, 'partner_expires_at', v_exp);
+end $$;
+
+create or replace function public.claim_existing(p_id uuid, p_name text default null) returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_plan text; v_exp timestamptz;
+begin
+  if auth.uid() is null then raise exception 'צריך להתחבר'; end if;
+  perform 1 from billboards where id = p_id and not hidden for update;
+  if not found then raise exception 'השלט לא נמצא'; end if;
+  if exists (select 1 from billboards where id = p_id and partner_expires_at > now()) then raise exception 'לכרטיס הזה כבר יש שותף פעיל'; end if;
+  v_plan := bb_ensure_hunter(p_name);
+  perform bb_check_quota(v_plan);
+  v_exp := now() + interval '365 days';
+  update billboards set partner_user_id = auth.uid(), partner_expires_at = v_exp, updated_at = now() where id = p_id;
+  return jsonb_build_object('id', p_id, 'partner_expires_at', v_exp);
+end $$;
+
+create or replace function public.update_my_billboard(p_id uuid, p jsonb) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from billboards where id = p_id and ((partner_user_id = auth.uid() and partner_expires_at > now()) or (franchisee_user_id = auth.uid() and franchisee_verified_at is not null))) then
+    raise exception 'אפשר לעדכן רק כרטיס שמשויך אליך';
+  end if;
+  update billboards set
+    title = coalesce(nullif(trim(p->>'title'),''), title),
+    availability = coalesce(p->>'availability', availability),
+    available_from = case when p ? 'availability' then nullif(p->>'available_from','')::date else available_from end,
+    hours_mode = coalesce(p->>'hours_mode', hours_mode),
+    hours_from = case when p ? 'hours_mode' then nullif(p->>'hours_from','')::time else hours_from end,
+    hours_to = case when p ? 'hours_mode' then nullif(p->>'hours_to','')::time else hours_to end,
+    slot_type = coalesce(p->>'slot_type', slot_type),
+    slot_seconds = case when p ? 'slot_type' then nullif(p->>'slot_seconds','')::int else slot_seconds end,
+    loop_seconds = case when p ? 'slot_type' then nullif(p->>'loop_seconds','')::int else loop_seconds end,
+    updated_at = now()
+  where id = p_id;
+end $$;
+
+create or replace function public.update_lead_status(p_id uuid, p_status text) returns void language plpgsql security definer set search_path = public as $$
+begin
+  update billboard_leads set status = p_status where id = p_id and recipient_user_id = auth.uid();
+  if not found then raise exception 'הפנייה לא נמצאה'; end if;
+end $$;
+
+-- דיווח: "זה השלט שלי" / טעות / הסרה / פרטיות
+create or replace function public.submit_report(p jsonb) returns uuid language plpgsql security definer set search_path = public as $$
+declare v_b billboards; v_id uuid; v_kind text := p->>'kind';
+begin
+  select * into v_b from billboards where id = (p->>'billboard_id')::uuid;
+  if v_b.id is null then raise exception 'השלט לא נמצא'; end if;
+  if v_kind not in ('franchisee_claim','error','removal','privacy') then raise exception 'סוג דיווח לא מוכר'; end if;
+  if v_kind = 'franchisee_claim' and auth.uid() is null then raise exception 'כדי לבקש אימות זכיין צריך להתחבר'; end if;
+  if char_length(trim(coalesce(p->>'name',''))) < 2 then raise exception 'צריך שם'; end if;
+  if v_kind = 'franchisee_claim' and coalesce(trim(p->>'company'),'') = '' then raise exception 'צריך שם חברה'; end if;
+  if nullif(p->>'doc_path','') is not null and (p->>'doc_path') not like auth.uid()::text || '/%' then raise exception 'המסמך לא שייך לחשבון שלך'; end if;
+  if (select count(*) from billboard_reports where coalesce(phone,'') = coalesce(p->>'phone','-') and created_at > now() - interval '1 day') >= 10 then
+    raise exception 'נשלחו יותר מדי דיווחים היום. נסו שוב מחר';
+  end if;
+  insert into billboard_reports (billboard_id, reporter_user_id, kind, name, phone, email, company, message, doc_path)
+  values (v_b.id, auth.uid(), v_kind, trim(p->>'name'), nullif(trim(p->>'phone'),''), nullif(trim(p->>'email'),''), nullif(trim(p->>'company'),''), nullif(trim(p->>'message'),''), nullif(p->>'doc_path',''))
+  returning id into v_id;
+  if v_kind = 'privacy' then update billboards set photo_hidden = true where id = v_b.id; end if;
+  if v_kind = 'removal' then update billboards set review_status = 'under_review' where id = v_b.id; end if;
+  return v_id;
+end $$;
+
+create or replace function public.admin_reports() returns setof billboard_reports language plpgsql stable security definer set search_path = public as $$
+begin
+  if not bb_is_admin() then raise exception 'אין הרשאה'; end if;
+  return query select * from billboard_reports order by (status = 'open') desc, created_at desc limit 300;
+end $$;
+
+create or replace function public.admin_resolve_report(p_id uuid, p_approve boolean, p_note text default null) returns void language plpgsql security definer set search_path = public as $$
+declare r billboard_reports;
+begin
+  if not bb_is_admin() then raise exception 'אין הרשאה'; end if;
+  select * into r from billboard_reports where id = p_id; if r.id is null then raise exception 'הדיווח לא נמצא'; end if;
+  update billboard_reports set status = case when p_approve then 'approved' else 'rejected' end, admin_note = p_note, handled_at = now() where id = p_id;
+  if r.kind = 'franchisee_claim' and p_approve then
+    update billboards set franchisee_user_id = r.reporter_user_id, franchisee_name = coalesce(r.company, r.name), franchisee_verified_at = now(), updated_at = now() where id = r.billboard_id;
+  elsif r.kind = 'removal' then
+    update billboards set hidden = p_approve, review_status = 'ok', updated_at = now() where id = r.billboard_id;
+  elsif r.kind = 'privacy' and not p_approve then
+    update billboards set photo_hidden = false where id = r.billboard_id;
+  end if;
+end $$;
+
+create or replace function public.admin_overview() returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  if not bb_is_admin() then raise exception 'אין הרשאה'; end if;
+  return jsonb_build_object(
+    'signs', (select count(*) from billboards), 'owned', (select count(*) from billboards where partner_expires_at > now()),
+    'verified', (select count(*) from billboards where franchisee_verified_at is not null),
+    'hidden', (select count(*) from billboards where hidden), 'hunters', (select count(*) from billboard_hunters),
+    'pro', (select count(*) from billboard_hunters where plan = 'pro'), 'leads', (select count(*) from billboard_leads),
+    'reports_open', (select count(*) from billboard_reports where status = 'open'),
+    'far_pins', (select count(*) from billboards where pin_gps_distance_m > 150),
+    'views', (select coalesce(sum(views),0) from billboards),
+    'users', (select coalesce(jsonb_agg(x order by x->>'created_at' desc), '[]') from (
+      select jsonb_build_object('user_id', h.user_id, 'display_name', h.display_name, 'plan', h.plan, 'is_admin', h.is_admin, 'created_at', h.created_at,
+        'signs', (select count(*) from billboards b where b.partner_user_id = h.user_id and b.partner_expires_at > now())) x
+      from billboard_hunters h order by h.created_at desc limit 200) t));
+end $$;
+
+create or replace function public.admin_release_billboard(p_id uuid) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not bb_is_admin() then raise exception 'אין הרשאה'; end if;
+  update billboards set partner_user_id = null, partner_expires_at = null, updated_at = now() where id = p_id;
+end $$;
+
+create or replace function public.admin_leads() returns setof billboard_leads language plpgsql stable security definer set search_path = public as $$
+begin
+  if not bb_is_admin() then raise exception 'אין הרשאה'; end if;
+  return query select * from billboard_leads where recipient_user_id is null order by created_at desc limit 200;
+end $$;
+
+revoke execute on function public.submit_report(jsonb), public.admin_reports(), public.admin_resolve_report(uuid, boolean, text) from public, anon, authenticated;
+grant execute on function public.submit_report(jsonb) to anon, authenticated;
+grant execute on function public.admin_reports(), public.admin_resolve_report(uuid, boolean, text) to authenticated;
+revoke execute on function public.claim_billboard(jsonb) from public, anon;
+grant execute on function public.claim_billboard(jsonb) to authenticated;
+grant execute on function public.bb_is_admin() to authenticated;
